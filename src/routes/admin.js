@@ -2522,7 +2522,7 @@ router.get('/api/clientes/lista', requireAdmin, async (req, res) => {
   res.json(r);
 });
 
-router.get('/api/campanas/contactos', requireAdmin, (req, res) => {
+router.get('/api/campanas/contactos', requireAdminOLectura, (req, res) => {
   res.json(store.getContactosCampana());
 });
 
