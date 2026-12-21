@@ -158,7 +158,7 @@ async function resumen() {
     count(*) FILTER (WHERE activo AND creado_en > now() - interval '7 days') AS nuevos7 FROM push_subs`)).rows[0];
   const envios = (await q('SELECT id, tipo, titulo, cuerpo, url, enviado_en, total, ok, fallidos, abiertas FROM push_envios ORDER BY enviado_en DESC LIMIT 50')).rows;
   const dispositivos = (await q(`SELECT id, plataforma, activo, creado_en, ultimo_error, split_part(endpoint, '/', 3) AS servicio FROM push_subs ORDER BY id DESC LIMIT 30`)).rows;
-  return { dispositivos, activos: Number(subs.activos), total: Number(subs.total), nuevos7: Number(subs.nuevos7), pausa: await enPausa(), envios, proximos: await proximos(), revistaDescargas: await descargasRevista() };
+  return { dispositivos, activos: Number(subs.activos), total: Number(subs.total), nuevos7: Number(subs.nuevos7), pausa: await enPausa(), envios, proximos: await proximos(), revistaDescargas: await descargasRevista(), programador: { ...diag, llaves: !!llaves, llavesDeEntorno: !!process.env.VAPID_PUBLIC_KEY, ahora: ahoraCdmx(), programadosPendientes: programados().filter((x) => x.fecha >= ahoraCdmx().fecha).length } };
 }
 
 // ---------- Avisos automaticos ----------
@@ -360,7 +360,9 @@ async function proximos() {
 }
 
 let corriendo = false;
+const diag = { inicio: null, ultimaRevision: null, ultimoError: null, errorInit: null };
 async function revisar() {
+  diag.ultimaRevision = new Date().toISOString();
   if (corriendo || !llaves) return;
   corriendo = true;
   try {
@@ -378,6 +380,7 @@ async function revisar() {
       if (a) { await enviar(a); break; }
     }
   } catch (e) {
+    diag.ultimoError = new Date().toISOString() + ' ' + e.message;
     console.error('[push] Error en avisos automaticos:', e.message);
   } finally {
     corriendo = false;
@@ -385,11 +388,12 @@ async function revisar() {
 }
 
 function iniciar() {
+  diag.inicio = new Date().toISOString();
   init().then(() => {
     setTimeout(() => mandarBienvenidas().catch((e) => console.error('[push] bienvenida:', e.message)), 20 * 1000);
     setTimeout(revisar, 60 * 1000);
     setInterval(revisar, 10 * 60 * 1000);
-  }).catch((e) => console.error('[push] No se pudo iniciar:', e.message));
+  }).catch((e) => { diag.errorInit = e.message; console.error('[push] No se pudo iniciar:', e.message); });
 }
 
 // Prueba de nurturing a TODOS los telefonos activos (pedido de Manuel cuando
