@@ -2580,6 +2580,22 @@ router.post('/api/campanas/adjuntos/archivos', requireAdmin, uploadAdjuntoArchiv
 // la lista de destinatarios se guardan en la campaña ANTES de mandar nada,
 // para que si el servidor se reinicia a la mitad (ej. un deploy), se pueda
 // retomar exactamente donde se quedo en vez de perderse (ver src/campanas.js).
+// Regala un nivel con fecha límite a todos los miembros activos que hoy
+// están debajo de ese nivel (ej. enero 2027 en Plus a los miembros de antes).
+router.post('/api/membresia/nivel-regalo', requireAdmin, (req, res) => {
+  const { nivel, hasta } = req.body || {};
+  if (!['plus', 'emprendedor'].includes(nivel) || !/^\d{4}-\d{2}-\d{2}$/.test(String(hasta || ''))) return res.status(400).json({ error: 'Nivel o fecha no válidos.' });
+  const orden = { basica: 0, plus: 1, emprendedor: 2 };
+  const tocados = [];
+  for (const u of store.getUsers()) {
+    if (u.membresiaEstado !== 'activa') continue;
+    if ((orden[u.membresiaNivel] || 0) >= orden[nivel]) continue;
+    store.updateUser(u.id, { nivelRegalo: { nivel, hasta, desde: new Date().toISOString() } });
+    tocados.push({ id: u.id, email: u.email, nombre: u.nombre || '' });
+  }
+  res.json({ ok: true, total: tocados.length, miembros: tocados });
+});
+
 router.post('/api/campanas/enviar', requireAdmin, (req, res) => {
   const { asunto, cuerpo, contactoIds, imagenes, archivos, videoUrl, botonTexto } = req.body || {};
   if (!asunto || !String(asunto).trim()) return res.status(400).json({ error: 'Ponle un asunto al correo.' });
