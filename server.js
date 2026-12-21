@@ -330,6 +330,7 @@ app.get('/blog/:slug', (req, res) => {
   res.send(html);
 });
 
+app.get('/revista/desbloquear', (req, res) => res.sendFile(path.join(__dirname, 'public', 'revista-desbloquear.html')));
 app.get(['/revista', '/revista-gratis'], (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'revista.html'));
 });
@@ -409,9 +410,17 @@ app.get(['/encuesta', '/encuesta-emprendedor'], (req, res) => {
 });
 
 // Revista de diciembre de regalo por contestar la encuesta.
-app.get('/encuesta/revista/:token', (req, res) => {
+// Regla (21 dic 2026): la revista solo se descarga con la app instalada y los
+// avisos activos (el telefono manda su suscripcion en ?ep=) o siendo miembro.
+// Si no, pasa a la pagina que explica como bajar la app y activar avisos.
+app.get('/encuesta/revista/:token', async (req, res) => {
   if (!store.tokenRevistaValido(req.params.token)) return res.status(404).send('Enlace no válido.');
-  require('./src/push').contarDescarga('encuesta').catch(() => {});
+  const usuario = req.session && req.session.userId ? store.getUserById(req.session.userId) : null;
+  const miembro = !!(usuario && usuario.membresiaEstado === 'activa');
+  let conApp = false;
+  try { conApp = await require('./src/push').suscripcionActiva(req.query.ep); } catch (_) { conApp = false; }
+  if (!miembro && !conApp) return res.redirect(302, '/revista/desbloquear?t=' + encodeURIComponent(req.params.token));
+  require('./src/push').contarDescarga(conApp ? 'app' : 'miembro').catch(() => {});
   res.download(path.join(__dirname, 'seed-archivos', 'revista-mensual', 'Endulcora_Revista_N02_Diciembre2026.pdf'), 'Endulcora_Revista_Diciembre_2026.pdf');
 });
 

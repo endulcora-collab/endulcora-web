@@ -166,7 +166,7 @@ router.delete('/api/media/:id', requireAdmin, (req, res) => {
 // ---- Contenido general del sitio ----
 // ---- App de Endulcora: notificaciones ----
 const push = require('../push');
-router.get('/api/push', requireAdmin, async (req, res) => {
+router.get('/api/push', requireAdminOLectura, async (req, res) => {
   try { res.json(await push.resumen()); } catch (e) { res.status(500).json({ error: e.message }); }
 });
 router.post('/api/push/pausa', requireAdmin, async (req, res) => {
@@ -975,7 +975,7 @@ function categoriaMembresia(u, ultimoCobro, ahora) {
   return { categoria: 'cobro_fallido', ultimoCobro: cobro ? cobro.fecha : '' };
 }
 
-router.get('/api/membresia/suscriptores', requireAdmin, (req, res) => {
+router.get('/api/membresia/suscriptores', requireAdminOLectura, (req, res) => {
   const ahora = new Date();
   // Ultimo cobro de cada quien (getMembresiaPagos viene del mas nuevo al
   // mas viejo); los "programado" no cuentan como intento.
@@ -2079,7 +2079,7 @@ router.get('/api/users', requireAdmin, (req, res) => {
 });
 
 // ---- Mes de membresia de regalo desde el live: resumen para /admin ----
-router.get('/api/membresia/regalos-resumen', requireAdmin, (req, res) => {
+router.get('/api/membresia/regalos-resumen', requireAdminOLectura, (req, res) => {
   const ahora = new Date();
   const conRegalo = store.getUsers().filter((u) => u.membresiaRegaloHasta);
   const terminados = conRegalo.filter((u) => new Date(u.membresiaRegaloHasta) <= ahora);
