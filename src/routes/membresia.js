@@ -27,9 +27,16 @@ const NIVELES = {
   emprendedor: { nombre: 'Emprendedor', precio: 349 },
 };
 const ORDEN_NIVEL = { basica: 1, plus: 2, emprendedor: 3 };
+// Nivel de regalo con fecha límite (21 dic 2026: a los miembros de antes de
+// los 3 niveles se les regala enero en Plus). Si el regalo es mayor que su
+// nivel pagado y no ha vencido (hora CDMX), cuenta el regalo.
 function nivelDe(usuario) {
   const n = usuario && usuario.membresiaNivel;
-  return NIVELES[n] ? n : 'basica';
+  const pagado = NIVELES[n] ? n : 'basica';
+  const r = usuario && usuario.nivelRegalo;
+  const hoy = new Date(Date.now() - 6 * 3600 * 1000).toISOString().slice(0, 10);
+  if (r && NIVELES[r.nivel] && r.hasta >= hoy && ORDEN_NIVEL[r.nivel] > ORDEN_NIVEL[pagado]) return r.nivel;
+  return pagado;
 }
 function tieneNivel(usuario, minimo) {
   return !!usuario && usuario.membresiaEstado === 'activa' && ORDEN_NIVEL[nivelDe(usuario)] >= ORDEN_NIVEL[minimo];
