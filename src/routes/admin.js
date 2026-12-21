@@ -626,7 +626,7 @@ router.post('/api/products/subir-lote', requireAdmin, uploadDocumento.array('arc
 });
 
 // ---- Blog de recetas gratuitas ----
-router.get('/api/blog', requireAdmin, (req, res) => {
+router.get('/api/blog', requireAdminOLectura, (req, res) => {
   res.json(store.getBlogPosts());
 });
 
