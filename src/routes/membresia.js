@@ -20,8 +20,33 @@ const PRECIO_REINGRESO = 200;
 // mensual). No tiene precio de reingreso aparte: quien volvio a ser moroso y
 // elige anual paga los $1000 normales.
 const PRECIO_MEMBRESIA_ANUAL = 1000;
-function precioPara(usuario) {
-  return usuario && usuario.membresiaMorosa ? PRECIO_REINGRESO : PRECIO_MEMBRESIA;
+// 3 niveles (dueño, 21 dic 2026): Básica $100, Plus $199, Emprendedor $349.
+const NIVELES = {
+  basica: { nombre: 'Básica', precio: 100 },
+  plus: { nombre: 'Plus', precio: 199 },
+  emprendedor: { nombre: 'Emprendedor', precio: 349 },
+};
+const ORDEN_NIVEL = { basica: 1, plus: 2, emprendedor: 3 };
+function nivelDe(usuario) {
+  const n = usuario && usuario.membresiaNivel;
+  return NIVELES[n] ? n : 'basica';
+}
+function tieneNivel(usuario, minimo) {
+  return !!usuario && usuario.membresiaEstado === 'activa' && ORDEN_NIVEL[nivelDe(usuario)] >= ORDEN_NIVEL[minimo];
+}
+function precioPara(usuario, nivel = 'basica') {
+  const base = NIVELES[nivel].precio;
+  // Quien fue suspendido vuelve pagando $100 extra (antes: $200 en lugar de $100).
+  return usuario && usuario.membresiaMorosa ? base + (PRECIO_REINGRESO - PRECIO_MEMBRESIA) : base;
+}
+
+// Fecha estimada del siguiente cobro mensual (para no cobrar doble al cambiar de nivel).
+function siguienteCobroEstimado(usuario) {
+  const ult = usuario.membresiaUltimoCobro || usuario.membresiaActivaDesde || null;
+  const base = ult ? new Date(ult) : new Date();
+  const sig = new Date(base.getTime());
+  while (sig.getTime() <= Date.now() + 86400000) sig.setMonth(sig.getMonth() + 1);
+  return sig.toISOString();
 }
 
 function mpClient() {
@@ -68,7 +93,9 @@ router.post('/suscribirse', requireCliente, async (req, res) => {
 
   const usuario = store.getUserById(req.session.userId);
   if (!usuario) return res.status(401).json({ error: 'Tienes que iniciar sesión.' });
-  const planPedido = req.body && req.body.plan === 'anual' ? 'anual' : 'mensual';
+  const nivelPedido = NIVELES[req.body && req.body.nivel] ? req.body.nivel : 'basica';
+  // El plan anual ($1,000) es solo de la Básica.
+  const planPedido = req.body && req.body.plan === 'anual' && nivelPedido === 'basica' ? 'anual' : 'mensual';
   // Quien cancelo durante su mes de regalo sigue "activa" hasta que se le
   // acabe; puede volver a domiciliar su membresia antes, y el primer cobro
   // se programa para el dia en que termina el regalo (no se le cobra doble).
@@ -80,7 +107,11 @@ router.post('/suscribirse', requireCliente, async (req, res) => {
   const preapprovalAnterior = usuario.membresiaPreapprovalId;
   const cambioAAnual = usuario.membresiaEstado === 'activa' && !reactivaRegalo
     && planPedido === 'anual' && usuario.membresiaPlan !== 'anual' && !!preapprovalAnterior;
-  if (usuario.membresiaEstado === 'activa' && !reactivaRegalo && !cambioAAnual) {
+  // Cambio de nivel (subir o bajar) de un miembro activo: misma lógica que el
+  // cambio a anual (se crea la nueva y luego se cancela la vieja).
+  const cambioNivel = usuario.membresiaEstado === 'activa' && !reactivaRegalo && !cambioAAnual
+    && nivelPedido !== nivelDe(usuario) && !!preapprovalAnterior;
+  if (usuario.membresiaEstado === 'activa' && !reactivaRegalo && !cambioAAnual && !cambioNivel) {
     return res.status(400).json({ error: 'Ya tienes la membresía activa.' });
   }
 
@@ -91,11 +122,12 @@ router.post('/suscribirse', requireCliente, async (req, res) => {
   if (planPedido === 'mensual' && !reactivaRegalo && regalo.esElegibleRegalo(usuario)) {
     try {
       const creado = await crearSuscripcion(client, usuario, {
-        reason: 'Membresía Endulcora · 1 mes gratis',
+        reason: `Membresía Endulcora ${NIVELES[nivelPedido].nombre} · 7 días gratis`,
         primerCobro: regalo.fechaFinRegalo(),
         backUrl: `${SITE_URL}/membresia?regalo=1`,
+        monto: precioPara(usuario, nivelPedido),
       });
-      store.updateUser(usuario.id, { membresiaPreapprovalId: creado.id, membresiaPlan: 'mensual', regaloPreapprovalId: creado.id, regaloSolicitadoEn: new Date().toISOString(), membresiaOrigen: 'mes_gratis' });
+      store.updateUser(usuario.id, { membresiaPreapprovalId: creado.id, membresiaPlan: 'mensual', membresiaNivel: nivelPedido, regaloPreapprovalId: creado.id, regaloSolicitadoEn: new Date().toISOString(), membresiaOrigen: 'mes_gratis' });
       return res.status(201).json({ url: creado.init_point });
     } catch (err) {
       const detalle = (err && err.cause && JSON.stringify(err.cause)) || (err && err.message) || String(err);
@@ -105,16 +137,20 @@ router.post('/suscribirse', requireCliente, async (req, res) => {
   }
 
   try {
-    const monto = planPedido === 'anual' ? PRECIO_MEMBRESIA_ANUAL : precioPara(usuario);
+    const monto = planPedido === 'anual' ? PRECIO_MEMBRESIA_ANUAL : precioPara(usuario, nivelPedido);
     const creado = await crearSuscripcion(client, usuario, {
-      primerCobro: reactivaRegalo ? usuario.membresiaRegaloHasta : null,
+      // En cambio de nivel, el primer cobro del nivel nuevo llega cuando tocaba el siguiente cobro (no paga doble).
+      primerCobro: reactivaRegalo ? usuario.membresiaRegaloHasta : (cambioNivel ? siguienteCobroEstimado(usuario) : null),
       monto,
       frequency: planPedido === 'anual' ? 12 : 1,
-      reason: planPedido === 'anual' ? 'Membresía Endulcora · anual' : (monto === PRECIO_REINGRESO ? 'Membresía Endulcora · reingreso' : 'Membresía Endulcora'),
+      reason: planPedido === 'anual' ? 'Membresía Endulcora · anual' : `Membresía Endulcora ${NIVELES[nivelPedido].nombre}${usuario.membresiaMorosa ? ' · reingreso' : ''}`,
     });
     // membresiaMorosa se queda hasta que entre el primer cobro aprobado (ver
     // guardarPagoDesdeInfo y aplicarEstadoDesdePreapprovalInfo).
-    store.updateUser(usuario.id, { membresiaPreapprovalId: creado.id, membresiaPlan: planPedido });
+    const patchN = { membresiaPreapprovalId: creado.id, membresiaPlan: planPedido };
+    // El nivel nuevo aplica al autorizar la tarjeta (ver webhook); si no hay cambio, se guarda ya.
+    if (cambioNivel) { patchN.membresiaNivelPendiente = nivelPedido; patchN.membresiaPreapprovalAnterior = preapprovalAnterior; } else patchN.membresiaNivel = nivelPedido;
+    store.updateUser(usuario.id, patchN);
     // La anual nueva ya quedo creada: ahora si se cancela la mensual vieja.
     if (cambioAAnual) cancelarPreapprovalEnMercadoPago(preapprovalAnterior);
     res.status(201).json({ url: creado.init_point });
@@ -294,6 +330,14 @@ function aplicarEstadoDesdePreapprovalInfo(info) {
   // el acceso vuelve solo cuando entra un cobro aprobado.
   if (usuario.membresiaMorosa && nuevoEstado === 'activa' && usuario.membresiaPreapprovalId === idInfo) return false;
 
+  // Cambio de nivel autorizado: aplica el nivel nuevo y cancela la suscripción vieja.
+  if (nuevoEstado === 'activa' && usuario.membresiaNivelPendiente && usuario.membresiaPreapprovalId === idInfo) {
+    const vieja = usuario.membresiaPreapprovalAnterior;
+    store.updateUser(usuario.id, { membresiaNivel: usuario.membresiaNivelPendiente, membresiaNivelPendiente: null, membresiaPreapprovalAnterior: null, membresiaEstado: 'activa' });
+    if (vieja && vieja !== idInfo) cancelarPreapprovalEnMercadoPago(vieja);
+    return true;
+  }
+
   const reactivoRegalo = nuevoEstado === 'activa' && usuario.membresiaRegaloCancelada;
   if (usuario.membresiaEstado === nuevoEstado && usuario.membresiaPreapprovalId === idInfo && !reactivoRegalo) return false;
 
@@ -450,7 +494,7 @@ function miembroActivoDeRequest(req) {
 }
 
 router.get('/estado', async (req, res) => {
-  if (esAdmin(req)) return res.json({ activa: true, estado: 'activa', esAdmin: true, regalo: null, elegibleRegalo: false });
+  if (esAdmin(req)) return res.json({ activa: true, estado: 'activa', esAdmin: true, regalo: null, elegibleRegalo: false, nivel: 'emprendedor', niveles: NIVELES });
   if (!req.session || !req.session.userId) return res.status(401).json({ error: 'Tienes que iniciar sesión.' });
   let usuario = store.getUserById(req.session.userId);
   if (!usuario) return res.status(401).json({ error: 'Tienes que iniciar sesión.' });
@@ -469,6 +513,9 @@ router.get('/estado', async (req, res) => {
     regaloRechazado: !!usuario.regaloRechazado,
     precioMensual: precioPara(usuario),
     precioAnual: PRECIO_MEMBRESIA_ANUAL,
+    nivel: nivelDe(usuario),
+    nivelPendiente: usuario.membresiaNivelPendiente || null,
+    niveles: Object.fromEntries(Object.entries(NIVELES).map(([k, v]) => [k, { ...v, precio: precioPara(usuario, k) }])),
     plan: usuario.membresiaPlan === 'anual' ? 'anual' : 'mensual',
     suspendidaPorPago: !!usuario.membresiaMorosa,
   });
@@ -805,7 +852,7 @@ function miembroActivo(req) {
 router.get('/calculadora', (req, res) => {
   const u = miembroActivo(req);
   if (!u && !esAdmin(req)) return res.status(403).json({ error: 'La calculadora completa es para miembros.' });
-  res.json({ datos: (u && u.calculadora) || null });
+  res.json({ datos: (u && u.calculadora) || null, nivel: u ? nivelDe(u) : 'emprendedor' });
 });
 router.put('/calculadora', express.json({ limit: '450kb' }), (req, res) => {
   const u = miembroActivo(req);
@@ -818,6 +865,9 @@ router.put('/calculadora', express.json({ limit: '450kb' }), (req, res) => {
 });
 
 module.exports = router;
+module.exports.nivelDe = nivelDe;
+module.exports.tieneNivel = tieneNivel;
+module.exports.NIVELES = NIVELES;
 module.exports.linkVistaMasterclass = linkVistaMasterclass;
 module.exports.sincronizarPagosDePreapproval = sincronizarPagosDePreapproval;
 module.exports.sincronizarEstadoDePreapproval = sincronizarEstadoDePreapproval;
