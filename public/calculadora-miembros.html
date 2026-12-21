@@ -40,6 +40,7 @@ label span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:
 .bloqueo{text-align:center;padding:60px 20px}
 .fila{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 @media print{header,nav,.levent,.fila,.x{display:none!important}}
+@media(max-width:640px){table.apilar tr:first-child{display:none}table.apilar tr{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:10px 0;border-bottom:1px solid #eee}table.apilar td{border:0;padding:2px}table.apilar td:nth-child(2){grid-column:1/-1;order:-1}table.apilar td.num::before{content:attr(data-l);display:block;font-size:11px;color:#888}}
 </style>
 </head>
 <body>
@@ -249,18 +250,18 @@ const ESTADOS=[['pendiente','Pendiente'],['hecho','Ya lo hice'],['entregado','En
 function precioItem(r,canal){const cc=calcReceta(r),p=precioDe(cc.porcion,num(r.margen??60));return {pu:canal==='tarjeta'?p.tarjeta:canal==='app'?p.app:p.mostrador,costo:cc.porcion}}
 function totPed(pd){let t=0,c=0;(pd.items||[]).forEach(it=>{const r=D.recetas.find(x=>x.id===it.r);if(!r)return;const q=precioItem(r,pd.canal);t+=q.pu*num(it.n);c+=q.costo*num(it.n)});return {venta:t+num(pd.envio),costo:c}}
 function telLimpio(t){return String(t||'').replace(/\D/g,'').slice(-10)}
-function waLink(tel,txt){const t=telLimpio(tel);return 'https://wa.me/'+(t?'52'+t:'')+'?text='+encodeURIComponent(txt)}
+function waLink(tel,txt){const t=telLimpio(tel);return 'https://api.whatsapp.com/send?phone='+(t?'52'+t:'')+'&text='+encodeURIComponent(txt)}
 function fechaTxt(f){return f?new Date(f+'T12:00:00').toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'}):'Sin fecha'}
 function insumosPedido(pd){const tot={};(pd.items||[]).forEach(it=>{const r=D.recetas.find(x=>x.id===it.r);if(!r)return;const f0=num(it.n)/Math.max(1,num(r.porciones));const exp=(rr,f,prof)=>{if(prof>4)return;(rr.ing||[]).forEach(g=>{const sr=subDe(g);if(sr){exp(sr,f*num(g.c)/Math.max(0.0001,num(sr.rindeCant)||1),prof+1);return}const x=D.insumos.find(y=>y.id===g.i);if(!x)return;tot[x.id]=(tot[x.id]||0)+num(g.c)*f/rendimiento(x)})};exp(r,f0,0)});return tot}
 function descontar(pd){if(pd.descontado)return;const t=insumosPedido(pd);Object.entries(t).forEach(([id,c])=>{D.stock[id]=Math.max(0,num(D.stock[id])-c)});pd.descontado=true}
 function pPed(){const hoy=new Date().toISOString().slice(0,10);const L=D.pedidos.map((pd,k)=>({pd,k})).sort((a,b)=>(a.pd.estado==='pendiente'?0:1)-(b.pd.estado==='pendiente'?0:1)||String(a.pd.fecha||'9').localeCompare(String(b.pd.fecha||'9')));
   const filas=L.map(({pd,k})=>{const t=totPed(pd),saldo=t.venta-num(pd.anticipo);const atras=pd.estado==='pendiente'&&pd.fecha&&pd.fecha<hoy;
    const det=(pd.items||[]).map(it=>{const r=D.recetas.find(x=>x.id===it.r);return r?`${num(it.n)} × ${esc(r.nombre)}`:''}).filter(Boolean).join('<br>');
-   return `<tr${atras?' style="background:#fdecea"':''}><td>${inp(`pedidos.${k}.fecha`,pd.fecha||'','date')}</td><td><b>${esc(pd.cliente||'—')}</b><br><small>${det}</small></td><td class="num">${mx(t.venta)}</td><td>${inp(`pedidos.${k}.anticipo`,pd.anticipo)}</td><td class="num"><b>${mx(saldo)}</b></td><td><select data-p="pedidos.${k}.estado">${opc(ESTADOS,pd.estado)}</select></td><td><button class="btn s" data-waped="${k}">Recordar</button></td><td><button class="x" data-del="pedidos.${k}">×</button></td></tr>`}).join('');
+   return `<tr${atras?' style="background:#fdecea"':''}><td>${inp(`pedidos.${k}.fecha`,pd.fecha||'','date')}</td><td><b>${esc(pd.cliente||'—')}</b><br><small>${det}</small></td><td class="num" data-l="Total">${mx(t.venta)}</td><td>${inp(`pedidos.${k}.anticipo`,pd.anticipo)}</td><td class="num" data-l="Saldo"><b>${mx(saldo)}</b></td><td><select data-p="pedidos.${k}.estado">${opc(ESTADOS,pd.estado)}</select></td><td><button class="btn s" data-waped="${k}">Recordar</button></td><td><button class="x" data-del="pedidos.${k}">×</button></td></tr>`}).join('');
   const pend=D.pedidos.filter(p=>p.estado==='pendiente');const porCobrar=D.pedidos.filter(p=>p.estado!=='cobrado'&&p.estado!=='cancelado').reduce((a,p)=>a+totPed(p).venta-num(p.anticipo),0);
   return `<div class="card"><h2>Agenda de pedidos</h2><p class="ayuda">Los pedidos se agregan desde el <b>Cotizador</b> con «Guardar como pedido». Aquí ves la fecha de entrega, el anticipo, lo que falta cobrar y en qué va cada uno. Al marcarlo «Ya lo hice», se descuentan los insumos de tu inventario.</p>
   <div class="kpis" style="margin-top:12px"><div class="kpi"><small>Pedidos pendientes</small><b>${pend.length}</b></div><div class="kpi c"><small>Por cobrar</small><b>${mx(porCobrar)}</b></div></div>
-  <div class="tabla" style="margin-top:12px"><table><tr><th>Entrega</th><th>Cliente y pedido</th><th class="num">Total</th><th>Anticipo</th><th class="num">Saldo</th><th>Estado</th><th>WhatsApp</th><th></th></tr>${filas||'<tr><td colspan=8 class="ayuda">Aún no hay pedidos. Arma una cotización y dale «Guardar como pedido».</td></tr>'}</table></div>
+  <div class="tabla" style="margin-top:12px"><table class="apilar"><tr><th>Entrega</th><th>Cliente y pedido</th><th class="num">Total</th><th>Anticipo</th><th class="num">Saldo</th><th>Estado</th><th>WhatsApp</th><th></th></tr>${filas||'<tr><td colspan=8 class="ayuda">Aún no hay pedidos. Arma una cotización y dale «Guardar como pedido».</td></tr>'}</table></div>
   <div class="fila"><button class="btn s" data-t="cot">+ Nuevo pedido (cotizador)</button>${pend.length?'<button class="btn p" id="bPedProd">Mandar pendientes a la hoja de producción</button>':''}</div></div>`}
 function pInv(){const nec={};D.pedidos.filter(p=>p.estado==='pendiente').forEach(pd=>{Object.entries(insumosPedido(pd)).forEach(([id,c])=>nec[id]=(nec[id]||0)+c)});let compra=0;
   const filas=D.insumos.map(x=>{const st=num(D.stock[x.id]),n=nec[x.id]||0,falta=Math.max(0,n-st);compra+=falta*costoUnit(x);const f=v=>v.toLocaleString('es-MX',{maximumFractionDigits:1});
@@ -305,11 +306,11 @@ document.addEventListener('change',e=>{const t=e.target;
   render();guardar();
 });
 document.addEventListener('click',e=>{const t=e.target;
-  if(t.id==='bWa'){const tel=String(D.cot.tel||'').replace(/\D/g,'').slice(-10);window.open('https://wa.me/'+(tel?'52'+tel:'')+'?text='+encodeURIComponent(textoCot()),'_blank');fetch('/api/membresia/reto/cotizacion',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).catch(()=>{});return}
+  if(t.id==='bWa'){const tel=String(D.cot.tel||'').replace(/\D/g,'').slice(-10);window.open('https://api.whatsapp.com/send?phone='+(tel?'52'+tel:'')+'&text='+encodeURIComponent(textoCot()),'_blank');fetch('/api/membresia/reto/cotizacion',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).catch(()=>{});return}
   if(t.id==='bPed'){const c=D.cot;const items=c.items.filter(i=>i.r);if(!items.length){alert('Agrega al menos un producto.');return}D.pedidos.push({id:uid(),cliente:c.cliente,tel:c.tel,fecha:'',items:items.map(i=>({r:i.r,n:num(i.n)})),canal:c.canal,envio:num(c.envio),anticipo:Math.round(totPed({items,canal:c.canal,envio:c.envio}).venta*num(c.anticipo)/100),estado:'pendiente',notas:c.notas});D.cot=Object.assign(VACIO().cot,{anticipo:c.anticipo});actual='ped';location.hash='ped';render();guardar();return}
   if(t.id==='bPedProd'){const m={};D.pedidos.filter(p=>p.estado==='pendiente').forEach(p=>(p.items||[]).forEach(it=>{const r=D.recetas.find(x=>x.id===it.r);if(r)m[r.id]=(m[r.id]||0)+num(it.n)/Math.max(1,num(r.porciones))}));D.prod.items=Object.entries(m).map(([r,n])=>({r,n:Math.ceil(n*10)/10}));actual='prod';location.hash='prod';render();guardar();return}
   if(t.dataset.waped!==undefined){const pd=D.pedidos[+t.dataset.waped],tt=totPed(pd),saldo=tt.venta-num(pd.anticipo);window.open(waLink(pd.tel,`Hola ${pd.cliente||''} 👋 Te recuerdo tu pedido para el ${fechaTxt(pd.fecha)}:\n\n${(pd.items||[]).map(it=>{const r=D.recetas.find(x=>x.id===it.r);return r?'• '+num(it.n)+' × '+r.nombre:''}).filter(Boolean).join('\n')}\n\nTotal: ${mx(tt.venta)}\nAnticipo: ${mx(num(pd.anticipo))}\n*Saldo a pagar: ${mx(saldo)}*\n\n¡Gracias!`),'_blank');return}
-  if(t.id==='bCatWa'){window.open('https://wa.me/?text='+encodeURIComponent(textoCat()),'_blank');return}
+  if(t.id==='bCatWa'){window.open('https://api.whatsapp.com/send?text='+encodeURIComponent(textoCat()),'_blank');return}
   if(t.dataset.ficha!==undefined){imprimirFicha(D.recetas[+t.dataset.ficha]);return}
   if(t.dataset.bsel!==undefined){D.basicaSel=+t.dataset.bsel;render();return}
   if(t.dataset.bnew){D.basicas.push({nombre:'Producto '+(D.basicas.length+1),lote:0,piezas:1,precio:0});D.basicaSel=D.basicas.length-1;render();guardar();return}
