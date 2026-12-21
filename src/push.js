@@ -405,4 +405,9 @@ async function nurturingPrueba() {
   return { total: subs.length, ...r, aviso: o };
 }
 
-module.exports = { revistaValida, contarDescarga, descargasRevista, nurturingPrueba, iniciar, clavePublica, suscribir, baja, marcarAbierta, enviar, probar, resumen, setPausa, opcionesNurturing, ahoraCdmx };
+async function suscripcionActiva(endpoint) {
+  if (!pool || !endpoint) return false;
+  const r = await q('SELECT 1 FROM push_subs WHERE endpoint = $1 AND activo', [String(endpoint)]);
+  return r.rows.length > 0;
+}
+module.exports = { suscripcionActiva, revistaValida, contarDescarga, descargasRevista, nurturingPrueba, iniciar, clavePublica, suscribir, baja, marcarAbierta, enviar, probar, resumen, setPausa, opcionesNurturing, ahoraCdmx };

@@ -261,7 +261,7 @@ async function registrarRevista(ev){
     }
     msg.innerHTML = `¡Listo! <a href="${d.revista}" class="font-700 underline text-flama">Descarga tu revista aquí</a>.`;
     msg.className = 'text-sm';
-    window.location.href = d.revista;
+    abrirRevista(d.revista);
   }catch(e){
     msg.textContent = e.message; msg.className = 'text-sm text-flama';
     f.querySelector('button').disabled = false;
@@ -277,5 +277,6 @@ fetch('/api/clase-gratis').then(r => r.json()).then(info => {
   if (!info.activo) document.querySelectorAll('a[href="/clase-gratis"]').forEach(a => a.remove());
 }).catch(() => {});
 </script>
+<script src="/js/revista-descarga.js"></script>
 </body>
 </html>

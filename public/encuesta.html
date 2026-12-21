@@ -94,8 +94,10 @@ button:disabled{opacity:.6}.err{color:#b3261e;font-weight:600;min-height:1.2em}
     fetch('/api/encuesta',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})}).then(function(x){
       if(!x.ok)throw new Error(x.j.error||'No se pudo enviar.');
       $('form').style.display='none';$('ok').style.display='block';window.scrollTo(0,0);
-      if(x.j.revista){$('okRev').href=x.j.revista}$('okTxt').textContent='Aquí está tu Revista Endulcora de diciembre. También te la mandamos a tu correo.';
+      if(x.j.revista){var L=x.j.revista;$('okRev').href=L;$('okRev').onclick=function(e){e.preventDefault();abrirRevista(L)}}$('okTxt').textContent='¡Gracias! Tu revista se descarga desde la app de Endulcora con los avisos activos (o siendo miembro). Toca el botón y te decimos cómo.';
     }).catch(function(e){$('err').textContent=e.message;b.disabled=false;b.textContent='ENVIAR Y RECIBIR MI REVISTA →'});
   };
 })();
-</script></body></html>
+</script><script src="/vida.js" defer></script>
+<script src="/js/revista-descarga.js"></script>
+</body></html>

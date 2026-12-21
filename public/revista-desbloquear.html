@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Descarga tu revista con la app · Endulcora</title>
+<link rel="manifest" href="/manifest.json"><meta name="robots" content="noindex">
+<style>
+body{margin:0;font-family:Poppins,system-ui,sans-serif;background:#FBF3E8;color:#1B0720}
+.c{max-width:480px;margin:0 auto;padding:28px 20px 60px}
+h1{font-size:1.6rem;color:#4A1650;margin:.3rem 0}
+.paso{background:#fff;border-radius:18px;padding:16px 18px;margin-top:12px;box-shadow:0 1px 0 rgba(74,22,80,.08)}
+.paso b{color:#4A1650}.n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#F5A623;color:#4A1650;font-weight:700;margin-right:8px}
+.btn{display:block;text-align:center;margin-top:18px;background:#4A1650;color:#fff;border:0;border-radius:999px;padding:15px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:.85rem;text-decoration:none;width:100%;cursor:pointer}
+.sec{background:#E8541E}.p{font-size:.92rem;color:rgba(27,7,32,.75);line-height:1.55}
+.ios,.android{display:none}
+</style></head><body>
+<div class="c">
+  <p style="font-size:2.4rem;margin:0">📲🎁</p>
+  <h1>Tu revista te espera en la app</h1>
+  <p class="p">La Revista Endulcora se descarga desde la <b>app de Endulcora</b> con los avisos activados (o siendo miembro). Es gratis y tarda 1 minuto.</p>
+
+  <div class="ios">
+    <div class="paso"><span class="n">1</span>Abre <b>endulcora.com</b> en <b>Safari</b>.</div>
+    <div class="paso"><span class="n">2</span>Toca <b>Compartir</b> (el cuadrito con flecha ↑) y luego <b>«Agregar a inicio»</b>.</div>
+    <div class="paso"><span class="n">3</span>Abre la app <b>Endulcora</b> desde tu pantalla de inicio y toca <b>«Permitir»</b> cuando te pida avisos.</div>
+    <div class="paso"><span class="n">4</span>Te llega un aviso con tu revista. Tócalo y descárgala.</div>
+  </div>
+  <div class="android">
+    <div class="paso"><span class="n">1</span>Toca <b>«Instalar la app»</b> aquí abajo.</div>
+    <div class="paso"><span class="n">2</span>Toca <b>«Permitir»</b> cuando te pida avisos.</div>
+    <div class="paso"><span class="n">3</span>Tu revista se descarga en ese momento.</div>
+  </div>
+
+  <button class="btn sec" id="activar">Instalar la app y activar avisos</button>
+  <a class="btn" href="/membresia">Soy miembro: entrar</a>
+  <p class="p" style="margin-top:22px;font-size:.8rem">¿Dudas? <a href="https://wa.me/5215575933916?text=Hola%2C%20no%20puedo%20descargar%20la%20revista">Escríbenos por WhatsApp</a>.</p>
+</div>
+<script src="/vida.js" defer></script>
+<script src="/js/revista-descarga.js"></script>
+<script>
+const esIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+document.querySelectorAll(esIOS?'.ios':'.android').forEach(e=>e.style.display='block');
+const t=new URLSearchParams(location.search).get('t')||'';
+const link='/encuesta/revista/'+encodeURIComponent(t);
+document.getElementById('activar').addEventListener('click',async()=>{
+  const enApp=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  if(esIOS&&!enApp){alert('En iPhone: abre esta página en Safari, toca Compartir y luego «Agregar a inicio». Después abre la app Endulcora.');return;}
+  const ok=window.endulcoraActivarAvisos?await window.endulcoraActivarAvisos():false;
+  if(ok&&t) abrirRevista(link); else if(!ok) alert('Para descargar la revista hay que permitir los avisos de Endulcora. Revisa los permisos de notificaciones de tu teléfono.');
+});
+</script>
+</body></html>
