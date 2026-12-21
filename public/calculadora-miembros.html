@@ -86,12 +86,18 @@ let actual=location.hash.slice(1)||'ins';
 function rendimiento(x){return x.bruto>0&&x.neto>0?Math.min(1,x.neto/x.bruto):1}
 function costoUnit(x){const c=num(x.cantidad);return c>0?num(x.precio)/c:0}
 function costoReal(x){return costoUnit(x)/rendimiento(x)}
+// Ingrediente: insumo, o receta complementaria (id "r:<id>") a su costo por g/ml/pza.
+function subDe(g){return String(g.i||'').startsWith('r:')?D.recetas.find(y=>y.id===g.i.slice(2)):null}
+function costoSub(r,prof){if(prof>4)return 0;const ins=insumosDe(r,prof+1);return ins/Math.max(0.0001,num(r.rindeCant)||1)}
+function insumosDe(r,prof=0){let ins=0;(r.ing||[]).forEach(g=>{const sr=subDe(g);if(sr){ins+=costoSub(sr,prof)*num(g.c);return}const x=D.insumos.find(y=>y.id===g.i);if(x)ins+=costoReal(x)*num(g.c)});return ins}
+function costoIng(g){const sr=subDe(g);if(sr)return costoSub(sr,0)*num(g.c);const x=D.insumos.find(y=>y.id===g.i);return x?costoReal(x)*num(g.c):0}
 function calcReceta(r){
-  let ins=0;(r.ing||[]).forEach(g=>{const x=D.insumos.find(y=>y.id===g.i);if(x)ins+=costoReal(x)*num(g.c)});
+  let ins=insumosDe(r);
   const mano=num(r.minutos)/60*num(r.hora), energia=num(r.energia), emp=num(r.empaque);
   const directo=ins+mano+energia+emp, ind=directo*num(r.indirectos)/100;
-  const total=(directo+ind)/(1-Math.min(.9,num(r.merma)/100)); const porc=Math.max(1,num(r.porciones));
-  return {ins,mano,energia,emp,ind,total,porcion:total/porc,porc};
+  const impv=(directo+ind)*num(r.imprevistos??10)/100;
+  const total=(directo+ind+impv)/(1-Math.min(.9,num(r.merma)/100)); const porc=Math.max(1,num(r.porciones));
+  return {ins,mano,energia,emp,ind,impv,total,porcion:total/porc,porc};
 }
 function precioDe(costo,margen){const v=D.venta, m=Math.min(.95,margen/100);
   const sinImp=costo/(1-m), imp=num(v.impuesto)/100;
@@ -132,10 +138,10 @@ function pMer(){
   </table></div><div class="aviso">La merma de producción (piezas que se rompen o no se venden) se captura en cada receta, en el panel 3.</div></div>`;
 }
 function pRec(){
-  const ops=[['','Elige insumo…'],...D.insumos.map(x=>[x.id,x.nombre+' ('+x.unidad+')'])];
+  const opsDe=r=>[['','Elige insumo…'],...D.insumos.map(x=>[x.id,x.nombre+' ('+x.unidad+')']),...D.recetas.filter(y=>y.id!==r.id&&y.tipo==='complementaria').map(y=>['r:'+y.id,'🥣 '+y.nombre+' ('+(y.rindeUnidad||'g')+')'])];
   return D.recetas.map((r,k)=>{const c=calcReceta(r);return `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><h2 style="flex:1">${inp(`recetas.${k}.nombre`,r.nombre,'text','style="font-weight:700;font-size:16px"')}</h2><button class="x" data-del="recetas.${k}">×</button></div>
   <div class="tabla" style="margin-top:10px"><table><tr><th>Insumo</th><th>Cantidad</th><th class="num">Costo</th><th></th></tr>
-  ${(r.ing||[]).map((g,j)=>{const x=D.insumos.find(y=>y.id===g.i);return `<tr><td><select data-p="recetas.${k}.ing.${j}.i">${opc(ops,g.i)}</select></td><td>${inp(`recetas.${k}.ing.${j}.c`,g.c)}</td><td class="num">${mx(x?costoReal(x)*num(g.c):0)}</td><td><button class="x" data-del="recetas.${k}.ing.${j}">×</button></td></tr>`}).join('')}
+  ${(r.ing||[]).map((g,j)=>{return `<tr><td><select data-p="recetas.${k}.ing.${j}.i">${opc(opsDe(r),g.i)}</select></td><td>${inp(`recetas.${k}.ing.${j}.c`,g.c)}</td><td class="num">${mx(costoIng(g))}</td><td><button class="x" data-del="recetas.${k}.ing.${j}">×</button></td></tr>`}).join('')}
   </table></div><div class="fila"><button class="btn s" data-add="ing.${k}">+ Ingrediente</button></div>
   <div class="grid" style="margin-top:14px">
    <label><span>Rinde (porciones o piezas)</span>${inp(`recetas.${k}.porciones`,r.porciones)}</label>
@@ -144,15 +150,22 @@ function pRec(){
    <label><span>Gas / luz del lote</span>${inp(`recetas.${k}.energia`,r.energia)}</label>
    <label><span>Empaque extra del lote</span>${inp(`recetas.${k}.empaque`,r.empaque)}</label>
    <label><span>Gastos indirectos %</span>${inp(`recetas.${k}.indirectos`,r.indirectos)}</label>
-   <label><span>Merma de producción %</span>${inp(`recetas.${k}.merma`,r.merma)}</label></div>
-  <div class="kpis" style="margin-top:14px"><div class="kpi c"><small>Insumos</small><b>${mx(c.ins)}</b></div><div class="kpi c"><small>Mano de obra</small><b>${mx(c.mano)}</b></div><div class="kpi c"><small>Costo del lote</small><b>${mx(c.total)}</b></div><div class="kpi"><small>Costo por porción</small><b>${mx(c.porcion)}</b></div></div></div>`}).join('')
+   <label><span>Merma de producción %</span>${inp(`recetas.${k}.merma`,r.merma)}</label>
+   <label><span>Imprevistos %</span>${inp(`recetas.${k}.imprevistos`,r.imprevistos??10)}</label>
+   <label><span>Tipo de receta</span><select data-p="recetas.${k}.tipo">${opc([['estandar','Estándar (se vende)'],['complementaria','Complementaria (betún, relleno, salsa…)']],r.tipo||'estandar')}</select></label>
+   ${r.tipo==='complementaria'?`<label><span>Rinde (cantidad total)</span>${inp(`recetas.${k}.rindeCant`,r.rindeCant||'')}</label><label><span>Unidad del rendimiento</span><select data-p="recetas.${k}.rindeUnidad">${opc([['g','g'],['ml','ml'],['pza','pza']],r.rindeUnidad||'g')}</select></label>`:''}
+   <label><span>Clasificación</span>${inp(`recetas.${k}.clasif`,r.clasif||'','text','placeholder="Pasteles, galletas, entradas…"')}</label>
+   <label><span>Tamaño de la porción</span>${inp(`recetas.${k}.porcionTam`,r.porcionTam||'','text','placeholder="ej. 125 g"')}</label></div>
+  <label style="display:block;margin-top:10px"><span>Preparación (pasos)</span><textarea data-p="recetas.${k}.prep" rows="3" style="width:100%">${esc(r.prep||'')}</textarea></label>
+  <div class="fila"><button class="btn s" data-ficha="${k}">🖨️ Imprimir ficha de receta estándar</button></div>
+  <div class="kpis" style="margin-top:14px"><div class="kpi c"><small>Insumos</small><b>${mx(c.ins)}</b></div><div class="kpi c"><small>Mano de obra</small><b>${mx(c.mano)}</b></div><div class="kpi c"><small>Imprevistos</small><b>${mx(c.impv)}</b></div>${r.tipo==='complementaria'?`<div class="kpi"><small>Costo por ${esc(r.rindeUnidad||'g')}</small><b>$${costoSub(r,0).toFixed(4)}</b></div>`:''}<div class="kpi c"><small>Costo del lote</small><b>${mx(c.total)}</b></div><div class="kpi"><small>Costo por porción</small><b>${mx(c.porcion)}</b></div></div></div>`}).join('')
   +`<div class="card"><h2>3 · Receta estandarizada para costos</h2><p class="ayuda">Arma cada receta con tus insumos (cantidades en g, ml o piezas), cuánto rinde, el tiempo de trabajo y los extras. Tip: los recetarios de tu ebook del mes traen las cantidades.</p><div class="fila"><button class="btn p" data-add="receta">+ Nueva receta</button></div></div>`;
 }
 function pVen(){
   const v=D.venta;
   const rows=D.recetas.map(r=>{const c=calcReceta(r);const m=num(r.margen??60);const p=precioDe(c.porcion,m);const comp=(v.competencia[r.id]||'').split(/[,\s]+/).map(num).filter(x=>x>0);const prom=comp.length?comp.reduce((a,b)=>a+b,0)/comp.length:0;
     const dif=prom?(p.mostrador/prom-1)*100:null;
-    return `<tr><td>${esc(r.nombre)}</td><td class="num">${mx(c.porcion)}</td><td><input data-r="${r.id}" data-k="margen" type="number" value="${m}" style="width:70px"></td><td class="num">${pc(c.porcion/(p.sinImp||1)*100)}</td><td class="num">${mx(p.sinImp)}</td><td class="num">${mx(p.conImp)}</td><td class="num"><b>${mx(p.mostrador)}</b></td><td><input data-r="${r.id}" data-k="comp" type="text" placeholder="ej. 65, 80, 72" value="${esc(v.competencia[r.id]||'')}"></td><td class="num">${prom?mx(prom):'—'}</td><td class="num">${dif===null?'—':(dif>0?'+':'')+pc(dif)}</td></tr>`}).join('');
+    return `<tr><td>${esc(r.nombre)}</td><td class="num">${mx(c.porcion)}</td><td><input data-r="${r.id}" data-k="margen" type="number" value="${m}" style="width:70px"></td><td><input data-r="${r.id}" data-k="pcosto" type="number" value="${+(100-m).toFixed(1)}" style="width:70px"></td><td class="num">${mx(p.sinImp)}</td><td class="num">${mx(p.conImp)}</td><td class="num"><b>${mx(p.mostrador)}</b></td><td><input data-r="${r.id}" data-k="comp" type="text" placeholder="ej. 65, 80, 72" value="${esc(v.competencia[r.id]||'')}"></td><td class="num">${prom?mx(prom):'—'}</td><td class="num">${dif===null?'—':(dif>0?'+':'')+pc(dif)}</td>${(()=>{if(!prom)return '<td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td>';const ms=v.incluye?prom/(1+num(v.impuesto)/100):prom;const ut=ms-c.porcion;return `<td class="num">${pc(c.porcion/ms*100)}</td><td class="num">${mx(ut)}</td><td class="num">${pc(ut/ms*100)}</td><td class="num">${(ms/c.porcion).toFixed(2)}×</td>`})()}</tr>`}).join('');
   return `<div class="card"><h2>4 · Precio de venta y precio de carta</h2><p class="ayuda">Elige tu país e impuesto, si tu precio de carta ya lo incluye y a cuánto redondeas. Anota precios de la competencia separados por comas para comparar.</p>
   <div class="grid" style="margin-top:12px">
    <label><span>País</span><select data-p="venta.pais" id="pais">${opc(Object.entries(PAISES).map(([k,x])=>[k,x.n]),v.pais)}</select></label>
@@ -162,8 +175,8 @@ function pVen(){
    <label><span>Comisión de apps de entrega %</span>${inp('venta.app',v.app)}</label>
    <label><span>Redondear a múltiplos de</span>${inp('venta.redondeo',v.redondeo)}</label></div>
   <div class="aviso">Revisa con tu contador tu régimen: algunos alimentos tienen tasa distinta (en México muchos alimentos sin preparar van a 0 %, y consumir en el local o llevar cambia la tasa).</div></div>
-  <div class="card"><div class="tabla"><table><tr><th>Producto</th><th class="num">Costo porción</th><th>Margen %</th><th class="num">Food cost</th><th class="num">Precio sin impuesto</th><th class="num">Con impuesto</th><th class="num">Precio de carta</th><th>Competencia</th><th class="num">Promedio</th><th class="num">Tú vs. mercado</th></tr>${rows||'<tr><td colspan=10 class="ayuda">Primero arma una receta en el panel 3.</td></tr>'}</table></div>
-  <p class="ayuda">Food cost sano en repostería: 25 %–35 %. Si quedas muy arriba del mercado, revisa merma, tamaño de porción o insumos antes de bajar tu margen.</p></div>`;
+  <div class="card"><div class="tabla"><table><tr><th>Producto</th><th class="num">Costo porción</th><th>Margen %</th><th>% de costo</th><th class="num">Precio sin impuesto</th><th class="num">Con impuesto</th><th class="num">Precio de carta</th><th>Competencia</th><th class="num">Promedio</th><th class="num">Tú vs. mercado</th><th class="num">% costo a precio de mercado</th><th class="num">Utilidad $</th><th class="num">Margen de utilidad</th><th class="num">Multiplicador</th></tr>${rows||'<tr><td colspan=14 class="ayuda">Primero arma una receta en el panel 3.</td></tr>'}</table></div>
+  <p class="ayuda">Pon el <b>% de costo</b> que buscas (precio = costo ÷ % de costo; en gastronomía se usa 30 %) o el margen: uno ajusta al otro. Con el precio de la competencia ves tu nuevo % de costo, utilidad y multiplicador. % de costo sano en repostería: 25 %–35 %. Si quedas muy arriba del mercado, revisa merma, tamaño de porción o insumos antes de bajar tu margen.</p></div>`;
 }
 function pSug(){
   const v=D.venta;
@@ -189,10 +202,10 @@ function pEq(){
 
 
 function subePlus(){return `<div class="card" style="background:var(--vino);color:#fff"><h2 style="color:#fff">Desbloquea la calculadora completa</h2><p style="color:#f2dcef">Con <b>Plus ($199)</b>: insumos con tus precios, mermas, recetas estandarizadas, precio con impuestos y comisiones, punto de equilibrio, <b>cotizador por WhatsApp</b> y <b>hoja de producción</b>.</p><p><a class="btn f" style="text-decoration:none" href="/membresia?nivel=plus#niveles">Subir a Plus →</a></p></div>`}
-function pBas(){const b=D.basica;const lote=num(b.lote),pz=Math.max(1,num(b.piezas)),pr=num(b.precio);const costo=lote/pz,gan=pr-costo,m=pr?gan/pr*100:0;
+function pBas(){const b=D.basica;const lote=num(b.lote),pz=Math.max(1,num(b.piezas)),pr=num(b.precio);const costo=lote/pz*(1+num(b.imprevistos??10)/100),gan=pr-costo,m=pr?gan/pr*100:0;const pcs=Math.max(1,num(b.pcosto??30)),sug=costo/(pcs/100);
   return `<div class="card"><h2>Costo y ganancia</h2><p class="ayuda">Pon lo que gastaste en hacer un lote (ingredientes, empaque, gas), cuántas piezas salieron y a cuánto las vendes.</p>
-  <div class="grid" style="margin-top:12px"><label><span>Gasto total del lote</span>${inp('basica.lote',b.lote)}</label><label><span>Piezas que salieron</span>${inp('basica.piezas',b.piezas)}</label><label><span>Precio de venta por pieza</span>${inp('basica.precio',b.precio)}</label></div>
-  <div class="kpis" style="margin-top:14px"><div class="kpi c"><small>Te cuesta cada pieza</small><b>${mx(costo)}</b></div><div class="kpi"><small>Ganas por pieza</small><b>${mx(gan)}</b></div><div class="kpi c"><small>Ganancia del lote</small><b>${mx(gan*pz)}</b></div><div class="kpi c"><small>Margen</small><b>${pc(m)}</b></div></div>
+  <div class="grid" style="margin-top:12px"><label><span>Gasto total del lote</span>${inp('basica.lote',b.lote)}</label><label><span>Piezas que salieron</span>${inp('basica.piezas',b.piezas)}</label><label><span>Precio de venta por pieza</span>${inp('basica.precio',b.precio)}</label><label><span>Imprevistos %</span>${inp('basica.imprevistos',b.imprevistos??10)}</label><label><span>% de costo que buscas</span>${inp('basica.pcosto',b.pcosto??30)}</label></div>
+  <div class="kpis" style="margin-top:14px"><div class="kpi c"><small>Te cuesta cada pieza</small><b>${mx(costo)}</b></div><div class="kpi"><small>Ganas por pieza</small><b>${mx(gan)}</b></div><div class="kpi c"><small>Ganancia del lote</small><b>${mx(gan*pz)}</b></div><div class="kpi c"><small>Margen</small><b>${pc(m)}</b></div><div class="kpi c"><small>% de costo real</small><b>${pc(pr?costo/pr*100:0)}</b></div><div class="kpi"><small>Precio sugerido (${pcs} % de costo)</small><b>${mx(sug)}</b></div></div>
   ${m<40&&pr?'<div class="aviso">Tu margen está bajo. En repostería se recomienda ganar al menos 50 % del precio.</div>':''}</div>`+subePlus()}
 function pCot(){const c=D.cot,v=D.venta;const ops=[['','Elige producto…'],...D.recetas.map(r=>[r.id,r.nombre])];
   let sub=0;const filas=c.items.map((it,k)=>{const r=D.recetas.find(x=>x.id===it.r);let pu=0;if(r){const cc=calcReceta(r),p=precioDe(cc.porcion,num(r.margen??60));pu=c.canal==='tarjeta'?p.tarjeta:c.canal==='app'?p.app:p.mostrador}
@@ -208,7 +221,7 @@ function pCot(){const c=D.cot,v=D.venta;const ops=[['','Elige producto…'],...D
 function textoCot(){const c=D.cot;let sub=0;const L=c.items.map(it=>{const r=D.recetas.find(x=>x.id===it.r);if(!r)return '';const cc=calcReceta(r),p=precioDe(cc.porcion,num(r.margen??60));const pu=c.canal==='tarjeta'?p.tarjeta:c.canal==='app'?p.app:p.mostrador;sub+=pu*num(it.n);return `• ${num(it.n)} × ${r.nombre}: ${mx(pu*num(it.n))}`}).filter(Boolean);
   const total=sub+num(c.envio);return `Hola ${c.cliente||''} 👋\nTe comparto tu cotización:\n\n${L.join('\n')}${num(c.envio)?`\n• Envío: ${mx(num(c.envio))}`:''}\n\n*Total: ${mx(total)}*\nAnticipo para apartar (${num(c.anticipo)} %): ${mx(total*num(c.anticipo)/100)}${c.notas?`\n\n📝 ${c.notas}`:''}\n\n¿Te lo aparto?`}
 function pProd(){const ops=[['','Elige receta…'],...D.recetas.map(r=>[r.id,r.nombre])];const tot={};let costo=0,min=0;
-  const filas=D.prod.items.map((it,k)=>{const r=D.recetas.find(x=>x.id===it.r);const lotes=num(it.n);if(r){(r.ing||[]).forEach(g=>{const x=D.insumos.find(y=>y.id===g.i);if(!x)return;const t=tot[x.id]||(tot[x.id]={x,cant:0});t.cant+=num(g.c)*lotes/rendimiento(x)});costo+=calcReceta(r).total*lotes;min+=num(r.minutos)*lotes}
+  const filas=D.prod.items.map((it,k)=>{const r=D.recetas.find(x=>x.id===it.r);const lotes=num(it.n);if(r){const exp=(rr,f,prof)=>{if(prof>4)return;(rr.ing||[]).forEach(g=>{const sr=subDe(g);if(sr){exp(sr,f*num(g.c)/Math.max(0.0001,num(sr.rindeCant)||1),prof+1);return}const x=D.insumos.find(y=>y.id===g.i);if(!x)return;const t=tot[x.id]||(tot[x.id]={x,cant:0});t.cant+=num(g.c)*f/rendimiento(x)})};exp(r,lotes,0);costo+=calcReceta(r).total*lotes;min+=num(r.minutos)*lotes}
    return `<tr><td><select data-p="prod.items.${k}.r">${opc(ops,it.r)}</select></td><td>${inp(`prod.items.${k}.n`,it.n)}</td><td class="num">${r?num(r.porciones)*lotes:0}</td><td><button class="x" data-del="prod.items.${k}">×</button></td></tr>`}).join('');
   const lista=Object.values(tot).map(t=>`<tr><td>${esc(t.x.nombre)}</td><td class="num">${t.cant.toLocaleString('es-MX',{maximumFractionDigits:1})} ${t.x.unidad}</td><td class="num">${mx(t.cant*costoUnit(t.x))}</td></tr>`).join('');
   return `<div class="card"><h2>Hoja de producción</h2><p class="ayuda">Elige qué vas a producir y cuántos lotes. Te da la lista de compras consolidada (ya con merma), el costo y el tiempo.</p>
@@ -220,17 +233,18 @@ function pProd(){const ops=[['','Elige receta…'],...D.recetas.map(r=>[r.id,r.n
 function setPath(p,val){const k=p.split('.');let o=D;for(let i=0;i<k.length-1;i++)o=o[k[i]];const last=k[k.length-1];o[last]=(typeof o[last]==='number'||val===''&&!isNaN(o[last]))&&val!==''?num(val):val;
   if(p==='venta.incluye')D.venta.incluye=val==='true';
   if(p==='venta.pais'){D.venta.pais=val;D.venta.impuesto=PAISES[val].iva}}
-function numPath(p){return /\.(cantidad|precio|bruto|neto|c|porciones|minutos|hora|energia|empaque|indirectos|merma|impuesto|tarjeta|app|redondeo|m|lote|piezas|n|envio|anticipo)$/.test(p)}
+function numPath(p){return /\.(cantidad|precio|bruto|neto|c|porciones|minutos|hora|energia|empaque|indirectos|merma|imprevistos|rindeCant|pcosto|impuesto|tarjeta|app|redondeo|m|lote|piezas|n|envio|anticipo)$/.test(p)}
 document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.p){const p=t.dataset.p;let v=t.value;const k=p.split('.');let o=D;for(let i=0;i<k.length-1;i++)o=o[k[i]];
     if(p==='venta.incluye')o.incluye=v==='true';else if(p==='venta.pais'){o.pais=v;o.impuesto=PAISES[v].iva}else o[k[k.length-1]]=numPath(p)?num(v):v;}
-  else if(t.dataset.r){const r=D.recetas.find(x=>x.id===t.dataset.r);if(t.dataset.k==='margen')r.margen=num(t.value);else D.venta.competencia[r.id]=t.value}
+  else if(t.dataset.r){const r=D.recetas.find(x=>x.id===t.dataset.r);if(t.dataset.k==='margen')r.margen=num(t.value);else if(t.dataset.k==='pcosto')r.margen=Math.max(0,100-num(t.value));else D.venta.competencia[r.id]=t.value}
   else if(t.dataset.mz){D.mezcla[t.dataset.mz]=num(t.value)}
   else return;
   render();guardar();
 });
 document.addEventListener('click',e=>{const t=e.target;
   if(t.id==='bWa'){const tel=String(D.cot.tel||'').replace(/\D/g,'').slice(-10);window.open('https://wa.me/'+(tel?'52'+tel:'')+'?text='+encodeURIComponent(textoCot()),'_blank');fetch('/api/membresia/reto/cotizacion',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).catch(()=>{});return}
+  if(t.dataset.ficha!==undefined){imprimirFicha(D.recetas[+t.dataset.ficha]);return}
   if(t.dataset.t==='lock'){location.href='/membresia?nivel=plus#niveles';return}
   if(t.dataset.t){actual=t.dataset.t;location.hash=actual;render();window.scrollTo(0,0);return}
   if(t.dataset.del){if(!confirmarBorrado(t.dataset.del))return;const k=t.dataset.del.split('.');let o=D;for(let i=0;i<k.length-1;i++)o=o[k[i]];o.splice(+k[k.length-1],1);render();guardar();return}
@@ -244,6 +258,14 @@ document.addEventListener('click',e=>{const t=e.target;
   render();guardar();
 });
 function confirmarBorrado(){return true}
+function imprimirFicha(r){const c=calcReceta(r),m=num(r.margen??60),p=precioDe(c.porcion,m),hoy=new Date().toLocaleDateString('es-MX',{month:'long',year:'numeric'});
+  const filas=(r.ing||[]).map(g=>{const sr=subDe(g),x=sr?null:D.insumos.find(y=>y.id===g.i);if(!sr&&!x)return '';const u=sr?(sr.rindeUnidad||'g'):x.unidad;const cu=sr?costoSub(sr,0):costoUnit(x);const rd=sr?1:rendimiento(x);return `<tr><td>${esc(sr?sr.nombre:x.nombre)}</td><td>${num(g.c)} ${u}</td><td>${(rd*100).toFixed(0)} %</td><td>$${cu.toFixed(4)}</td><td>${mx(costoIng(g))}</td></tr>`}).join('');
+  const w=window.open('','_blank');w.document.write(`<html><head><title>${esc(r.nombre)}</title><style>body{font-family:Arial;padding:24px;color:#222}h1{color:#4E1454;margin:0 0 6px}table{border-collapse:collapse;width:100%;margin-top:12px}td,th{border:1px solid #bbb;padding:6px;font-size:13px;text-align:left}th{background:#f3e6f4}.g{display:grid;grid-template-columns:1fr 1fr;gap:4px 20px;font-size:13px}</style></head><body>
+  <h1>${esc(r.nombre)}</h1><div class="g"><div>Tipo de receta: <b>${r.tipo==='complementaria'?'Complementaria':'Estándar'}</b></div><div>Clasificación: <b>${esc(r.clasif||'—')}</b></div><div>Rendimiento: <b>${r.tipo==='complementaria'?num(r.rindeCant)+' '+(r.rindeUnidad||'g'):c.porc+' porciones'}</b></div><div>Tamaño de la porción: <b>${esc(r.porcionTam||'—')}</b></div><div>Fecha: <b>${hoy}</b></div></div>
+  <table><tr><th>Ingrediente</th><th>Cantidad</th><th>% rend.</th><th>Costo unitario</th><th>Importe</th></tr>${filas}</table>
+  <table><tr><td>Costo de ingredientes</td><td>${mx(c.ins)}</td><td>Mano de obra, energía y empaque</td><td>${mx(c.mano+c.energia+c.emp)}</td></tr><tr><td>Indirectos</td><td>${mx(c.ind)}</td><td>Imprevistos (${num(r.imprevistos??10)} %)</td><td>${mx(c.impv)}</td></tr><tr><td><b>Costo total del lote</b></td><td><b>${mx(c.total)}</b></td><td><b>Costo por porción</b></td><td><b>${mx(c.porcion)}</b></td></tr>
+  ${r.tipo==='complementaria'?'':`<tr><td>% de costo</td><td>${(100-m).toFixed(1)} %</td><td>Precio sin impuesto</td><td>${mx(p.sinImp)}</td></tr><tr><td>Precio con impuesto</td><td>${mx(p.conImp)}</td><td><b>Precio de carta</b></td><td><b>${mx(p.mostrador)}</b></td></tr>`}</table>
+  <h3>Preparación</h3><div style="white-space:pre-wrap;font-size:13px">${esc(r.prep||'')}</div><p style="font-size:11px;color:#888;margin-top:24px">Calculadora de costos · Endulcora</p><script>print()<\/script></body></html>`);w.document.close()}
 
 // ---------- guardado ----------
 function estado(t){$('#estado').textContent=t}
