@@ -864,6 +864,45 @@ router.put('/calculadora', express.json({ limit: '450kb' }), (req, res) => {
   res.json({ ok: true });
 });
 
+
+// Descarga del eBook del mes con marca de agua personal (Plus y Emprendedor,
+// dueño 21 dic 2026). Cada página lleva nombre, correo y folio del miembro.
+router.get('/ebooks/:id/descargar', async (req, res) => {
+  const usuario = req.session && req.session.userId ? store.getUserById(req.session.userId) : null;
+  if (!tieneNivel(usuario, 'plus')) return res.status(403).send('La descarga en PDF es para miembros Plus y Emprendedor.');
+  const id = Number(req.params.id);
+  const producto = productosLegiblesMembresia().find((p) => p.id === id);
+  if (!producto) return res.status(404).send('Ese eBook no está disponible.');
+  const est = estadoDesbloqueo(usuario);
+  if (est.mensual && !est.ids.has(id)) return res.status(403).send('Primero desbloquea este eBook en tu portal.');
+  const ruta = rutaArchivoProducto(producto);
+  if (!fs.existsSync(ruta)) return res.status(404).send('Archivo no encontrado.');
+  try {
+    const { PDFDocument, StandardFonts, rgb, degrees } = require('pdf-lib');
+    const pdf = await PDFDocument.load(fs.readFileSync(ruta), { ignoreEncryption: true });
+    const font = await pdf.embedFont(StandardFonts.Helvetica);
+    const folio = `EB-${usuario.id}-${id}`;
+    const limpio = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\x20-\x7E]/g, '');
+    const texto = limpio(`Licencia de uso personal: ${usuario.nombre || ''} · ${usuario.email} · Folio ${folio} · Prohibida su distribucion`).replace(/·/g, '-');
+    for (const page of pdf.getPages()) {
+      const { width, height } = page.getSize();
+      const size = Math.max(6, Math.min(9, width / 80));
+      page.drawText(texto, { x: 18, y: 10, size, font, color: rgb(0.45, 0.45, 0.45), opacity: 0.85 });
+      page.drawText(limpio(usuario.nombre || usuario.email), { x: width * 0.18, y: height * 0.35, size: Math.min(40, width / 14), font, color: rgb(0.5, 0.5, 0.5), opacity: 0.07, rotate: degrees(35) });
+    }
+    pdf.setTitle(`${producto.titulo} - licencia de ${limpio(usuario.nombre || usuario.email)}`);
+    const bytes = await pdf.save();
+    const lista = Array.isArray(usuario.ebooksDescargados) ? usuario.ebooksDescargados : [];
+    store.updateUser(usuario.id, { ebooksDescargados: [...lista, { id, fecha: new Date().toISOString() }].slice(-100) });
+    res.setHeader('Content-Type', 'application/pdf');
+    res.setHeader('Content-Disposition', `attachment; filename="${limpio(producto.titulo).replace(/[^A-Za-z0-9]+/g, '_')}_${folio}.pdf"`);
+    res.end(Buffer.from(bytes));
+  } catch (e) {
+    console.error('[membresia] Error al generar el PDF con marca de agua:', e.message);
+    res.status(500).send('No se pudo preparar tu PDF. Intenta de nuevo en un momento.');
+  }
+});
+
 module.exports = router;
 module.exports.nivelDe = nivelDe;
 module.exports.tieneNivel = tieneNivel;
