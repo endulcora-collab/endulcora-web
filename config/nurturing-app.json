@@ -100,194 +100,6 @@
       "url": "/calendario"
     },
     {
-      "id": "14-20dic-01",
-      "fecha": "2026-12-14",
-      "hora": "20:00",
-      "titulo": "🗓️ ¡Ya llegaron los talleres de esta semana! 🙌",
-      "cuerpo": "Del jueves 17 al domingo 20: talleres en Nativitas y División. Aparta con $400.",
-      "url": "/calendario",
-      "imagen": "/img/app/nurturing/14-20dic/01.jpg"
-    },
-    {
-      "id": "14-20dic-02",
-      "fecha": "2026-12-15",
-      "hora": "11:00",
-      "titulo": "Parece vela, se enciende… ¡y se come! 🕯️",
-      "cuerpo": "División del Norte · jueves 17 o sábado 19 de diciembre · 10:00 AM a 2:00 PM",
-      "url": "/talleres/velas-comestibles-para-emprender",
-      "imagen": "/img/app/nurturing/14-20dic/02.jpg"
-    },
-    {
-      "id": "14-20dic-03",
-      "fecha": "2026-12-15",
-      "hora": "14:00",
-      "titulo": "La caja de trufas que todos quieren regalar esta Navidad. 🎁",
-      "cuerpo": "División del Norte · jueves 17 o sábado 19 de diciembre · 4:00 PM a 8:00 PM",
-      "url": "/talleres/trufas-navidenas",
-      "imagen": "/img/app/nurturing/14-20dic/03.jpg"
-    },
-    {
-      "id": "14-20dic-04",
-      "fecha": "2026-12-15",
-      "hora": "18:00",
-      "titulo": "Macarons lisos, con «pie» y sin grietas. 💜",
-      "cuerpo": "Nativitas · jueves 17 o sábado 19 de diciembre · 10:00 AM a 2:00 PM",
-      "url": "/talleres/macarons-para-principiantes",
-      "imagen": "/img/app/nurturing/14-20dic/04.jpg"
-    },
-    {
-      "id": "14-20dic-05",
-      "fecha": "2026-12-16",
-      "hora": "11:00",
-      "titulo": "Postres sin azúcar añadida, con sabor de verdad. 💚",
-      "cuerpo": "Nativitas · jueves 17 o sábado 19 de diciembre · 10:00 AM a 2:00 PM",
-      "url": "/talleres/postres-para-diabeticos",
-      "imagen": "/img/app/nurturing/14-20dic/05.jpg"
-    },
-    {
-      "id": "14-20dic-06",
-      "fecha": "2026-12-16",
-      "hora": "14:00",
-      "titulo": "Postres ricos, con menos azúcar y menos harina. 🌿",
-      "cuerpo": "Nativitas · jueves 17 o sábado 19 de diciembre · 4:00 PM a 8:00 PM",
-      "url": "/talleres/postres-saludables",
-      "imagen": "/img/app/nurturing/14-20dic/06.jpg"
-    },
-    {
-      "id": "14-20dic-07",
-      "fecha": "2026-12-16",
-      "hora": "18:00",
-      "titulo": "La rosca clásica que vas a vender en enero. 👑",
-      "cuerpo": "Nativitas · jueves 17 o sábado 19 de diciembre · 4:00 PM a 8:00 PM",
-      "url": "/talleres/rosca-de-reyes-para-venta",
-      "imagen": "/img/app/nurturing/14-20dic/07.jpg"
-    },
-    {
-      "id": "14-20dic-09",
-      "fecha": "2026-12-17",
-      "hora": "11:00",
-      "titulo": "La tabla que se roba las posadas (y que puedes vender). 🧀",
-      "cuerpo": "División del Norte · viernes 18 o domingo 20 de diciembre · 10:00 AM a 2:00 PM",
-      "url": "/talleres/charcuteria-para-emprender",
-      "imagen": "/img/app/nurturing/14-20dic/08.jpg"
-    },
-    {
-      "id": "14-20dic-10",
-      "fecha": "2026-12-17",
-      "hora": "14:00",
-      "titulo": "Bases que no se encogen ni se humedecen. 🥧",
-      "cuerpo": "División del Norte · viernes 18 o domingo 20 de diciembre · 4:00 PM a 8:00 PM",
-      "url": "/talleres/pays-y-tartas-5",
-      "imagen": "/img/app/nurturing/14-20dic/09.jpg"
-    },
-    {
-      "id": "14-20dic-11",
-      "fecha": "2026-12-17",
-      "hora": "18:00",
-      "titulo": "Tu cena de Navidad completa, sin estrés y sin gastar de…",
-      "cuerpo": "Nativitas · viernes 18 o domingo 20 de diciembre · 10:00 AM a 2:00 PM",
-      "url": "/talleres/cena-navidena",
-      "imagen": "/img/app/nurturing/14-20dic/10.jpg"
-    },
-    {
-      "id": "14-20dic-12",
-      "fecha": "2026-12-18",
-      "hora": "11:00",
-      "titulo": "Galletas de aparador para esta Navidad. 🎄",
-      "cuerpo": "Nativitas · viernes 18 o domingo 20 de diciembre · 10:00 AM a 2:00 PM",
-      "url": "/talleres/galleta-decorada-navidena-7",
-      "imagen": "/img/app/nurturing/14-20dic/11.jpg"
-    },
-    {
-      "id": "14-20dic-13",
-      "fecha": "2026-12-18",
-      "hora": "14:00",
-      "titulo": "8 cocteles navideños para ser el mejor anfitrión de la…",
-      "cuerpo": "Nativitas · viernes 18 o domingo 20 de diciembre · 4:00 PM a 8:00 PM",
-      "url": "/talleres/cocteleria-navidena",
-      "imagen": "/img/app/nurturing/14-20dic/12.jpg"
-    },
-    {
-      "id": "14-20dic-15",
-      "fecha": "2026-12-18",
-      "hora": "20:00",
-      "titulo": "🙌 ¡Este fin de semana todavía hay lugar!",
-      "cuerpo": "Todavía hay lugar en Nativitas y División. Si lo estabas pensando, es ahora ⏰",
-      "url": "/calendario",
-      "imagen": "/img/app/nurturing/14-20dic/14.jpg"
-    },
-    {
-      "id": "14-20dic-16",
-      "fecha": "2026-12-19",
-      "hora": "19:00",
-      "titulo": "⏰ ¡Última llamada para mañana domingo! 🏃‍♀️",
-      "cuerpo": "Mañana domingo todavía puedes entrar a tu taller. Aparta hoy con $400.",
-      "url": "/calendario"
-    },
-    {
-      "id": "21-27dic-01",
-      "fecha": "2026-12-21",
-      "hora": "20:00",
-      "titulo": "🗓️ ¡Ya llegaron los talleres de esta semana! 🙌",
-      "cuerpo": "Del miércoles 23 al sábado 26: talleres en Nativitas y División. Aparta con $400.",
-      "url": "/calendario",
-      "imagen": "/img/app/nurturing/21-27dic/01.jpg"
-    },
-    {
-      "id": "21-27dic-02",
-      "fecha": "2026-12-22",
-      "hora": "11:00",
-      "titulo": "La caja de trufas que todos quieren regalar esta Navidad. 🎁",
-      "cuerpo": "División del Norte · miércoles 23 o sábado 26 de diciembre · 10:00 AM a 2:00 PM",
-      "url": "/talleres/trufas-navidenas-3",
-      "imagen": "/img/app/nurturing/21-27dic/02.jpg"
-    },
-    {
-      "id": "21-27dic-03",
-      "fecha": "2026-12-22",
-      "hora": "14:00",
-      "titulo": "Parece vela, se enciende… ¡y se come! 🕯️",
-      "cuerpo": "División del Norte · miércoles 23 o sábado 26 de diciembre · 4:00 PM a 8:00 PM",
-      "url": "/talleres/velas-comestibles-para-emprender-3",
-      "imagen": "/img/app/nurturing/21-27dic/03.jpg"
-    },
-    {
-      "id": "21-27dic-04",
-      "fecha": "2026-12-22",
-      "hora": "18:00",
-      "titulo": "Postres ricos, con menos azúcar y menos harina. 🌿",
-      "cuerpo": "Nativitas · miércoles 23 o sábado 26 de diciembre · 10:00 AM a 2:00 PM",
-      "url": "/talleres/postres-saludables-3",
-      "imagen": "/img/app/nurturing/21-27dic/04.jpg"
-    },
-    {
-      "id": "21-27dic-05",
-      "fecha": "2026-12-23",
-      "hora": "11:00",
-      "titulo": "La rosca clásica que vas a vender en enero. 👑",
-      "cuerpo": "Nativitas · miércoles 23 o sábado 26 de diciembre · 10:00 AM a 2:00 PM",
-      "url": "/talleres/rosca-de-reyes-para-venta-3",
-      "imagen": "/img/app/nurturing/21-27dic/05.jpg"
-    },
-    {
-      "id": "21-27dic-06",
-      "fecha": "2026-12-23",
-      "hora": "14:00",
-      "titulo": "Macarons lisos, con «pie» y sin grietas. 💜",
-      "cuerpo": "Nativitas · miércoles 23 o sábado 26 de diciembre · 4:00 PM a 8:00 PM",
-      "url": "/talleres/macarons-para-principiantes-3",
-      "imagen": "/img/app/nurturing/21-27dic/06.jpg"
-    },
-    {
-      "id": "21-27dic-09",
-      "fecha": "2026-12-23",
-      "hora": "20:45",
-      "titulo": "🙌 ¡Este fin de semana todavía hay lugar!",
-      "cuerpo": "Todavía hay lugar en Nativitas y División. Si lo estabas pensando, es ahora ⏰",
-      "url": "/calendario",
-      "imagen": "/img/app/nurturing/21-27dic/08.jpg"
-    },
-    {
       "id": "23-29nov-01",
       "fecha": "2026-11-23",
       "hora": "20:00",
@@ -371,95 +183,6 @@
     {
       "id": "23-29nov-11",
       "fecha": "2026-11-28",
-      "hora": "19:00",
-      "titulo": "⏰ ¡Última llamada para mañana domingo! 🏃‍♀️",
-      "cuerpo": "Mañana domingo todavía puedes entrar a tu taller. Aparta hoy con $400.",
-      "url": "/calendario"
-    },
-    {
-      "id": "28dic-3ene-01",
-      "fecha": "2026-12-28",
-      "hora": "20:00",
-      "titulo": "🗓️ ¡Ya llegaron los talleres de esta semana! 🙌",
-      "cuerpo": "Del miércoles 30 al domingo 3: talleres en Nativitas y División. Aparta con $400.",
-      "url": "/calendario",
-      "imagen": "/img/app/nurturing/28dic-3ene/01.jpg"
-    },
-    {
-      "id": "28dic-3ene-02",
-      "fecha": "2026-12-29",
-      "hora": "11:00",
-      "titulo": "Bases que no se encogen ni se humedecen. 🥧",
-      "cuerpo": "División del Norte · miércoles 30 de diciembre o sábado 2 de enero · 10:00 AM a 2:00 PM",
-      "url": "/talleres/pays-y-tartas-7",
-      "imagen": "/img/app/nurturing/28dic-3ene/02.jpg"
-    },
-    {
-      "id": "28dic-3ene-03",
-      "fecha": "2026-12-29",
-      "hora": "14:00",
-      "titulo": "La tabla que se roba las posadas (y que puedes vender). 🧀",
-      "cuerpo": "División del Norte · miércoles 30 de diciembre o sábado 2 de enero · 4:00 PM a 8:00 PM",
-      "url": "/talleres/charcuteria-para-emprender-3",
-      "imagen": "/img/app/nurturing/28dic-3ene/03.jpg"
-    },
-    {
-      "id": "28dic-3ene-04",
-      "fecha": "2026-12-29",
-      "hora": "18:00",
-      "titulo": "Gruesas, crujientes por fuera y suaves por dentro. 🍪",
-      "cuerpo": "Nativitas · miércoles 30 de diciembre o sábado 2 de enero · 10:00 AM a 2:00 PM",
-      "url": "/talleres/galletas-ny",
-      "imagen": "/img/app/nurturing/28dic-3ene/04.jpg"
-    },
-    {
-      "id": "28dic-3ene-05",
-      "fecha": "2026-12-30",
-      "hora": "11:00",
-      "titulo": "Los postres japoneses que están de moda. 🍡",
-      "cuerpo": "Nativitas · miércoles 30 de diciembre o sábado 2 de enero · 10:00 AM a 2:00 PM",
-      "url": "/talleres/postres-japoneses",
-      "imagen": "/img/app/nurturing/28dic-3ene/05.jpg"
-    },
-    {
-      "id": "28dic-3ene-06",
-      "fecha": "2026-12-30",
-      "hora": "14:00",
-      "titulo": "Crujientes por fuera, con el famoso cheese pull por…",
-      "cuerpo": "Nativitas · miércoles 30 de diciembre o sábado 2 de enero · 4:00 PM a 8:00 PM",
-      "url": "/talleres/banderillas-coreanas-3",
-      "imagen": "/img/app/nurturing/28dic-3ene/06.jpg"
-    },
-    {
-      "id": "28dic-3ene-07",
-      "fecha": "2026-12-30",
-      "hora": "18:00",
-      "titulo": "Las bebidas más virales y vendibles del momento. 🧋",
-      "cuerpo": "Nativitas · miércoles 30 de diciembre o sábado 2 de enero · 4:00 PM a 8:00 PM",
-      "url": "/talleres/bubble-tea",
-      "imagen": "/img/app/nurturing/28dic-3ene/07.jpg"
-    },
-    {
-      "id": "28dic-3ene-09",
-      "fecha": "2026-12-31",
-      "hora": "11:00",
-      "titulo": "8 sabores de palomitas gourmet para vender o regalar. 🍿",
-      "cuerpo": "División del Norte · domingo 3 de enero · 4:00 PM a 8:00 PM",
-      "url": "/calendario",
-      "imagen": "/img/app/nurturing/28dic-3ene/08.jpg"
-    },
-    {
-      "id": "28dic-3ene-10",
-      "fecha": "2026-12-31",
-      "hora": "20:00",
-      "titulo": "🙌 ¡Este fin de semana todavía hay lugar!",
-      "cuerpo": "Todavía hay lugar en Nativitas y División. Si lo estabas pensando, es ahora ⏰",
-      "url": "/calendario",
-      "imagen": "/img/app/nurturing/28dic-3ene/09.jpg"
-    },
-    {
-      "id": "28dic-3ene-11",
-      "fecha": "2027-01-02",
       "hora": "19:00",
       "titulo": "⏰ ¡Última llamada para mañana domingo! 🏃‍♀️",
       "cuerpo": "Mañana domingo todavía puedes entrar a tu taller. Aparta hoy con $400.",
@@ -696,6 +419,391 @@
       "titulo": "⏰ ¡Última llamada para mañana domingo! 🏃‍♀️",
       "cuerpo": "Mañana domingo todavía puedes entrar a tu taller. Aparta hoy con $400.",
       "url": "/calendario"
+    },
+    {
+      "id": "14-20dic-01",
+      "fecha": "2026-12-14",
+      "hora": "20:00",
+      "titulo": "🗓️ ¡Ya llegaron los talleres de esta semana! 🙌",
+      "cuerpo": "Del jueves 17 al domingo 20: talleres en Nativitas y División. Aparta con $400.",
+      "url": "/calendario",
+      "imagen": "/img/app/nurturing/14-20dic/01.jpg"
+    },
+    {
+      "id": "14-20dic-02",
+      "fecha": "2026-12-15",
+      "hora": "11:00",
+      "titulo": "Parece vela, se enciende… ¡y se come! 🕯️",
+      "cuerpo": "División del Norte · jueves 17 o sábado 19 de diciembre · 10:00 AM a 2:00 PM",
+      "url": "/talleres/velas-comestibles-para-emprender",
+      "imagen": "/img/app/nurturing/14-20dic/02.jpg"
+    },
+    {
+      "id": "14-20dic-03",
+      "fecha": "2026-12-15",
+      "hora": "14:00",
+      "titulo": "La caja de trufas que todos quieren regalar esta Navidad. 🎁",
+      "cuerpo": "División del Norte · jueves 17 o sábado 19 de diciembre · 4:00 PM a 8:00 PM",
+      "url": "/talleres/trufas-navidenas",
+      "imagen": "/img/app/nurturing/14-20dic/03.jpg"
+    },
+    {
+      "id": "14-20dic-04",
+      "fecha": "2026-12-15",
+      "hora": "18:00",
+      "titulo": "Macarons lisos, con «pie» y sin grietas. 💜",
+      "cuerpo": "Nativitas · jueves 17 o sábado 19 de diciembre · 10:00 AM a 2:00 PM",
+      "url": "/talleres/macarons-para-principiantes",
+      "imagen": "/img/app/nurturing/14-20dic/04.jpg"
+    },
+    {
+      "id": "14-20dic-05",
+      "fecha": "2026-12-16",
+      "hora": "11:00",
+      "titulo": "Postres sin azúcar añadida, con sabor de verdad. 💚",
+      "cuerpo": "Nativitas · jueves 17 o sábado 19 de diciembre · 10:00 AM a 2:00 PM",
+      "url": "/talleres/postres-para-diabeticos",
+      "imagen": "/img/app/nurturing/14-20dic/05.jpg"
+    },
+    {
+      "id": "14-20dic-06",
+      "fecha": "2026-12-16",
+      "hora": "14:00",
+      "titulo": "Postres ricos, con menos azúcar y menos harina. 🌿",
+      "cuerpo": "Nativitas · jueves 17 o sábado 19 de diciembre · 4:00 PM a 8:00 PM",
+      "url": "/talleres/postres-saludables",
+      "imagen": "/img/app/nurturing/14-20dic/06.jpg"
+    },
+    {
+      "id": "14-20dic-07",
+      "fecha": "2026-12-16",
+      "hora": "18:00",
+      "titulo": "La rosca clásica que vas a vender en enero. 👑",
+      "cuerpo": "Nativitas · jueves 17 o sábado 19 de diciembre · 4:00 PM a 8:00 PM",
+      "url": "/talleres/rosca-de-reyes-para-venta",
+      "imagen": "/img/app/nurturing/14-20dic/07.jpg"
+    },
+    {
+      "id": "14-20dic-09",
+      "fecha": "2026-12-17",
+      "hora": "11:00",
+      "titulo": "La tabla que se roba las posadas (y que puedes vender). 🧀",
+      "cuerpo": "División del Norte · viernes 18 o domingo 20 de diciembre · 10:00 AM a 2:00 PM",
+      "url": "/talleres/charcuteria-para-emprender",
+      "imagen": "/img/app/nurturing/14-20dic/08.jpg"
+    },
+    {
+      "id": "14-20dic-10",
+      "fecha": "2026-12-17",
+      "hora": "14:00",
+      "titulo": "Bases que no se encogen ni se humedecen. 🥧",
+      "cuerpo": "División del Norte · viernes 18 o domingo 20 de diciembre · 4:00 PM a 8:00 PM",
+      "url": "/talleres/pays-y-tartas-5",
+      "imagen": "/img/app/nurturing/14-20dic/09.jpg"
+    },
+    {
+      "id": "14-20dic-11",
+      "fecha": "2026-12-17",
+      "hora": "18:00",
+      "titulo": "Tu cena de Navidad completa, sin estrés y sin gastar de…",
+      "cuerpo": "Nativitas · viernes 18 o domingo 20 de diciembre · 10:00 AM a 2:00 PM",
+      "url": "/talleres/cena-navidena",
+      "imagen": "/img/app/nurturing/14-20dic/10.jpg"
+    },
+    {
+      "id": "14-20dic-12",
+      "fecha": "2026-12-18",
+      "hora": "11:00",
+      "titulo": "Galletas de aparador para esta Navidad. 🎄",
+      "cuerpo": "Nativitas · viernes 18 o domingo 20 de diciembre · 10:00 AM a 2:00 PM",
+      "url": "/talleres/galleta-decorada-navidena-7",
+      "imagen": "/img/app/nurturing/14-20dic/11.jpg"
+    },
+    {
+      "id": "14-20dic-13",
+      "fecha": "2026-12-18",
+      "hora": "14:00",
+      "titulo": "8 cocteles navideños para ser el mejor anfitrión de la…",
+      "cuerpo": "Nativitas · viernes 18 o domingo 20 de diciembre · 4:00 PM a 8:00 PM",
+      "url": "/talleres/cocteleria-navidena",
+      "imagen": "/img/app/nurturing/14-20dic/12.jpg"
+    },
+    {
+      "id": "14-20dic-15",
+      "fecha": "2026-12-18",
+      "hora": "20:00",
+      "titulo": "🙌 ¡Este fin de semana todavía hay lugar!",
+      "cuerpo": "Todavía hay lugar en Nativitas y División. Si lo estabas pensando, es ahora ⏰",
+      "url": "/calendario",
+      "imagen": "/img/app/nurturing/14-20dic/14.jpg"
+    },
+    {
+      "id": "14-20dic-16",
+      "fecha": "2026-12-19",
+      "hora": "19:00",
+      "titulo": "⏰ ¡Última llamada para mañana domingo! 🏃‍♀️",
+      "cuerpo": "Mañana domingo todavía puedes entrar a tu taller. Aparta hoy con $400.",
+      "url": "/calendario"
+    },
+    {
+      "id": "21-27dic-01",
+      "fecha": "2026-12-21",
+      "hora": "20:00",
+      "titulo": "🗓️ ¡Ya llegaron los talleres de esta semana! 🙌",
+      "cuerpo": "Del miércoles 23 al sábado 26: talleres en Nativitas y División. Aparta con $400.",
+      "url": "/calendario",
+      "imagen": "/img/app/nurturing/21-27dic/01.jpg"
+    },
+    {
+      "id": "21-27dic-02",
+      "fecha": "2026-12-22",
+      "hora": "11:00",
+      "titulo": "La caja de trufas que todos quieren regalar esta Navidad. 🎁",
+      "cuerpo": "División del Norte · miércoles 23 o sábado 26 de diciembre · 10:00 AM a 2:00 PM",
+      "url": "/talleres/trufas-navidenas-3",
+      "imagen": "/img/app/nurturing/21-27dic/02.jpg"
+    },
+    {
+      "id": "21-27dic-03",
+      "fecha": "2026-12-22",
+      "hora": "14:00",
+      "titulo": "Parece vela, se enciende… ¡y se come! 🕯️",
+      "cuerpo": "División del Norte · miércoles 23 o sábado 26 de diciembre · 4:00 PM a 8:00 PM",
+      "url": "/talleres/velas-comestibles-para-emprender-3",
+      "imagen": "/img/app/nurturing/21-27dic/03.jpg"
+    },
+    {
+      "id": "21-27dic-04",
+      "fecha": "2026-12-22",
+      "hora": "18:00",
+      "titulo": "Postres ricos, con menos azúcar y menos harina. 🌿",
+      "cuerpo": "Nativitas · miércoles 23 o sábado 26 de diciembre · 10:00 AM a 2:00 PM",
+      "url": "/talleres/postres-saludables-3",
+      "imagen": "/img/app/nurturing/21-27dic/04.jpg"
+    },
+    {
+      "id": "21-27dic-05",
+      "fecha": "2026-12-23",
+      "hora": "11:00",
+      "titulo": "La rosca clásica que vas a vender en enero. 👑",
+      "cuerpo": "Nativitas · miércoles 23 o sábado 26 de diciembre · 10:00 AM a 2:00 PM",
+      "url": "/talleres/rosca-de-reyes-para-venta-3",
+      "imagen": "/img/app/nurturing/21-27dic/05.jpg"
+    },
+    {
+      "id": "21-27dic-06",
+      "fecha": "2026-12-23",
+      "hora": "14:00",
+      "titulo": "Macarons lisos, con «pie» y sin grietas. 💜",
+      "cuerpo": "Nativitas · miércoles 23 o sábado 26 de diciembre · 4:00 PM a 8:00 PM",
+      "url": "/talleres/macarons-para-principiantes-3",
+      "imagen": "/img/app/nurturing/21-27dic/06.jpg"
+    },
+    {
+      "id": "21-27dic-09",
+      "fecha": "2026-12-23",
+      "hora": "20:45",
+      "titulo": "🙌 ¡Este fin de semana todavía hay lugar!",
+      "cuerpo": "Todavía hay lugar en Nativitas y División. Si lo estabas pensando, es ahora ⏰",
+      "url": "/calendario",
+      "imagen": "/img/app/nurturing/21-27dic/08.jpg"
+    },
+    {
+      "id": "rev-24dic",
+      "fecha": "2026-12-24",
+      "hora": "11:00",
+      "titulo": "🎁 Tu revista de regalo te espera",
+      "cuerpo": "Contesta 6 preguntas rápidas y descárgala gratis: recetas, costeo e ideas para vender.",
+      "url": "/encuesta",
+      "imagen": ""
+    },
+    {
+      "id": "app-26dic",
+      "fecha": "2026-12-26",
+      "hora": "11:00",
+      "titulo": "📲 Comparte la app con una amiga",
+      "cuerpo": "Ella también se lleva la revista de regalo al activar los avisos.",
+      "url": "/instalar-app",
+      "imagen": ""
+    },
+    {
+      "id": "velas-28dic",
+      "fecha": "2026-12-28",
+      "hora": "11:00",
+      "titulo": "🕯️ Reto 30 días: Velas Comestibles",
+      "cuerpo": "Del 5 de enero al 3 de febrero, una tarea diaria para vender tus primeras velas. Pregúntanos.",
+      "url": "https://wa.me/5215575933916?text=Hola%2C%20quiero%20entrar%20al%20Reto%2030%20d%C3%ADas%20de%20Velas%20Comestibles",
+      "imagen": ""
+    },
+    {
+      "id": "28dic-3ene-01",
+      "fecha": "2026-12-28",
+      "hora": "20:00",
+      "titulo": "🗓️ ¡Ya llegaron los talleres de esta semana! 🙌",
+      "cuerpo": "Del miércoles 30 al domingo 3: talleres en Nativitas y División. Aparta con $400.",
+      "url": "/calendario",
+      "imagen": "/img/app/nurturing/28dic-3ene/01.jpg"
+    },
+    {
+      "id": "28dic-3ene-02",
+      "fecha": "2026-12-29",
+      "hora": "11:00",
+      "titulo": "Bases que no se encogen ni se humedecen. 🥧",
+      "cuerpo": "División del Norte · miércoles 30 de diciembre o sábado 2 de enero · 10:00 AM a 2:00 PM",
+      "url": "/talleres/pays-y-tartas-7",
+      "imagen": "/img/app/nurturing/28dic-3ene/02.jpg"
+    },
+    {
+      "id": "28dic-3ene-03",
+      "fecha": "2026-12-29",
+      "hora": "14:00",
+      "titulo": "La tabla que se roba las posadas (y que puedes vender). 🧀",
+      "cuerpo": "División del Norte · miércoles 30 de diciembre o sábado 2 de enero · 4:00 PM a 8:00 PM",
+      "url": "/talleres/charcuteria-para-emprender-3",
+      "imagen": "/img/app/nurturing/28dic-3ene/03.jpg"
+    },
+    {
+      "id": "28dic-3ene-04",
+      "fecha": "2026-12-29",
+      "hora": "18:00",
+      "titulo": "Gruesas, crujientes por fuera y suaves por dentro. 🍪",
+      "cuerpo": "Nativitas · miércoles 30 de diciembre o sábado 2 de enero · 10:00 AM a 2:00 PM",
+      "url": "/talleres/galletas-ny",
+      "imagen": "/img/app/nurturing/28dic-3ene/04.jpg"
+    },
+    {
+      "id": "28dic-3ene-05",
+      "fecha": "2026-12-30",
+      "hora": "11:00",
+      "titulo": "Los postres japoneses que están de moda. 🍡",
+      "cuerpo": "Nativitas · miércoles 30 de diciembre o sábado 2 de enero · 10:00 AM a 2:00 PM",
+      "url": "/talleres/postres-japoneses",
+      "imagen": "/img/app/nurturing/28dic-3ene/05.jpg"
+    },
+    {
+      "id": "28dic-3ene-06",
+      "fecha": "2026-12-30",
+      "hora": "14:00",
+      "titulo": "Crujientes por fuera, con el famoso cheese pull por…",
+      "cuerpo": "Nativitas · miércoles 30 de diciembre o sábado 2 de enero · 4:00 PM a 8:00 PM",
+      "url": "/talleres/banderillas-coreanas-3",
+      "imagen": "/img/app/nurturing/28dic-3ene/06.jpg"
+    },
+    {
+      "id": "28dic-3ene-07",
+      "fecha": "2026-12-30",
+      "hora": "18:00",
+      "titulo": "Las bebidas más virales y vendibles del momento. 🧋",
+      "cuerpo": "Nativitas · miércoles 30 de diciembre o sábado 2 de enero · 4:00 PM a 8:00 PM",
+      "url": "/talleres/bubble-tea",
+      "imagen": "/img/app/nurturing/28dic-3ene/07.jpg"
+    },
+    {
+      "id": "28dic-3ene-09",
+      "fecha": "2026-12-31",
+      "hora": "11:00",
+      "titulo": "8 sabores de palomitas gourmet para vender o regalar. 🍿",
+      "cuerpo": "División del Norte · domingo 3 de enero · 4:00 PM a 8:00 PM",
+      "url": "/calendario",
+      "imagen": "/img/app/nurturing/28dic-3ene/08.jpg"
+    },
+    {
+      "id": "28dic-3ene-10",
+      "fecha": "2026-12-31",
+      "hora": "20:00",
+      "titulo": "🙌 ¡Este fin de semana todavía hay lugar!",
+      "cuerpo": "Todavía hay lugar en Nativitas y División. Si lo estabas pensando, es ahora ⏰",
+      "url": "/calendario",
+      "imagen": "/img/app/nurturing/28dic-3ene/09.jpg"
+    },
+    {
+      "id": "velas-2ene",
+      "fecha": "2027-01-02",
+      "hora": "11:00",
+      "titulo": "🕯️ Aparta tu lugar en el Reto de Velas",
+      "cuerpo": "Arranca el lunes 5. Curso en vivo, calculadora y grupo para vender desde casa.",
+      "url": "https://wa.me/5215575933916?text=Hola%2C%20quiero%20entrar%20al%20Reto%2030%20d%C3%ADas%20de%20Velas%20Comestibles",
+      "imagen": ""
+    },
+    {
+      "id": "28dic-3ene-11",
+      "fecha": "2027-01-02",
+      "hora": "19:00",
+      "titulo": "⏰ ¡Última llamada para mañana domingo! 🏃‍♀️",
+      "cuerpo": "Mañana domingo todavía puedes entrar a tu taller. Aparta hoy con $400.",
+      "url": "/calendario"
+    },
+    {
+      "id": "velas-3ene",
+      "fecha": "2027-01-03",
+      "hora": "11:00",
+      "titulo": "⏰ Último día de la promo del Reto de Velas",
+      "cuerpo": "Mañana cierra la promo. Escríbenos y te decimos cómo entrar.",
+      "url": "https://wa.me/5215575933916?text=Hola%2C%20quiero%20la%20promo%20del%20Reto%20de%20Velas",
+      "imagen": ""
+    },
+    {
+      "id": "velas-4ene",
+      "fecha": "2027-01-04",
+      "hora": "11:00",
+      "titulo": "🚀 Mañana arranca el Reto de Velas",
+      "cuerpo": "Únete hoy y empieza con todos desde el día 1.",
+      "url": "https://wa.me/5215575933916?text=Hola%2C%20quiero%20entrar%20al%20Reto%2030%20d%C3%ADas%20de%20Velas%20Comestibles",
+      "imagen": ""
+    },
+    {
+      "id": "rev-4ene",
+      "fecha": "2027-01-04",
+      "hora": "18:00",
+      "titulo": "🎁 ¿Ya descargaste tu revista?",
+      "cuerpo": "Gratis al contestar 6 preguntas. Recetas, costeo e ideas para vender.",
+      "url": "/encuesta",
+      "imagen": ""
+    },
+    {
+      "id": "velas-5ene",
+      "fecha": "2027-01-05",
+      "hora": "11:00",
+      "titulo": "🕯️ ¡Arrancó el Reto de Velas!",
+      "cuerpo": "Hoy es el día 1. Todavía estás a tiempo de entrar.",
+      "url": "https://wa.me/5215575933916?text=Hola%2C%20quiero%20entrar%20al%20Reto%20de%20Velas%20que%20arranc%C3%B3%20hoy",
+      "imagen": ""
+    },
+    {
+      "id": "velas-7ene",
+      "fecha": "2027-01-07",
+      "hora": "18:00",
+      "titulo": "📺 Mañana: clase gratis de Velas Comestibles",
+      "cuerpo": "Jueves 8 de enero. Escríbenos y te mandamos el acceso.",
+      "url": "https://wa.me/5215575933916?text=Hola%2C%20quiero%20el%20acceso%20a%20la%20clase%20gratis%20de%20Velas%20del%20jueves%208",
+      "imagen": ""
+    },
+    {
+      "id": "velas-8ene",
+      "fecha": "2027-01-08",
+      "hora": "11:00",
+      "titulo": "📺 Hoy: clase gratis de Velas Comestibles",
+      "cuerpo": "Escríbenos y te mandamos el acceso para verla en vivo.",
+      "url": "https://wa.me/5215575933916?text=Hola%2C%20quiero%20el%20acceso%20a%20la%20clase%20gratis%20de%20Velas%20de%20hoy",
+      "imagen": ""
+    },
+    {
+      "id": "rev-10ene",
+      "fecha": "2027-01-10",
+      "hora": "11:00",
+      "titulo": "🎁 La revista de Endulcora, gratis",
+      "cuerpo": "Contesta 6 preguntas y descárgala. Ideas para vender en enero.",
+      "url": "/encuesta",
+      "imagen": ""
+    },
+    {
+      "id": "app-16ene",
+      "fecha": "2027-01-16",
+      "hora": "11:00",
+      "titulo": "📲 Comparte la app con una amiga",
+      "cuerpo": "Ella también se lleva la revista de regalo al activar los avisos.",
+      "url": "/instalar-app",
+      "imagen": ""
     }
   ]
 }

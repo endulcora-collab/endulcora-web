@@ -212,10 +212,10 @@ app.get('/uploads/:archivo', require('./src/miniaturas')(UPLOAD_DIR));
 // por /uploads: solo por la descarga del pedido o la membresia.
 app.use('/uploads', (req, res, next) => {
   const nombre = path.basename(decodeURIComponent(req.path || ''));
-  if (!/\.(jpe?g|png|webp|gif|svg|avif|mp4|webm|mov)$/i.test(nombre)) {
-    const dePago = store.getProducts().some((p) => p.archivo && path.basename(String(p.archivo)) === nombre);
-    if (dePago) return res.status(404).send('No encontrado.');
-  }
+  // 21 dic 2026: ningun documento (PDF, ZIP, Excel, HTML) sale por /uploads,
+  // aunque su producto se haya borrado o cambiado de archivo (el PDF viejo de
+  // Velas seguia abierto). Los documentos solo salen por sus rutas con permiso.
+  if (!/\.(jpe?g|png|webp|gif|svg|avif|mp4|webm|mov)$/i.test(nombre)) return res.status(404).send('No encontrado.');
   next();
 });
 app.use('/uploads', express.static(UPLOAD_DIR, { maxAge: '30d' }));
@@ -229,6 +229,10 @@ app.use('/api', (req, res, next) => {
 app.use('/api/checkout', checkoutRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/asistente', asistenteRoutes);
+app.use('/api/membresia/reto', require('./src/routes/reto'));
+app.use('/api/clases-grabadas', require('./src/routes/clasesGrabadas'));
+app.get('/clases-grabadas', (req, res) => res.sendFile(path.join(__dirname, 'public', 'clases-grabadas.html')));
+app.get('/clases-grabadas/:slug', (req, res) => res.sendFile(path.join(__dirname, 'public', 'clase-grabada.html')));
 app.use('/api/membresia', membresiaRoutes);
 // App de Endulcora: notificaciones push (src/push.js).
 const push = require('./src/push');
@@ -329,6 +333,7 @@ app.get('/blog/:slug', (req, res) => {
   res.send(html);
 });
 
+app.get('/revista/desbloquear', (req, res) => res.sendFile(path.join(__dirname, 'public', 'revista-desbloquear.html')));
 app.get(['/revista', '/revista-gratis'], (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'revista.html'));
 });
@@ -408,9 +413,17 @@ app.get(['/encuesta', '/encuesta-emprendedor'], (req, res) => {
 });
 
 // Revista de diciembre de regalo por contestar la encuesta.
-app.get('/encuesta/revista/:token', (req, res) => {
+// Regla (21 dic 2026): la revista solo se descarga con la app instalada y los
+// avisos activos (el telefono manda su suscripcion en ?ep=) o siendo miembro.
+// Si no, pasa a la pagina que explica como bajar la app y activar avisos.
+app.get('/encuesta/revista/:token', async (req, res) => {
   if (!store.tokenRevistaValido(req.params.token)) return res.status(404).send('Enlace no válido.');
-  require('./src/push').contarDescarga('encuesta').catch(() => {});
+  const usuario = req.session && req.session.userId ? store.getUserById(req.session.userId) : null;
+  const miembro = !!(usuario && usuario.membresiaEstado === 'activa');
+  let conApp = false;
+  try { conApp = await require('./src/push').suscripcionActiva(req.query.ep); } catch (_) { conApp = false; }
+  if (!miembro && !conApp) return res.redirect(302, '/revista/desbloquear?t=' + encodeURIComponent(req.params.token));
+  require('./src/push').contarDescarga(conApp ? 'app' : 'miembro').catch(() => {});
   res.download(path.join(__dirname, 'seed-archivos', 'revista-mensual', 'Endulcora_Revista_N02_Diciembre2026.pdf'), 'Endulcora_Revista_Diciembre_2026.pdf');
 });
 

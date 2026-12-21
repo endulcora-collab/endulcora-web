@@ -124,8 +124,8 @@ body { background: #FBF4E9; }
     <a href="/" class="block border-b border-vino/10 py-3.5 font-ui text-sm uppercase tracking-widest text-carbon/75">Inicio</a>
     <a href="/tienda" class="block border-b border-vino/10 py-3.5 font-ui text-sm uppercase tracking-widest text-carbon/75">Tienda</a>
     <a href="/ebooks" class="block border-b border-vino/10 py-3.5 font-ui text-sm uppercase tracking-widest text-carbon/75">eBooks</a>
+    <a href="/clases-grabadas" class="block border-b border-vino/10 py-3.5 font-ui text-sm uppercase tracking-widest text-carbon/75">Clases grabadas</a>
     <a href="/endulcora-en-vivo" class="block border-b border-vino/10 py-3.5 font-ui text-sm uppercase tracking-widest text-carbon/75">Clases en vivo</a>
-    <a href="/clase-gratis" class="block border-b border-vino/10 py-3.5 font-ui text-sm uppercase tracking-widest text-carbon/75">Clase gratis</a>
     <a href="/calculadora" class="block border-b border-vino/10 py-3.5 font-ui text-sm uppercase tracking-widest text-carbon/75">Calculadora</a>
     <a href="/calendario" class="block border-b border-vino/10 py-3.5 font-ui text-sm uppercase tracking-widest text-carbon/75">Calendario</a>
     <a href="/resenas" class="block border-b border-vino/10 py-3.5 font-ui text-sm uppercase tracking-widest text-carbon/75">Reseñas</a>
@@ -139,55 +139,46 @@ body { background: #FBF4E9; }
 <main class="mx-auto max-w-3xl px-5 py-10">
   <p class="font-titulo text-[11px] tracking-[.3em] text-flama">MEMBRESÍA</p>
   <h1 class="mt-2 font-display text-3xl text-vino sm:text-4xl">Membresía Endulcora</h1>
-  <p id="introMembresia" class="mt-3 max-w-xl text-[15px] leading-relaxed text-carbon/70">Recetario del mes, taller online mensual y un eBook nuevo para leer cada mes, exclusivos para miembros, por $100 MXN al mes o $1,000 MXN al año (ahorras $200). Cobro automático — cancela cuando quieras y pierdes el acceso de inmediato.</p>
+  <p id="introMembresia" class="mt-3 max-w-xl text-[15px] leading-relaxed text-carbon/70">Tres niveles para aprender, costear y vender tus postres. Todas incluyen el <b>Reto 30 días: gana tus primeros $3,000 vendiendo postres desde casa</b>, con tareas diarias por WhatsApp. Cobro automático, cancela cuando quieras.</p>
 
   <!-- Comparativa: se oculta solo si ya eres miembro activo -->
   <div id="comparativaMembresia" class="mt-10 overflow-hidden rounded-3xl bg-white ring-1 ring-vino/10">
-    <div class="grid grid-cols-[1fr_88px_88px] items-center gap-x-2 border-b border-vino/10 bg-crema/60 px-5 py-4 sm:px-6">
+    <div class="grid grid-cols-[1fr_64px_64px_64px] items-end gap-x-1 border-b border-vino/10 bg-crema/60 px-4 py-4 sm:px-6">
       <p class="font-ui text-[11px] font-700 uppercase tracking-widest text-carbon/50">Incluye</p>
-      <p class="text-center font-ui text-[10px] font-700 uppercase tracking-widest text-carbon/35">Sin cuenta</p>
-      <p class="text-center font-ui text-[10px] font-700 uppercase tracking-widest text-vino">Miembro</p>
+      <div class="text-center"><p class="font-ui text-[10px] font-700 uppercase tracking-widest text-vino">Básica</p><p class="text-[12px] font-700 text-vino">$100</p></div>
+      <div class="text-center"><p class="font-ui text-[10px] font-700 uppercase tracking-widest text-vino">Plus</p><p class="text-[12px] font-700 text-vino">$199</p></div>
+      <div class="text-center"><p class="font-ui text-[10px] font-700 uppercase tracking-widest text-vino">Empren&shy;dedor</p><p class="text-[12px] font-700 text-vino">$349</p></div>
     </div>
     <div class="divide-y divide-vino/10">
-      <div class="grid grid-cols-[1fr_88px_88px] items-center gap-x-2 px-5 py-3.5 sm:px-6">
-        <p class="text-[13px] font-600 text-carbon/80">Precio</p>
-        <p class="text-center text-[13px] text-carbon/40">Gratis</p>
-        <div class="text-center">
-          <p class="text-[13px] font-700 text-vino">$100/mes</p>
-          <p class="text-[10px] leading-tight text-carbon/45">o $1,000/año</p>
-        </div>
+      <div class="grid grid-cols-[1fr_64px_64px_64px] items-center gap-x-1 px-4 py-3 sm:px-6">
+        <p class="text-[13px] text-carbon/75">Reto 30 días del mes (tareas diarias por WhatsApp + grupo)</p><p class="text-center text-lg text-flama">✓</p><p class="text-center text-lg text-flama">✓</p><p class="text-center text-lg text-flama">✓</p>
       </div>
-      <div class="grid grid-cols-[1fr_88px_88px] items-center gap-x-2 px-5 py-3.5 sm:px-6">
-        <p class="text-[13px] text-carbon/75">Recetario del mes</p>
-        <p class="text-center text-carbon/25">—</p>
-        <p class="text-center text-lg text-flama">✓</p>
+      <div class="grid grid-cols-[1fr_64px_64px_64px] items-center gap-x-1 px-4 py-3 sm:px-6">
+        <p class="text-[13px] text-carbon/75">Recetario del mes</p><p class="text-center text-lg text-flama">✓</p><p class="text-center text-lg text-flama">✓</p><p class="text-center text-lg text-flama">✓</p>
       </div>
-      <div class="grid grid-cols-[1fr_88px_88px] items-center gap-x-2 px-5 py-3.5 sm:px-6">
-        <p class="text-[13px] text-carbon/75">Revista mensual, para leer en línea</p>
-        <p class="text-center text-carbon/25">—</p>
-        <p class="text-center text-lg text-flama">✓</p>
+      <div class="grid grid-cols-[1fr_64px_64px_64px] items-center gap-x-1 px-4 py-3 sm:px-6">
+        <p class="text-[13px] text-carbon/75">Revista mensual en línea</p><p class="text-center text-lg text-flama">✓</p><p class="text-center text-lg text-flama">✓</p><p class="text-center text-lg text-flama">✓</p>
       </div>
-      <div class="grid grid-cols-[1fr_88px_88px] items-center gap-x-2 px-5 py-3.5 sm:px-6">
-        <p class="text-[13px] text-carbon/75">Taller online mensual (video exclusivo)</p>
-        <p class="text-center text-carbon/25">—</p>
-        <p class="text-center text-lg text-flama">✓</p>
+      <div class="grid grid-cols-[1fr_64px_64px_64px] items-center gap-x-1 px-4 py-3 sm:px-6">
+        <p class="text-[13px] text-carbon/75">1 eBook nuevo al mes</p><p class="text-center text-[11px] font-600 text-carbon/60">Leer</p><p class="text-center text-[11px] font-600 text-carbon/60">Leer</p><p class="text-center text-[11px] font-600 text-carbon/60">Leer</p>
       </div>
-      <div class="grid grid-cols-[1fr_88px_88px] items-center gap-x-2 px-5 py-3.5 sm:px-6">
-        <p class="text-[13px] text-carbon/75">Biblioteca completa de talleres grabados</p>
-        <p class="text-center text-carbon/25">—</p>
-        <p class="text-center text-lg text-flama">✓</p>
+      <div class="grid grid-cols-[1fr_64px_64px_64px] items-center gap-x-1 px-4 py-3 sm:px-6">
+        <p class="text-[13px] text-carbon/75">Calculadora de costos</p><p class="text-center text-[11px] font-600 text-carbon/60">Básica</p><p class="text-center text-[11px] font-600 text-carbon/60">Completa</p><p class="text-center text-[11px] font-600 text-carbon/60">Completa</p>
       </div>
-      <div class="grid grid-cols-[1fr_88px_88px] items-center gap-x-2 px-5 py-3.5 sm:px-6">
-        <p class="text-[13px] text-carbon/75">Desbloqueas un eBook nuevo cada mes</p>
-        <p class="text-center text-carbon/25">—</p>
-        <p class="text-center text-lg text-flama">✓</p>
+      <div class="grid grid-cols-[1fr_64px_64px_64px] items-center gap-x-1 px-4 py-3 sm:px-6">
+        <p class="text-[13px] text-carbon/75">Cotizador con envío por WhatsApp</p><p class="text-center text-carbon/25">—</p><p class="text-center text-lg text-flama">✓</p><p class="text-center text-lg text-flama">✓</p>
       </div>
-      <div class="grid grid-cols-[1fr_88px_88px] items-center gap-x-2 px-5 py-3.5 sm:px-6">
-        <p class="text-[13px] text-carbon/75">Calculadora de costos completa (insumos, mermas, recetas, precio y punto de equilibrio)</p>
-        <p class="text-center text-carbon/25">—</p>
-        <p class="text-center text-lg text-flama">✓</p>
+      <div class="grid grid-cols-[1fr_64px_64px_64px] items-center gap-x-1 px-4 py-3 sm:px-6">
+        <p class="text-[13px] text-carbon/75">Hoja de producción e insumos</p><p class="text-center text-carbon/25">—</p><p class="text-center text-lg text-flama">✓</p><p class="text-center text-lg text-flama">✓</p>
+      </div>
+      <div class="grid grid-cols-[1fr_64px_64px_64px] items-center gap-x-1 px-4 py-3 sm:px-6">
+        <p class="text-[13px] text-carbon/75">10% de descuento en talleres</p><p class="text-center text-carbon/25">—</p><p class="text-center text-carbon/25">—</p><p class="text-center text-lg text-flama">✓</p>
+      </div>
+      <div class="grid grid-cols-[1fr_64px_64px_64px] items-center gap-x-1 px-4 py-3 sm:px-6">
+        <p class="text-[13px] text-carbon/75">Curso online del reto (en vivo con Tania)</p><p class="text-center text-[11px] font-600 text-carbon/60">Solo en vivo</p><p class="text-center text-[11px] font-600 text-carbon/60">En vivo + grabación 1 semana</p><p class="text-center text-[11px] font-600 text-carbon/60">Completo, sin límite</p>
       </div>
     </div>
+    <p class="px-4 py-3 text-[11px] text-carbon/45 sm:px-6">Precios por mes en MXN. La Básica también se puede pagar al año ($1,000).</p>
   </div>
 
   <!-- Invitado: login/registro -->
@@ -223,9 +214,8 @@ body { background: #FBF4E9; }
   <div id="bloqueRegaloInvitacion" class="mt-8 hidden rounded-3xl bg-flama p-6 text-carbon sm:p-8">
     <p class="font-ui text-[11px] font-700 uppercase tracking-widest text-vino">Invitación especial</p>
     <h2 class="mt-2 font-display text-2xl text-vino">Prueba 7 días gratis</h2>
-    <p class="mt-3 text-sm text-carbon/80">Registra tu tarjeta con Mercado Pago — no se te cobra nada hoy — y
-      disfruta 7 días de membresía completa. Si no cancelas antes, al terminar los 7 días se cobran $100 y
-      continúas como miembro; puedes cancelar cuando quieras, sin compromiso.</p>
+    <p class="mt-3 text-sm text-carbon/80">Elige tu nivel abajo y registra tu tarjeta con Mercado Pago: no se te cobra nada hoy.
+      Si no cancelas antes, al terminar los 7 días se cobra el precio de tu nivel y continúas como miembro. Cancela cuando quieras.</p>
     <button type="button" id="btnActivarRegaloInvitacion" class="mt-5 inline-flex items-center justify-center gap-2 rounded-full boton-vivo bg-vino px-7 py-3.5 font-ui text-[13px] font-700 uppercase tracking-wider text-crema hover:bg-morado transition">
       <span id="regaloInvitacionSpinner" class="spinner hidden"></span> Activar mis 7 días gratis
     </button>
@@ -234,11 +224,28 @@ body { background: #FBF4E9; }
   <!-- Con sesion, sin membresia activa: oferta -->
   <div id="bloqueOferta" class="mt-8 hidden rounded-3xl bg-vino p-6 text-crema sm:p-8">
     <p class="font-ui text-[11px] font-700 uppercase tracking-widest text-flama">Hazte miembro</p>
-    <h2 class="mt-2 font-display text-2xl">Elige tu plan</h2>
+    <h2 class="mt-2 font-display text-2xl">Elige tu nivel</h2>
     <p id="ofertaReingreso" class="mt-2 hidden text-sm text-crema/85">Tu membresía se suspendió por falta de pago. Al reactivarla con el plan mensual queda en $200 MXN al mes.</p>
 
+    <!-- Selector de nivel -->
+    <div id="niveles" class="mt-5 grid gap-3 sm:grid-cols-3 scroll-mt-28" role="radiogroup" aria-label="Nivel de membresía">
+      <button type="button" data-nivel="basica" class="nivel-tarjeta rounded-2xl border-2 border-transparent bg-white/10 p-4 text-left transition">
+        <span class="block font-ui text-[10px] font-700 uppercase tracking-widest text-flama">Básica</span>
+        <span class="mt-1 block font-display text-xl">$100<span class="text-sm font-cuerpo">/mes</span></span>
+        <span class="mt-1 block text-[12px] text-crema/75">Reto del mes, recetario, revista, 1 eBook para leer y calculadora básica.</span></button>
+      <button type="button" data-nivel="plus" class="nivel-tarjeta relative rounded-2xl border-2 border-transparent bg-white/10 p-4 text-left transition">
+        <span class="absolute -top-2 right-3 rounded-full bg-flama px-2 py-0.5 font-ui text-[9px] font-700 uppercase tracking-wider text-vino">Más elegida</span>
+        <span class="block font-ui text-[10px] font-700 uppercase tracking-widest text-flama">Plus</span>
+        <span class="mt-1 block font-display text-xl">$199<span class="text-sm font-cuerpo">/mes</span></span>
+        <span class="mt-1 block text-[12px] text-crema/75">Todo lo de Básica + calculadora completa, cotizador por WhatsApp, hoja de producción y eBook descargable.</span></button>
+      <button type="button" data-nivel="emprendedor" class="nivel-tarjeta rounded-2xl border-2 border-transparent bg-white/10 p-4 text-left transition">
+        <span class="block font-ui text-[10px] font-700 uppercase tracking-widest text-flama">Emprendedor</span>
+        <span class="mt-1 block font-display text-xl">$349<span class="text-sm font-cuerpo">/mes</span></span>
+        <span class="mt-1 block text-[12px] text-crema/75">Todo lo de Plus + 10% de descuento en talleres presenciales.</span></button>
+    </div>
+
     <!-- Selector de plan: mensual (por defecto) o anual -->
-    <div class="mt-5 grid grid-cols-2 gap-3" role="radiogroup" aria-label="Plan de membresía">
+    <div id="selectorPlan" class="mt-5 grid grid-cols-2 gap-3" role="radiogroup" aria-label="Plan de membresía">
       <button type="button" id="btnPlanMensual" data-plan="mensual" aria-pressed="true" class="plan-pastilla rounded-2xl border-2 border-flama bg-white/10 px-4 py-3.5 text-left transition">
         <span class="block font-ui text-[10px] font-700 uppercase tracking-widest text-flama">Mensual</span>
         <span id="planMensualPrecio" class="mt-1 block font-display text-xl">$100<span class="text-sm font-cuerpo">/mes</span></span>
@@ -251,11 +258,8 @@ body { background: #FBF4E9; }
     <p id="planAhorroNota" class="mt-2 text-xs text-crema/70">Pagando una vez al año ahorras $200 MXN frente a 12 pagos mensuales.</p>
 
     <ul class="mt-4 space-y-2 text-sm text-crema/85">
-      <li class="flex gap-2"><span class="text-flama">▸</span> Recetario del mes, exclusivo para miembros</li>
-      <li class="flex gap-2"><span class="text-flama">▸</span> Revista mensual, para leer en línea</li>
-      <li class="flex gap-2"><span class="text-flama">▸</span> Taller online mensual (video privado en nuestro canal de YouTube)</li>
-      <li class="flex gap-2"><span class="text-flama">▸</span> Desbloqueas un eBook nuevo cada mes para leerlo, sin costo extra</li>
-      <li class="flex gap-2"><span class="text-flama">▸</span> Calculadora de costos completa: insumos, mermas, recetas, precio con impuestos y punto de equilibrio</li>
+      <li class="flex gap-2"><span class="text-flama">▸</span> <span>Incluye el <b>Reto 30 días</b>: gana tus primeros $3,000 vendiendo postres desde casa</span></li>
+      <li class="flex gap-2"><span class="text-flama">▸</span> Curso online del reto: en vivo (Básica), + grabación 1 semana (Plus) o completo sin límite (Emprendedor)</li>
       <li id="ofertaCobroTexto" class="flex gap-2"><span class="text-flama">▸</span> Cobro automático mensual — cancela cuando quieras</li>
     </ul>
     <p id="ofertaError" class="mt-4 hidden rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700"></p>
@@ -309,10 +313,35 @@ body { background: #FBF4E9; }
     </div>
 
     <div id="panelInicio" class="panel-portal">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white px-5 py-3 ring-1 ring-vino/10">
+        <p class="text-sm text-carbon/70">Tu nivel: <b id="nivelNombre" class="text-vino">Básica</b> <span id="nivelPendienteTxt" class="text-carbon/45"></span></p>
+        <div id="nivelSubir" class="flex flex-wrap gap-2"></div>
+      </div>
+      <div class="mb-6 rounded-3xl bg-flama p-5 text-carbon">
+        <p class="font-ui text-[11px] font-700 uppercase tracking-widest text-vino">Reto del mes</p>
+        <h3 class="mt-1 font-display text-xl text-vino">Reto 30 días: gana tus primeros $3,000 vendiendo postres desde casa</h3>
+        <p class="mt-1 text-sm text-carbon/75">Días 1–7 producto y receta · 8–14 costo y precio · 15–21 fotos, estados y pedidos · 22–30 a vender. Primer reto: <b>Velas Comestibles</b>, del 5 de enero al 3 de febrero. Recibes una tarea diaria por WhatsApp y sumas puntos. <span id="retoPremio">Los 3 primeros lugares ganan premio.</span></p>
+        <a href="https://wa.me/5215575933916?text=Hola%2C%20soy%20miembro%20y%20quiero%20entrar%20al%20Reto%2030%20d%C3%ADas" target="_blank" rel="noopener" class="mt-3 inline-flex rounded-full bg-vino px-5 py-2.5 font-ui text-[12px] font-700 uppercase tracking-wider text-crema hover:bg-morado">Entrar al reto por WhatsApp</a>
+        <div id="retoPuntos" class="mt-4 hidden rounded-2xl bg-white/70 p-4">
+          <p class="text-sm">Tus puntos: <b id="retoMisPuntos" class="text-vino">0</b> <span id="retoMiLugar" class="text-carbon/60"></span></p>
+          <p class="mt-1 text-[12px] text-carbon/60">Tarea del día con foto +10 · cotización enviada desde la calculadora +3 · foto de tu cliente con su pedido +15 · votos del grupo +5</p>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <label class="cursor-pointer rounded-full bg-vino px-4 py-2 font-ui text-[11px] font-700 uppercase tracking-wider text-crema">Subir tarea de hoy<input type="file" accept="image/*" data-reto="tarea" class="hidden"></label>
+            <label class="cursor-pointer rounded-full border border-vino px-4 py-2 font-ui text-[11px] font-700 uppercase tracking-wider text-vino">Foto de mi cliente<input type="file" accept="image/*" data-reto="cliente" class="hidden"></label>
+          </div>
+          <p id="retoMsg" class="mt-2 text-[12px] text-vino"></p>
+          <ol id="retoTop" class="mt-3 space-y-1 text-[13px]"></ol>
+        </div>
+      </div>
+      <div class="mb-6 grid gap-3 sm:grid-cols-3">
+        <div class="rounded-2xl bg-white p-4 ring-1 ring-vino/10 opacity-70"><p class="font-ui text-[10px] font-700 uppercase tracking-widest text-carbon/45">Próximamente</p><p class="mt-1 text-sm font-600 text-vino">Curso online del reto</p></div>
+        <div class="rounded-2xl bg-white p-4 ring-1 ring-vino/10 opacity-70"><p class="font-ui text-[10px] font-700 uppercase tracking-widest text-carbon/45">Próximamente</p><p class="mt-1 text-sm font-600 text-vino">Biblioteca de grabaciones</p></div>
+        <div class="rounded-2xl bg-white p-4 ring-1 ring-vino/10 opacity-70"><p class="font-ui text-[10px] font-700 uppercase tracking-widest text-carbon/45">Próximamente</p><p class="mt-1 text-sm font-600 text-vino">Clase en vivo</p></div>
+      </div>
       <a href="/membresia/calculadora" class="mb-6 flex items-center justify-between gap-4 rounded-3xl bg-vino p-5 text-crema ring-1 ring-vino/10 transition hover:bg-morado">
         <div><p class="font-ui text-[11px] font-700 uppercase tracking-widest text-flama">Nuevo para miembros</p>
-        <h3 class="mt-1 font-display text-xl">Calculadora de costos completa</h3>
-        <p class="mt-1 text-sm text-crema/70">Insumos, mermas, recetas, precio con impuestos, precio sugerido y punto de equilibrio.</p></div>
+        <h3 id="calcTitulo" class="mt-1 font-display text-xl">Calculadora de costos</h3>
+        <p id="calcDesc" class="mt-1 text-sm text-crema/70">Costo y ganancia de tu producto.</p></div>
         <span class="shrink-0 rounded-full bg-flama px-4 py-2 font-ui text-xs font-700 uppercase tracking-wider text-vino">Abrir →</span></a>
 
     <!-- Ancla del boton "Descarga aqui el recetario" del live: los
@@ -337,7 +366,7 @@ body { background: #FBF4E9; }
           <h3 id="tituloRegalo" class="mt-1 font-display text-2xl leading-tight text-vino"></h3>
           <p id="detalleRegalo" class="mt-2 text-sm text-carbon/65"></p>
           <div class="mt-4 flex flex-wrap justify-center gap-2 sm:justify-start">
-            <a id="linkRecetarioRegalo" href="/api/membresia/recetario-regalo" class="hidden items-center gap-2 rounded-full boton-vivo bg-vino px-6 py-3 font-ui text-[13px] font-700 uppercase tracking-wider text-crema hover:bg-morado transition">Descargar mi recetario</a>
+            <a id="linkRecetarioRegalo" href="/api/membresia/recetario-regalo" class="hidden items-center gap-2 rounded-full boton-vivo bg-vino px-6 py-3 font-ui text-[13px] font-700 uppercase tracking-wider text-crema hover:bg-morado transition">Ver mi recetario</a>
             <button type="button" id="btnReactivarRegalo" class="hidden rounded-full boton-vivo bg-flama px-6 py-3 font-ui text-[13px] font-700 uppercase tracking-wider text-carbon hover:brightness-105 transition">Reactivar membresía</button>
           </div>
           <p id="errorRegalo" class="mt-3 hidden rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700"></p>
@@ -350,14 +379,14 @@ body { background: #FBF4E9; }
       <h3 id="tituloRecetarioMasterclass" class="mt-1 font-display text-2xl leading-tight text-vino">Recetario de la master class</h3>
       <p class="mt-2 text-sm text-carbon/65">Tu lugar ya está asegurado. Aquí tienes tu recetario, guardado en tu membresía para que lo descargues cuando quieras.</p>
       <a href="/api/membresia/recetario-masterclass" class="mt-4 inline-flex items-center gap-2 rounded-full boton-vivo bg-vino px-6 py-3 font-ui text-[13px] font-700 uppercase tracking-wider text-crema hover:bg-morado transition">
-        Descargar mi recetario
+        Ver mi recetario
       </a>
     </div>
 
     <div id="bloqueRecetarioLive" class="mt-6 hidden rounded-3xl bg-white p-6 ring-1 ring-vino/10">
       <p class="font-ui text-[11px] font-700 uppercase tracking-widest text-morado">Recetario de la clase en vivo</p>
       <a href="/api/membresia/recetario-live" class="mt-4 inline-flex items-center gap-2 rounded-full boton-vivo bg-vino px-6 py-3 font-ui text-[13px] font-700 uppercase tracking-wider text-crema hover:bg-morado transition">
-        Descargar recetario del live
+        Ver recetario del live
       </a>
     </div>
 
@@ -372,7 +401,7 @@ body { background: #FBF4E9; }
     <div id="bloqueRecetarioMes" class="mt-6 hidden rounded-3xl bg-white p-6 ring-1 ring-vino/10">
       <p class="font-ui text-[11px] font-700 uppercase tracking-widest text-morado">Recetario de <span id="recetarioMesEtiqueta"></span></p>
       <a id="linkRecetarioMes" href="/api/membresia/recetario" class="mt-4 inline-flex items-center gap-2 rounded-full boton-vivo bg-vino px-6 py-3 font-ui text-[13px] font-700 uppercase tracking-wider text-crema hover:bg-morado transition">
-        Descargar recetario
+        Ver recetario
       </a>
     </div>
 
@@ -438,6 +467,7 @@ body { background: #FBF4E9; }
   <div class="flex h-full w-full max-w-3xl flex-col rounded-2xl bg-carbon sm:h-[92vh]">
     <div class="flex items-center justify-between gap-3 border-b border-crema/10 px-4 py-3">
       <h3 id="lectorEbookTitulo" class="truncate font-titulo text-sm text-crema sm:text-base"></h3>
+      <a id="btnDescargarEbook" href="#" class="hidden shrink-0 rounded-full bg-flama px-4 py-2 font-ui text-[11px] font-700 uppercase tracking-wider text-vino">Descargar PDF</a>
       <button type="button" onclick="cerrarLectorEbook()" aria-label="Cerrar" class="grid h-9 w-9 shrink-0 place-items-center rounded-full text-crema/70 hover:bg-crema/10">✕</button>
     </div>
     <div class="relative flex-1 select-none overflow-auto bg-carbon/60 text-center" oncontextmenu="return false" ondragstart="return false">
@@ -475,7 +505,7 @@ body { background: #FBF4E9; }
         Ver recetario
       </button>
       <a id="linkDescargarRecetarioBiblioteca" href="#" class="hidden inline-flex items-center gap-2 rounded-full border border-vino/30 px-6 py-3 font-ui text-[13px] font-700 uppercase tracking-wider text-vino hover:bg-vino/5 transition">
-        Descargar recetario
+        Ver recetario
       </a>
     </div>
     <div id="visorRecetarioBiblioteca" class="mt-4 hidden overflow-hidden rounded-2xl ring-1 ring-vino/10">
@@ -571,6 +601,7 @@ async function cargarVistaMembresia(){
     mostrarVista('miembro');
     document.getElementById('nombreUsuarioMembresia').textContent = 'Administrador (vista previa)';
     document.getElementById('btnCancelarMembresia').classList.add('hidden');
+    pintarNivelMiembro({ nivel: 'emprendedor' });
     cargarContenidoMembresia();
     cargarBibliotecaMembresia();
     cargarBibliotecaEbooks();
@@ -598,6 +629,7 @@ async function cargarVistaMembresia(){
       document.getElementById('nombreUsuarioMembresia').textContent = SESION.user.nombre;
       PLAN_ACTUAL = data.plan || 'mensual';
       document.getElementById('btnCambiarAAnual').classList.toggle('hidden', PLAN_ACTUAL === 'anual' || !!REGALO);
+      pintarNivelMiembro(data);
       cargarContenidoMembresia();
       cargarBibliotecaMembresia();
       cargarBibliotecaEbooks();
@@ -606,11 +638,11 @@ async function cargarVistaMembresia(){
       mostrarVista('oferta');
       // Con el mes gratis disponible, esa es la oferta: no se muestra ademas
       // la de pagar $100 desde hoy.
-      if(data.elegibleRegalo) document.getElementById('bloqueOferta').classList.add('hidden');
       if(data.precioMensual){ document.getElementById('planMensualPrecio').innerHTML = '$' + data.precioMensual + '<span class="text-sm font-cuerpo">/mes</span>'; }
       if(data.precioAnual){ document.getElementById('planAnualPrecio').innerHTML = '$' + Number(data.precioAnual).toLocaleString('es-MX') + '<span class="text-sm font-cuerpo">/año</span>'; }
       document.getElementById('ofertaReingreso').classList.toggle('hidden', !data.suspendidaPorPago);
       seleccionarPlan('mensual');
+      seleccionarNivel(new URLSearchParams(location.search).get('nivel') || 'plus');
     }
   }catch(e){
     mostrarVista('oferta');
@@ -622,6 +654,63 @@ let REGALO = null;
 
 /* ---------- Selector de plan: mensual / anual ---------- */
 let PLAN_SELECCIONADO = 'mensual';
+let NIVEL_SELECCIONADO = 'plus', NIVEL_ACTUAL = 'basica';
+const NIVELES_TXT = { basica:'Básica', plus:'Plus', emprendedor:'Emprendedor' };
+function seleccionarNivel(n){
+  NIVEL_SELECCIONADO = NIVELES_TXT[n] ? n : 'plus';
+  document.querySelectorAll('.nivel-tarjeta').forEach(b => {
+    const on = b.dataset.nivel === NIVEL_SELECCIONADO;
+    b.classList.toggle('border-flama', on); b.classList.toggle('border-transparent', !on);
+    b.setAttribute('aria-pressed', String(on));
+  });
+  if(NIVEL_SELECCIONADO !== 'basica') seleccionarPlan('mensual');
+  document.getElementById('selectorPlan').classList.toggle('hidden', NIVEL_SELECCIONADO !== 'basica');
+  document.getElementById('planAhorroNota').classList.toggle('hidden', NIVEL_SELECCIONADO !== 'basica' || PLAN_SELECCIONADO === 'anual');
+}
+document.querySelectorAll('.nivel-tarjeta').forEach(b => b.addEventListener('click', () => seleccionarNivel(b.dataset.nivel)));
+async function cambiarNivel(n){
+  try{
+    const res = await fetch('/api/membresia/suscribirse', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ plan:'mensual', nivel:n }) });
+    const d = await res.json(); if(!res.ok) throw new Error(d.error || 'No se pudo cambiar el nivel');
+    window.location.href = d.url;
+  }catch(e){ alert(e.message); }
+}
+async function cargarReto(){
+  try{
+    const r = await fetch('/api/membresia/reto'); if(!r.ok) return; const d = await r.json();
+    document.getElementById('retoPuntos').classList.remove('hidden');
+    if(d.premio) document.getElementById('retoPremio').textContent = d.premio;
+    document.getElementById('retoMisPuntos').textContent = d.misPuntos;
+    document.getElementById('retoMiLugar').textContent = d.miLugar ? '· vas en el lugar ' + d.miLugar : (d.enCurso ? '' : '· el reto empieza el ' + d.inicio);
+    const ol = document.getElementById('retoTop'); ol.innerHTML = '';
+    d.top.forEach(x => { const li = document.createElement('li'); li.textContent = x.lugar + '. ' + x.nombre + ' · ' + x.puntos + ' pts'; if(x.yo) li.className = 'font-700 text-vino'; ol.appendChild(li); });
+  }catch(e){}
+}
+document.querySelectorAll('[data-reto]').forEach(inp => inp.addEventListener('change', async () => {
+  const f = inp.files[0]; if(!f) return; const msg = document.getElementById('retoMsg'); msg.textContent = 'Subiendo…';
+  const fd = new FormData(); fd.append('foto', f); fd.append('tipo', inp.dataset.reto);
+  try{ const r = await fetch('/api/membresia/reto/foto', { method:'POST', body: fd }); const d = await r.json();
+    msg.textContent = r.ok ? '¡Listo! +' + d.puntos + ' puntos' : (d.error || 'No se pudo subir'); if(r.ok) cargarReto();
+  }catch(e){ msg.textContent = 'No se pudo subir. Intenta de nuevo.'; }
+  inp.value = '';
+}));
+function pintarNivelMiembro(data){
+  cargarReto();
+  NIVEL_ACTUAL = data.nivel || 'basica';
+  document.getElementById('nivelNombre').textContent = NIVELES_TXT[NIVEL_ACTUAL] || 'Básica';
+  document.getElementById('nivelPendienteTxt').textContent = data.nivelPendiente ? '(cambia a ' + NIVELES_TXT[data.nivelPendiente] + ' en tu próximo cobro)' : '';
+  const cont = document.getElementById('nivelSubir'); cont.innerHTML = '';
+  const orden = ['basica','plus','emprendedor'];
+  orden.slice(orden.indexOf(NIVEL_ACTUAL)+1).forEach(n => {
+    const b = document.createElement('button'); b.type = 'button';
+    b.className = 'rounded-full bg-vino px-4 py-2 font-ui text-[11px] font-700 uppercase tracking-wider text-crema hover:bg-morado';
+    b.textContent = 'Sube a ' + NIVELES_TXT[n] + ' $' + ({plus:199,emprendedor:349})[n];
+    b.addEventListener('click', () => cambiarNivel(n)); cont.appendChild(b);
+  });
+  const plus = NIVEL_ACTUAL !== 'basica';
+  document.getElementById('calcTitulo').textContent = plus ? 'Calculadora de costos completa' : 'Calculadora básica';
+  document.getElementById('calcDesc').textContent = plus ? 'Insumos, mermas, recetas, precio, punto de equilibrio, cotizador por WhatsApp y hoja de producción.' : 'Costo y ganancia de tu producto. Sube a Plus para el cotizador y la hoja de producción.';
+}
 let PLAN_ACTUAL = 'mensual'; // plan de quien ya es miembro activo
 function seleccionarPlan(plan){
   PLAN_SELECCIONADO = plan === 'anual' ? 'anual' : 'mensual';
@@ -825,7 +914,7 @@ document.getElementById('btnSuscribirse').addEventListener('click', async () => 
     const res = await fetch('/api/membresia/suscribirse', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ plan: PLAN_SELECCIONADO }),
+      body: JSON.stringify({ plan: NIVEL_SELECCIONADO==='basica' ? PLAN_SELECCIONADO : 'mensual', nivel: NIVEL_SELECCIONADO }),
     });
     const data = await res.json();
     if(!res.ok) throw new Error(data.error || 'No se pudo iniciar la suscripción');
@@ -849,7 +938,7 @@ document.getElementById('btnActivarRegaloInvitacion').addEventListener('click', 
     const res = await fetch('/api/membresia/suscribirse-regalo', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ origen: 'invitacion_whatsapp' }),
+      body: JSON.stringify({ origen: 'invitacion_whatsapp', nivel: NIVEL_SELECCIONADO }),
     });
     const data = await res.json();
     if(!res.ok) throw new Error(data.error || 'No se pudo activar tu prueba gratis');
@@ -1113,6 +1202,9 @@ function abrirLectorEbook(id){
   if(!lectorEbookActual) return;
   lectorEbookPagina = 1;
   document.getElementById('lectorEbookTitulo').textContent = lectorEbookActual.titulo;
+  const bd = document.getElementById('btnDescargarEbook');
+  bd.classList.add('hidden');
+  bd.href = '/api/membresia/ebooks/' + encodeURIComponent(id) + '/descargar';
   document.getElementById('lectorEbookPaginaTotal').textContent = lectorEbookActual.totalPaginas;
   const modal = document.getElementById('modalLectorEbook');
   modal.classList.remove('hidden');
@@ -1306,7 +1398,7 @@ function abrirModalBibliotecaMembresia(id){
   btnRecetario.classList.toggle('hidden', !clase.recetarioDisponible);
   btnRecetario.dataset.claseId = clase.id;
   const linkDescarga = document.getElementById('linkDescargarRecetarioBiblioteca');
-  linkDescarga.classList.toggle('hidden', !clase.recetarioDisponible);
+  linkDescarga.classList.add('hidden');
   linkDescarga.href = `/api/membresia/biblioteca-clases/${clase.id}/recetario?descargar=1`;
 }
 
