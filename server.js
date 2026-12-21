@@ -212,10 +212,10 @@ app.get('/uploads/:archivo', require('./src/miniaturas')(UPLOAD_DIR));
 // por /uploads: solo por la descarga del pedido o la membresia.
 app.use('/uploads', (req, res, next) => {
   const nombre = path.basename(decodeURIComponent(req.path || ''));
-  if (!/\.(jpe?g|png|webp|gif|svg|avif|mp4|webm|mov)$/i.test(nombre)) {
-    const dePago = store.getProducts().some((p) => p.archivo && path.basename(String(p.archivo)) === nombre);
-    if (dePago) return res.status(404).send('No encontrado.');
-  }
+  // 21 dic 2026: ningun documento (PDF, ZIP, Excel, HTML) sale por /uploads,
+  // aunque su producto se haya borrado o cambiado de archivo (el PDF viejo de
+  // Velas seguia abierto). Los documentos solo salen por sus rutas con permiso.
+  if (!/\.(jpe?g|png|webp|gif|svg|avif|mp4|webm|mov)$/i.test(nombre)) return res.status(404).send('No encontrado.');
   next();
 });
 app.use('/uploads', express.static(UPLOAD_DIR, { maxAge: '30d' }));
