@@ -1,0 +1,18 @@
+{
+  "clave": "velas-comestibles-2027-01",
+  "titulo": "Reto 30 días: Velas Comestibles",
+  "inicio": "2027-01-05",
+  "fin": "2027-02-03",
+  "premio": "Los 3 primeros lugares se llevan membresía Emprendedor gratis. Todos los que terminan reciben constancia digital y salen en nuestras redes.",
+  "puntos": {
+    "tarea": 10,
+    "cotizacion": 3,
+    "cliente": 15,
+    "voto": 5
+  },
+  "topes_dia": {
+    "tarea": 1,
+    "cotizacion": 3,
+    "cliente": 2
+  }
+}

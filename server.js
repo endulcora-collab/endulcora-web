@@ -229,6 +229,7 @@ app.use('/api', (req, res, next) => {
 app.use('/api/checkout', checkoutRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/asistente', asistenteRoutes);
+app.use('/api/membresia/reto', require('./src/routes/reto'));
 app.use('/api/membresia', membresiaRoutes);
 // App de Endulcora: notificaciones push (src/push.js).
 const push = require('./src/push');
