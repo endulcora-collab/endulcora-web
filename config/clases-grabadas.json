@@ -9,9 +9,13 @@
       "youtube": "8gDjDuPI8Q4",
       "grabada": "2022-10-17",
       "duracion": "1 h",
-      "chef": "Luis Jiménez",
+      "chef": "Chef Luis",
       "recetario": "atole-de-maiz.pdf",
-      "ebook": { "titulo": "Postres Navideños", "precio": 150, "url": "/ebooks/postres-navidenos" },
+      "ebook": {
+        "titulo": "Postres Navideños",
+        "precio": 150,
+        "url": "/ebooks/postres-navidenos"
+      },
       "publicada": "2026-12-22"
     },
     {
@@ -23,10 +27,40 @@
       "grabada": "2022-12-16",
       "duracion": "Taller",
       "precio": 199,
-      "chef": "Violeta García Soria",
+      "chef": "Chef Luis",
       "recetario": "gelatinas-navidenas.pdf",
-      "ebook": { "titulo": "Postres Navideños", "precio": 150, "url": "/ebooks/postres-navidenos" },
+      "ebook": {
+        "titulo": "Postres Navideños",
+        "precio": 150,
+        "url": "/ebooks/postres-navidenos"
+      },
       "publicada": "2026-12-22"
+    },
+    {
+      "tipo": "venta",
+      "precio": 99,
+      "duracion": "Clase 1 h",
+      "chef": "Chef Luis",
+      "publicada": "2026-12-22",
+      "slug": "pasta-alfredo",
+      "titulo": "Pasta alfredo",
+      "subtitulo": "Clase grabada",
+      "youtube": "X08resAf70s",
+      "grabada": "2022-04-05",
+      "recetario": "pasta-alfredo.pdf"
+    },
+    {
+      "tipo": "venta",
+      "precio": 99,
+      "duracion": "Clase 1 h",
+      "chef": "Chef Luis",
+      "publicada": "2026-12-22",
+      "slug": "tiramisu",
+      "titulo": "Tiramisú",
+      "subtitulo": "Clase grabada",
+      "youtube": "WXq_AyE1kP4",
+      "grabada": "2023-09-11",
+      "recetario": "tiramisu.pdf"
     }
   ]
 }

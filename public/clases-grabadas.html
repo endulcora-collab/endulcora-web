@@ -1,15 +1,100 @@
 <!DOCTYPE html>
-<html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Clases grabadas · Endulcora</title>
-<meta name="description" content="Clases y talleres grabados de Endulcora: una clase gratis cada martes, talleres para comprar y la biblioteca de miembros.">
-<link rel="manifest" href="/manifest.json">
+<html lang="es-MX">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZNFKC6PS8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YZNFKC6PS8');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="tituloPagina">Tienda · Endulcora</title>
+<meta id="metaDescripcion" name="description" content="eBooks y hojas de costeo de Endulcora, Estudio Gastronómico.">
+<meta name="robots" content="index, follow">
+<link id="linkCanonico" rel="canonical" href="https://www.endulcora.com/tienda">
+<meta name="theme-color" content="#1B0720">
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1302735011542499');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1302735011542499&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+<meta property="og:type" content="website">
+<meta id="ogUrl" property="og:url" content="https://www.endulcora.com/tienda">
+<meta property="og:site_name" content="Endulcora · Estudio Gastronómico">
+<meta id="ogTitulo" property="og:title" content="Tienda · Endulcora">
+<meta id="ogDescripcion" property="og:description" content="eBooks y hojas de costeo de Endulcora, Estudio Gastronómico.">
+<meta property="og:image" content="https://www.endulcora.com/og-image.png">
+<meta property="og:locale" content="es_MX">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="/favicon.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Bebas+Neue&family=Great+Vibes&family=Montserrat:wght@500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: { carbon: '#1B0720', vino: '#4E1454', uva: '#5C2360', morado: '#7A2E7E', flama: '#F5A623', crema: '#FBF4E9', humo: '#9C9C9C' },
+        fontFamily: {
+          display: ['"Baloo 2"', 'sans-serif'],
+          titulo: ['"Baloo 2"', 'sans-serif'],
+          firma: ['"Great Vibes"', 'cursive'],
+          cuerpo: ['Poppins', 'sans-serif'],
+          ui: ['Montserrat', 'sans-serif']
+        }
+      }
+    }
+  }
+</script>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Poppins,system-ui,sans-serif;background:#FBF3E8;color:#1B0720}
+html { scroll-behavior: smooth; }
+body { background: #FBF4E9; }
+.font-display, .font-titulo { font-weight: 800; }
+.boton-vivo { transition: transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .18s ease; }
+.boton-vivo:hover { transform: translateY(-2px) scale(1.03); }
+.boton-vivo:active { transform: scale(.95); }
+.tarjeta-viva { transition: transform .28s cubic-bezier(.2,.7,.3,1), box-shadow .28s ease; }
+.tarjeta-viva:hover { transform: translateY(-6px); box-shadow: 0 20px 40px -12px rgba(78,20,84,.28); }
+:focus-visible { outline: 3px solid #F5A623; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .tarjeta-viva:hover { transform:none; }
+  .boton-vivo:hover, .boton-vivo:active { transform:none; }
+}
+</style>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/app/apple-touch-icon.png?v=2">
+<link rel="stylesheet" href="/vida.css">
+<script src="/app-shell.js"></script>
+<script src="/vida.js" defer></script>
+<style>
+
 header{background:#4A1650;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 header a.logo{color:#fff;font-weight:800;letter-spacing:.18em;text-decoration:none;font-size:1.15rem}
 nav a{color:#F5A623;text-decoration:none;font-size:.88rem;margin-left:12px}nav a.on{text-decoration:underline}
-.c{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
-h2{color:#4A1650;font-size:1.35rem;margin:28px 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+
+.cg h2{font-family:inherit;color:#4A1650;font-size:1.6rem;font-weight:700;margin:28px 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 h2 small{color:#B07D1A;font-size:.85rem;font-weight:500}
 .hero{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:18px;overflow:hidden;border:1px solid #eadfe9}
 .port{min-height:210px;display:grid;place-items:center;background:linear-gradient(135deg,#C9A3DC,#F3D58A);color:#fff;font-weight:800;font-size:1.5rem;text-shadow:0 2px 8px rgba(0,0,0,.25);text-align:center;padding:16px;position:relative}
@@ -24,9 +109,62 @@ h2 small{color:#B07D1A;font-size:.85rem;font-weight:500}
 .tres{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}.tres div{background:#f3eaf6;border-radius:14px;padding:14px;font-size:.88rem}.tres b{color:#4A1650}
 .vacio{color:#7a6a74;font-size:.9rem;padding:8px 0}
 @media(max-width:720px){.hero{grid-template-columns:1fr}.tres{grid-template-columns:1fr}nav a{margin:0 10px 0 0}}
-</style></head><body data-vida="no">
-<header><a class="logo" href="/">ENDULCORA</a><nav><a href="/#talleres">Talleres</a><a href="/ebooks">Ebooks</a><a href="/membresia">Membresía</a><a class="on" href="/clases-grabadas">Clases grabadas</a></nav></header>
-<div class="c">
+</style>
+</head>
+<body class="font-cuerpo text-carbon antialiased" data-cinta="no">
+
+<header class="sticky top-0 z-50 bg-crema/95 backdrop-blur border-b border-vino/10">
+  <div class="mx-auto flex h-20 max-w-6xl items-center justify-between gap-4 px-5 lg:px-8">
+    <div class="flex items-center gap-3 shrink-0">
+      <a href="/" class="flex items-center">
+        <img src="/logo-endulcora.png" alt="Endulcora · Estudio Gastronómico" class="h-12 w-auto sm:h-14">
+      </a>
+      <div class="h-9 w-px bg-carbon/15"></div>
+      <a href="https://levent-web-production.up.railway.app/" target="_blank" rel="noopener" aria-label="Levent" title="Acompañados por Levent" class="shrink-0 opacity-70 hover:opacity-100 transition">
+        <img src="/levent-icono.png" alt="" class="h-10 w-10">
+      </a>
+    </div>
+    <nav class="hidden items-center gap-5 font-ui text-[12px] font-600 uppercase tracking-wide text-carbon/70 md:flex">
+      <a href="/tienda" class="hover:text-vino transition">Todo</a>
+      <a href="/ebooks" class="hover:text-vino transition">eBooks</a>
+      <a href="/clases-grabadas" class="hover:text-vino transition">Clases grabadas</a>
+    </nav>
+    <div class="flex items-center gap-3">
+      <a id="linkCarrito" href="/?verCarrito=1#tienda" aria-label="Ver carrito"
+        class="relative grid h-11 w-11 shrink-0 place-items-center rounded-full boton-vivo border border-vino/25 text-vino hover:border-vino transition">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span id="carritoBadge" class="absolute -right-1 -top-1 hidden h-5 min-w-[20px] place-items-center rounded-full bg-flama px-1 font-ui text-[10px] font-700 text-carbon">0</span>
+      </a>
+      <button type="button" onclick="toggleMenu()" aria-label="Abrir menú" aria-expanded="false" id="btnMenu"
+        class="grid h-11 w-11 shrink-0 place-items-center rounded-full border border-vino/25 text-vino">
+        <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="flex items-center gap-4 overflow-x-auto border-t border-vino/10 px-5 py-3 font-ui text-[11px] font-600 uppercase tracking-wide text-carbon/70 md:hidden">
+    <a href="/tienda" class="shrink-0 hover:text-vino transition">Todo</a>
+    <a href="/ebooks" class="shrink-0 hover:text-vino transition">eBooks</a>
+    <a href="/clases-grabadas" class="shrink-0 hover:text-vino transition">Clases grabadas</a>
+  </nav>
+  <div id="menuMovil" class="hidden max-h-[calc(100vh-5rem)] overflow-y-auto border-t border-vino/10 bg-crema px-5 pb-6 pt-2">
+    <a href="/" class="block border-b border-vino/10 py-3.5 font-ui text-sm uppercase tracking-widest text-carbon/75">Inicio</a>
+    <a href="/tienda" class="block border-b border-vino/10 py-3.5 font-ui text-sm uppercase tracking-widest text-carbon/75">Tienda</a>
+    <a href="/ebooks" class="block border-b border-vino/10 py-3.5 font-ui text-sm uppercase tracking-widest text-carbon/75">eBooks</a>
+    <a href="/clases-grabadas" class="block border-b border-vino/10 py-3.5 font-ui text-sm uppercase tracking-widest text-carbon/75">Clases grabadas</a>
+    <a href="/endulcora-en-vivo" class="block border-b border-vino/10 py-3.5 font-ui text-sm uppercase tracking-widest text-carbon/75">Clases en vivo</a>
+    <a href="/calculadora" class="block border-b border-vino/10 py-3.5 font-ui text-sm uppercase tracking-widest text-carbon/75">Calculadora</a>
+    <a href="/calendario" class="block border-b border-vino/10 py-3.5 font-ui text-sm uppercase tracking-widest text-carbon/75">Calendario</a>
+    <a href="/resenas" class="block border-b border-vino/10 py-3.5 font-ui text-sm uppercase tracking-widest text-carbon/75">Reseñas</a>
+    <a href="/anuncios" class="block border-b border-vino/10 py-3.5 font-ui text-sm uppercase tracking-widest text-carbon/75">Anuncios</a>
+    <a href="/membresia" class="block border-b border-vino/10 py-3.5 font-ui text-sm uppercase tracking-widest text-carbon/75">Membresía</a>
+    <a href="/juego" class="block border-b border-vino/10 py-3.5 font-ui text-sm uppercase tracking-widest text-carbon/75">Juego</a>
+  </div>
+</header>
+<main class="mx-auto max-w-6xl px-5 py-10 lg:px-8 lg:py-14 cg">
+  <p class="font-ui text-[11px] font-700 uppercase tracking-[0.25em] text-flama">Aprende desde tu casa</p>
+  <h1 class="mt-2 font-titulo text-4xl text-vino sm:text-5xl">Clases grabadas</h1>
+  <p class="mt-3 max-w-2xl text-carbon/70">Cada martes, una clase gratis y un taller nuevo para comprar o ver con tu membresía.</p>
+<div>
   <h2>① Clase gratis de la semana <small>nueva cada martes · gratis con registro y la app</small></h2>
   <div id="gratis"><p class="vacio">Cargando…</p></div>
 
@@ -43,7 +181,24 @@ h2 small{color:#B07D1A;font-size:.85rem;font-weight:500}
   </div>
   <p class="chico" style="margin-top:18px">Las clases son grabaciones de años anteriores (el año va en cada una). Los recetarios se ven en línea; no se descargan.</p>
 </div>
-<script src="/vida.js" defer></script>
+
+</main>
+
+<footer class="border-t border-vino/10 bg-crema pt-10 text-carbon">
+  <div class="mx-auto flex max-w-6xl flex-col items-center gap-4 px-5 pb-10 text-center sm:flex-row sm:justify-between sm:text-left lg:px-8">
+    <img src="/logo-endulcora.png" alt="Endulcora · Estudio Gastronómico" class="h-10 w-auto">
+    <div class="flex flex-col items-center gap-1.5 sm:items-end">
+      <p class="font-ui text-[11px] uppercase tracking-widest text-carbon/40">© <span id="anioFooter"></span> Endulcora · Ciudad de México</p>
+      <a href="https://levent-web-production.up.railway.app/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 font-ui text-[11px] uppercase tracking-widest text-carbon/40 hover:text-vino transition"><img src="/levent-icono.png" alt="" class="h-3.5 w-3.5">Acompañados por Levent</a>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/525575933916" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"
+  class="fixed bottom-4 left-4 z-40 grid h-14 w-14 place-items-center rounded-full bg-[#25D366] text-white shadow-2xl transition hover:scale-110 sm:bottom-6 sm:left-6">
+  <svg viewBox="0 0 24 24" class="h-7 w-7" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1-1.4-1-2.6s.6-1.8.9-2.1c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.5-.3.3c-.1.1-.2.3 0 .5.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2 1.2.2.1.4.1.5-.1l.7-.9c.2-.2.3-.2.5-.1l2 .9c.2.1.4.2.4.3.1.2.1.7-.1 1.2z"/></svg>
+</a>
+<script>function toggleMenu(){const m=document.getElementById('menuMovil'),b=document.getElementById('btnMenu');b.setAttribute('aria-expanded',m.classList.toggle('hidden')===false)}document.getElementById('anioFooter').textContent=new Date().getFullYear();</script>
 <script>
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fecha=f=>f?new Date(f+'T12:00:00').toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'}):'';

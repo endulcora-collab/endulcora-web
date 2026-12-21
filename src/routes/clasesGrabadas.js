@@ -106,7 +106,8 @@ router.get('/:slug/recetario/:n', async (req, res) => {
       fs.writeFileSync(cache, buf);
     }
     res.set('Cache-Control', 'private, no-store');
-    res.type('png').sendFile(cache);
+    const { marcar, textoDe } = require('../marcaAgua');
+    res.type('png').send(await marcar(fs.readFileSync(cache), textoDe(usuarioDe(req)) || 'Endulcora'));
   } catch (e) {
     console.error('[clases-grabadas] recetario:', e.message);
     res.status(500).end();

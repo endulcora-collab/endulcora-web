@@ -673,7 +673,9 @@ async function enviarArchivoSubido(req, res, url, nombre, textoNoEncontrado) {
       fs.mkdirSync(path.dirname(rutaCache), { recursive: true });
       fs.writeFileSync(rutaCache, buffer);
     }
-    res.type('png').sendFile(rutaCache);
+    const { marcar, textoDe } = require('../marcaAgua');
+    const u = req.session && req.session.userId ? store.getUserById(req.session.userId) : null;
+    res.type('png').send(await marcar(fs.readFileSync(rutaCache), textoDe(u) || 'Endulcora'));
   } catch (e) {
     console.error('[membresia] visor de recetario:', e.message);
     res.status(500).end();
@@ -866,7 +868,9 @@ router.get('/ebooks/:id/pagina/:numero', async (req, res) => {
     // No-store: esta imagen solo debe verse mientras la sesion tiene
     // membresia activa, nunca quedarse en el cache del navegador/CDN.
     res.set('Cache-Control', 'private, no-store');
-    res.type('png').sendFile(rutaCache);
+    const { marcar, textoDe } = require('../marcaAgua');
+    const u = req.session && req.session.userId ? store.getUserById(req.session.userId) : null;
+    res.type('png').send(await marcar(fs.readFileSync(rutaCache), textoDe(u) || 'Endulcora'));
   } catch (e) {
     console.error(`[membresia] No se pudo generar la página ${numero} del eBook ${producto.id}:`, e.message);
     res.status(500).json({ error: 'No se pudo cargar esta página. Intenta de nuevo.' });
