@@ -186,13 +186,16 @@ router.post('/suscribirse-regalo', requireCliente, async (req, res) => {
   // tiene un recetario de "la clase de hoy" que adjuntarle.
   const origen = (req.body && req.body.origen) === 'invitacion_whatsapp' ? 'invitacion_whatsapp' : 'regalo_live';
 
+  const nivelRegalo = NIVELES[req.body && req.body.nivel] ? req.body.nivel : 'basica';
   try {
     const creado = await crearSuscripcion(client, usuario, {
-      reason: 'Membresía Endulcora · 1 mes de regalo',
+      reason: `Membresía Endulcora ${NIVELES[nivelRegalo].nombre} · 7 días gratis`,
       primerCobro: regalo.fechaFinRegalo(),
       backUrl: `${SITE_URL}/membresia?regalo=1`,
+      monto: NIVELES[nivelRegalo].precio,
     });
     const patch = {
+      membresiaNivel: nivelRegalo,
       membresiaPreapprovalId: creado.id,
       regaloPreapprovalId: creado.id,
       regaloSolicitadoEn: new Date().toISOString(),

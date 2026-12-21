@@ -62,7 +62,7 @@ function resolverVenta(v, post) {
   if (v.tipo === 'membresia') {
     return {
       tipo: 'membresia', etiqueta: 'MEMBRESÍA ENDULCORA', titulo: 'Todo Endulcora por $100 al mes',
-      texto: 'Recetario y revista del mes, taller en línea, grabaciones, 1 ebook nuevo al mes, la calculadora de costos completa y 2 talleres presenciales al mes a $600.',
+      texto: 'Reto 30 días para vender desde casa, recetario y revista del mes, 1 ebook nuevo al mes y calculadora de costos. Desde $100 al mes.',
       boton: 'Hazte miembro', link: '/membresia',
     };
   }

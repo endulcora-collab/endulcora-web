@@ -106,14 +106,11 @@ router.post('/preference', async (req, res) => {
       if (sesion.estado === 'agotado' || sesion.cupoRestante === 0) {
         return res.status(400).json({ error: 'Ese taller ya no tiene lugares disponibles.' });
       }
-      // Club Endulcora: con membresia activa, hasta N talleres al mes (mes
-      // de la fecha del taller) a precio de miembro. El anticipo es el mismo.
-      const contenidoTaller = store.getContent();
-      const precioMiembro = parsePrecio(contenidoTaller.taller_precio_miembro);
-      const limiteMes = parseInt(contenidoTaller.taller_miembro_talleres_mes, 10) || 0;
-      const aplicaMiembro = esMiembroActivo && precioMiembro > 0 && limiteMes > 0
-        && precioMiembro < parsePrecio(sesion.precioTotal)
-        && store.usosDescuentoMiembro(usuario.id, String(sesion.fecha || '').slice(0, 7)) < limiteMes;
+      // Membresia Emprendedor ($349): 10% de descuento en talleres (21 dic
+      // 2026; reemplaza la promo vieja de 2 talleres al mes a $600).
+      const precioLista = parsePrecio(sesion.precioTotal);
+      const aplicaMiembro = esMiembroActivo && usuario.membresiaNivel === 'emprendedor' && precioLista > 0;
+      const precioMiembro = aplicaMiembro ? Math.round(precioLista * 0.9) : 0;
       const precioTotalAplicado = aplicaMiembro ? precioMiembro : parsePrecio(sesion.precioTotal);
       const precio = tipoPago === 'completo' ? precioTotalAplicado : Math.min(parsePrecio(sesion.anticipo), precioTotalAplicado);
       if (precio <= 0) {

@@ -98,7 +98,7 @@ router.get('/mi-cuenta', requireCliente, (req, res) => {
   res.set('Cache-Control', 'no-store');
   res.json({
     nombre: user.nombre,
-    membresia: { activa, precioMiembro: activa ? Number(String(c.taller_precio_miembro || 0).replace(/,/g, '')) || 0 : 0, limite, usados },
+    membresia: { activa, nivel: user.membresiaNivel || 'basica', precioMiembro: 0, descuentoTalleres: activa && user.membresiaNivel === 'emprendedor' ? 10 : 0, limite: 0, usados },
     talleres: talleres.slice(0, 10),
     ebooks: ebooks.slice(0, 30),
   });

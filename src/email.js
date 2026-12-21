@@ -151,8 +151,8 @@ function bloqueMembresiaTaller() {
   return `
     <div style="margin:22px 0 4px;border:2px solid #E8B04A;border-radius:16px;padding:18px 20px;background:#FFFBF2;">
       <p style="margin:0;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#E8541E;font-weight:700;">Club Endulcora · $100 al mes</p>
-      <p style="margin:6px 0 0;font-size:19px;font-weight:700;color:#4A1650;">Tu siguiente taller puede costarte $600</p>
-      <p style="margin:8px 0 0;font-size:14px;line-height:1.6;">Con la membresía tienes <strong>2 talleres presenciales al mes a $600</strong> cada uno, en Nativitas o en División (sujeto a disponibilidad), y entras al portal: recetario del mes, revista, taller online mensual, grabaciones y un ebook nuevo para leer cada mes.</p>
+      <p style="margin:6px 0 0;font-size:19px;font-weight:700;color:#4A1650;">Gana tus primeros $3,000 vendiendo postres</p>
+      <p style="margin:8px 0 0;font-size:14px;line-height:1.6;">Con la membresía entras al <strong>Reto 30 días</strong> (tareas diarias por WhatsApp) y al portal: recetario del mes, revista, un ebook nuevo cada mes y la calculadora de costos. Desde $100 al mes.</p>
       <p style="margin:16px 0 0;"><a href="https://www.endulcora.com/membresia?utm_source=correo&utm_medium=email&utm_campaign=confirmacion_taller" style="display:inline-block;background:#E8541E;color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:999px;font-size:14px;">QUIERO MI MEMBRESÍA →</a></p>
     </div>`;
 }
@@ -860,7 +860,7 @@ async function enviarCorreoLeadMagnetPaso1({ to, siteUrl, unsubscribeUrl }) {
         <h1 style="font-size:20px;color:#4E1454;">Esa receta fue solo una probadita</h1>
         <p style="font-size:14px;line-height:1.6;">La membresía Endulcora incluye, cada mes:</p>
         <ul style="font-size:14px;line-height:1.8;color:#1B0720;padding-left:20px;">
-          <li><strong>2 talleres presenciales al mes a $600 en Nativitas o División (sujeto a disponibilidad)</strong></li>
+          <li><strong>Reto 30 días: gana tus primeros $3,000 vendiendo postres desde casa</strong></li>
           <li>Recetario del mes, exclusivo para miembros</li>
           <li>Revista mensual, para leer en línea</li>
           <li>Taller online mensual (video privado)</li>
@@ -911,7 +911,7 @@ async function enviarCorreoLeadMagnetPaso3({ to, siteUrl, unsubscribeUrl }) {
       <div style="font-family:Arial,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1B0720;">
         <p style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#7A2E7E;">Endulcora</p>
         <h1 style="font-size:20px;color:#4E1454;">¿Te animas a ser miembro?</h1>
-        <p style="font-size:14px;line-height:1.6;">El recetario y el taller de este mes ya están disponibles solo para miembros, y además tienes <strong>2 talleres presenciales al mes a $600 en Nativitas o División (sujeto a disponibilidad)</strong>. Por $100 MXN al mes tienes acceso a todo, y puedes cancelar cuando quieras.</p>
+        <p style="font-size:14px;line-height:1.6;">El recetario y el taller de este mes ya están disponibles solo para miembros, y además entras al <strong>Reto 30 días para vender desde casa</strong>. Desde $100 MXN al mes, y puedes cancelar cuando quieras.</p>
         <p style="margin-top:16px;"><a href="${siteUrl}/membresia" style="background:#F5A623;color:#1B0720;padding:10px 22px;border-radius:999px;text-decoration:none;font-weight:700;font-size:13px;">Hacerme miembro</a></p>
         ${piePromocional(unsubscribeUrl)}
       </div>
@@ -935,7 +935,7 @@ async function enviarCorreoRecordatorioMembresia({ to, nombre, siteUrl }) {
       <div style="font-family:Arial,sans-serif;max-width:480px;margin:0 auto;padding:24px;color:#1B0720;">
         <p style="font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#7A2E7E;">Endulcora</p>
         <h1 style="font-size:20px;color:#4E1454;">¡Hola${nombre ? ` ${escapeHtml(nombre)}` : ''}!</h1>
-        <p style="font-size:14px;line-height:1.6;">Creaste tu cuenta en Endulcora, pero todavía no te has hecho miembro. Con la membresía tienes, cada mes, <strong>2 talleres presenciales al mes a $600 en Nativitas o División (sujeto a disponibilidad)</strong>, recetario, revista, taller online, acceso a toda la biblioteca de talleres grabados un eBook nuevo cada mes y la calculadora de costos completa — por $100 MXN al mes, cancela cuando quieras.</p>
+        <p style="font-size:14px;line-height:1.6;">Creaste tu cuenta en Endulcora, pero todavía no te has hecho miembro. Con la membresía tienes, cada mes, el <strong>Reto 30 días para vender desde casa</strong>, recetario, revista, un eBook nuevo cada mes y la calculadora de costos, desde $100 MXN al mes, cancela cuando quieras.</p>
         <p style="margin-top:16px;"><a href="${siteUrl}/membresia" style="background:#F5A623;color:#1B0720;padding:10px 22px;border-radius:999px;text-decoration:none;font-weight:700;font-size:13px;">Hacerme miembro</a></p>
         <p style="margin-top:24px;font-size:12px;color:#9C9C9C;">Recibiste este correo porque tienes una cuenta en endulcora.com.</p>
       </div>
@@ -1146,7 +1146,7 @@ async function enviarCorreoRecordatorioRegalo({ to, nombre, siteUrl, dias, hasta
     // le ofrece domiciliar para no perder el acceso.
     subject = dias === 1 ? 'Tu mes en Club Endulcora termina mañana' : `Tu mes en Club Endulcora termina ${cuando}`;
     parrafos = [
-      `${dias === 1 ? 'Mañana' : `En ${dias} días`} termina tu mes de membresía. Para seguir con tus 2 talleres presenciales al mes a $600, tu recetario del mes, el taller en línea y un ebook nuevo cada mes, quédate por <b>$100 al mes</b>, con cargo automático. Puedes cancelar cuando quieras.`,
+      `${dias === 1 ? 'Mañana' : `En ${dias} días`} termina tu mes de membresía. Para seguir con el Reto 30 días, tu recetario del mes, la calculadora y un ebook nuevo cada mes, quédate desde <b>$100 al mes</b>, con cargo automático. Puedes cancelar cuando quieras.`,
     ];
     caja = `Si te quedas, tu primer cargo sería el ${fecha}, cuando termine tu mes. No se te cobra nada antes.`;
     botonTexto = 'Seguir en Club Endulcora';
