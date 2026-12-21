@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clases grabadas · Endulcora</title>
+<meta name="description" content="Clases y talleres grabados de Endulcora: una clase gratis cada martes, talleres para comprar y la biblioteca de miembros.">
+<link rel="manifest" href="/manifest.json">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Poppins,system-ui,sans-serif;background:#FBF3E8;color:#1B0720}
+header{background:#4A1650;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header a.logo{color:#fff;font-weight:800;letter-spacing:.18em;text-decoration:none;font-size:1.15rem}
+nav a{color:#F5A623;text-decoration:none;font-size:.88rem;margin-left:12px}nav a.on{text-decoration:underline}
+.c{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+h2{color:#4A1650;font-size:1.35rem;margin:28px 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+h2 small{color:#B07D1A;font-size:.85rem;font-weight:500}
+.hero{display:grid;grid-template-columns:1fr 1fr;background:#fff;border-radius:18px;overflow:hidden;border:1px solid #eadfe9}
+.port{min-height:210px;display:grid;place-items:center;background:linear-gradient(135deg,#C9A3DC,#F3D58A);color:#fff;font-weight:800;font-size:1.5rem;text-shadow:0 2px 8px rgba(0,0,0,.25);text-align:center;padding:16px;position:relative}
+.port .tag{position:absolute;top:10px;left:10px;background:#fff;color:#4A1650;font-size:.72rem;padding:3px 10px;border-radius:999px;text-shadow:none}
+.port.lock{background:linear-gradient(135deg,#6b5470,#7d6c45)}.port.lock::after{content:'🔒';position:absolute;top:10px;right:12px;font-size:1.6rem;text-shadow:none}
+.info{padding:18px 20px}.info h3{margin:0;font-size:1.1rem}.meta{color:#7a6a74;font-size:.85rem;margin:4px 0 10px}
+.btn{display:block;text-align:center;border:0;border-radius:999px;padding:13px;font-weight:700;font-size:.92rem;text-decoration:none;cursor:pointer;width:100%;margin-top:10px;font-family:inherit}
+.oro{background:#F5A623;color:#4A1650}.vino{background:#4A1650;color:#fff}.cafe{background:#3a2a20;color:#F5A623}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border-radius:16px;overflow:hidden;border:1px solid #eadfe9;display:flex;flex-direction:column}.card .port{min-height:150px;font-size:1.25rem}.card .info{flex:1;display:flex;flex-direction:column}.card .info .btn{margin-top:auto}
+.p{font-size:.9rem;line-height:1.5;color:rgba(27,7,32,.8)}.chico{font-size:.8rem;color:#7a6a74}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}.tres div{background:#f3eaf6;border-radius:14px;padding:14px;font-size:.88rem}.tres b{color:#4A1650}
+.vacio{color:#7a6a74;font-size:.9rem;padding:8px 0}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.tres{grid-template-columns:1fr}nav a{margin:0 10px 0 0}}
+</style></head><body data-vida="no">
+<header><a class="logo" href="/">ENDULCORA</a><nav><a href="/#talleres">Talleres</a><a href="/ebooks">Ebooks</a><a href="/membresia">Membresía</a><a class="on" href="/clases-grabadas">Clases grabadas</a></nav></header>
+<div class="c">
+  <h2>① Clase gratis de la semana <small>nueva cada martes · gratis con registro y la app</small></h2>
+  <div id="gratis"><p class="vacio">Cargando…</p></div>
+
+  <h2>② Clases y talleres para comprar <small>como un ebook · se quedan en tu cuenta</small></h2>
+  <div class="grid" id="venta"></div>
+
+  <h2>③ Biblioteca de miembros <small>todo lo de venta, incluido en tu membresía desde el día que entras</small></h2>
+  <div class="grid" id="miembros"></div>
+
+  <div class="tres">
+    <div>👀 <b>Visitante</b><br>Ve el catálogo y los precios. Para ver la clase gratis: crea tu cuenta, instala la app y activa los avisos.</div>
+    <div>💳 <b>Comprador</b><br>Paga una clase o taller suelto y lo ves cuando quieras desde tu cuenta, con su recetario en línea.</div>
+    <div>⭐ <b>Miembro</b><br>Ve sin pagar extra todo lo que se publica desde que entraste. Los candados se abren solos.</div>
+  </div>
+  <p class="chico" style="margin-top:18px">Las clases son grabaciones de años anteriores (el año va en cada una). Los recetarios se ven en línea; no se descargan.</p>
+</div>
+<script src="/vida.js" defer></script>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fecha=f=>f?new Date(f+'T12:00:00').toLocaleDateString('es-MX',{day:'numeric',month:'short',year:'numeric'}):'';
+(async()=>{
+  const d=await fetch('/api/clases-grabadas',{credentials:'same-origin'}).then(r=>r.json()).catch(()=>({clases:[]}));
+  const gr=d.clases.filter(c=>c.tipo==='gratis').sort((a,b)=>b.publicada.localeCompare(a.publicada));
+  const vt=d.clases.filter(c=>c.tipo==='venta').sort((a,b)=>b.publicada.localeCompare(a.publicada));
+  const g=gr[0];
+  document.getElementById('gratis').innerHTML=g?`<div class="hero"><div class="port"><span class="tag">Gratis · ${esc(g.anio)}</span>${esc(g.titulo)}</div><div class="info"><h3>${esc(g.titulo)}${g.subtitulo?' · '+esc(g.subtitulo):''}</h3><div class="meta">Clase grabada el ${fecha(g.grabada)} · ${esc(g.duracion)}${g.recetario?' · con recetario':''}</div><p class="p">Para verla: entra con tu cuenta de endulcora.com, instala la app y activa los avisos.</p><a class="btn oro" href="/clases-grabadas/${esc(g.slug)}">Ver gratis</a>${g.ebook?`<p class="chico" style="margin-top:10px">¿Te gustó? <a href="${esc(g.ebook.url)}">Ebook ${esc(g.ebook.titulo)} $${esc(g.ebook.precio)}</a> · <a href="https://wa.me/5215575933916?text=${encodeURIComponent('Hola, vi la clase '+g.titulo+' y quiero info de talleres')}">Talleres presenciales por WhatsApp</a></p>`:''}</div></div>`:'<p class="vacio">El martes sale la clase gratis de la semana.</p>';
+  document.getElementById('venta').innerHTML=vt.map(c=>`<div class="card"><div class="port"><span class="tag">${esc(c.duracion)} · ${esc(c.anio)}</span>${esc(c.titulo)}</div><div class="info"><h3>${esc(c.titulo)}</h3><div class="meta">Grabado en ${esc(c.anio)}${c.recetario?' · recetario incluido':''}</div>${c.acceso?`<a class="btn oro" href="/clases-grabadas/${esc(c.slug)}">Ver ahora</a>`:`<a class="btn vino" href="/clases-grabadas/${esc(c.slug)}">Comprar $${esc(c.precio)}</a>`}</div></div>`).join('')||'<p class="vacio">Muy pronto.</p>';
+  document.getElementById('miembros').innerHTML=vt.map(c=>`<div class="card"><div class="port ${c.acceso?'':'lock'}">${esc(c.titulo)}</div><div class="info"><h3>${esc(c.titulo)}</h3><div class="meta">${esc(c.duracion)} · ${c.acceso?'incluido en tu cuenta':'solo miembros'}</div>${c.acceso?`<a class="btn oro" href="/clases-grabadas/${esc(c.slug)}">Ver</a>`:d.miembro?`<a class="btn vino" href="/clases-grabadas/${esc(c.slug)}">Publicada antes de tu alta · $${esc(c.precio)}</a>`:`<a class="btn cafe" href="/membresia">Hazte miembro</a>`}</div></div>`).join('')+`<div class="card"><div class="port lock">Toda la biblioteca</div><div class="info"><h3>Toda la biblioteca</h3><div class="meta">Cada martes se suma un taller</div><a class="btn cafe" href="/membresia">Hazte miembro</a></div></div>`;
+})();
+</script>
+</body></html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es-MX"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clase grabada · Endulcora</title>
+<link rel="manifest" href="/manifest.json"><meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Poppins,system-ui,sans-serif;background:#FBF3E8;color:#1B0720}
+header{background:#4A1650;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+header a{color:#F5A623;text-decoration:none;font-size:.88rem}header a.logo{color:#fff;font-weight:800;letter-spacing:.18em;font-size:1.1rem}
+.c{max-width:900px;margin:0 auto;padding:20px 16px 60px}
+h1{color:#4A1650;font-size:1.5rem;margin:6px 0}.meta{color:#7a6a74;font-size:.88rem}
+.nota{background:#fff4dc;border:1px solid #f1d08a;border-radius:12px;padding:10px 14px;font-size:.85rem;margin:12px 0}
+.video{position:relative;padding-top:56.25%;background:#000;border-radius:14px;overflow:hidden;margin-top:12px}.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.box{background:#fff;border-radius:16px;padding:18px;margin-top:14px;border:1px solid #eadfe9}
+.paso{background:#fff;border-radius:14px;padding:12px 14px;margin-top:8px;border:1px solid #eadfe9}.paso.ok{opacity:.55}.n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#F5A623;color:#4A1650;font-weight:700;margin-right:8px;font-size:.8rem}
+.btn{display:block;text-align:center;border:0;border-radius:999px;padding:13px;font-weight:700;font-size:.92rem;text-decoration:none;cursor:pointer;width:100%;margin-top:10px;font-family:inherit}
+.oro{background:#F5A623;color:#4A1650}.vino{background:#4A1650;color:#fff}
+input{width:100%;padding:11px 12px;border:1px solid #d9c9d6;border-radius:10px;margin-top:8px;font-family:inherit;font-size:.95rem}
+.rec img{display:block;width:100%;margin-bottom:10px;border-radius:6px;background:#fff;user-select:none;-webkit-user-drag:none}
+.err{color:#b3261e;font-size:.85rem}.p{font-size:.92rem;line-height:1.5}
+</style></head><body data-vida="no">
+<header><a class="logo" href="/">ENDULCORA</a><a href="/clases-grabadas">← Clases grabadas</a></header>
+<div class="c" id="c"><p>Cargando…</p></div>
+<script src="/vida.js" defer></script>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=decodeURIComponent(location.pathname.split('/').pop());
+const $c=document.getElementById('c');
+const esIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+const enApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+async function endpoint(){try{if(!('serviceWorker'in navigator&&'PushManager'in window))return '';const reg=await navigator.serviceWorker.getRegistration();const s=reg?await reg.pushManager.getSubscription():null;return s?s.endpoint:''}catch(_){return ''}}
+const fecha=f=>f?new Date(f+'T12:00:00').toLocaleDateString('es-MX',{day:'numeric',month:'long',year:'numeric'}):'';
+let EP='';
+async function cargar(){
+  EP=await endpoint();
+  const r=await fetch('/api/clases-grabadas/'+encodeURIComponent(slug)+(EP?'?ep='+encodeURIComponent(EP):''),{credentials:'same-origin'});
+  const c=await r.json();
+  if(!r.ok){$c.innerHTML=`<h1>No encontramos esta clase</h1><p><a href="/clases-grabadas">Ver todas las clases</a></p>`;return}
+  document.title=c.titulo+' · Endulcora';
+  const cab=`<h1>${esc(c.titulo)}</h1><div class="meta">${esc(c.subtitulo)}${c.subtitulo?' · ':''}${esc(c.duracion)}${c.chef?' · '+esc(c.chef):''}</div><div class="nota">📅 Clase grabada el <b>${fecha(c.grabada)}</b>. Los precios, marcas e ingredientes que se mencionan son de ${esc(c.anio)} y pueden haber cambiado.</div>`;
+  if(c.acceso){
+    $c.innerHTML=cab+`<div class="video"><iframe src="https://www.youtube.com/embed/${encodeURIComponent(c.youtube)}?rel=0&modestbranding=1" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(c.titulo)}"></iframe></div>`
+      +(c.recetario?`<div class="box"><h3 style="margin:0;color:#4A1650">Recetario de la clase</h3><p class="meta">Se ve en línea, no se descarga.</p><div class="rec" id="rec"></div></div>`:'')
+      +(c.ebook?`<div class="box"><b>¿Quieres más recetas así?</b><p class="p">Ebook <b>${esc(c.ebook.titulo)}</b> por $${esc(c.ebook.precio)}.</p><a class="btn oro" href="${esc(c.ebook.url)}">Ver el ebook</a><a class="btn vino" href="https://wa.me/5215575933916?text=${encodeURIComponent('Hola, vi la clase '+c.titulo+' y quiero info de los talleres presenciales')}">Talleres presenciales por WhatsApp</a></div>`:'');
+    if(c.recetario){const box=document.getElementById('rec');for(let n=1;n<60;n++){const im=await fetch(`/api/clases-grabadas/${encodeURIComponent(slug)}/recetario/${n}`+(EP?'?ep='+encodeURIComponent(EP):''),{credentials:'same-origin'});if(!im.ok)break;const i=new Image();i.alt='Página '+n;i.src=URL.createObjectURL(await im.blob());box.appendChild(i)}}
+    return;
+  }
+  if(c.falta==='registro'){
+    $c.innerHTML=cab+`<div class="box"><b>${c.tipo==='gratis'?'Para ver esta clase gratis':'Para comprar esta clase'}, entra con tu cuenta de endulcora.com</b>
+    <input id="nom" placeholder="Tu nombre (solo si es cuenta nueva)"><input id="cor" type="email" placeholder="Correo"><input id="tel" placeholder="WhatsApp (solo si es cuenta nueva)"><input id="pas" type="password" placeholder="Contraseña">
+    <button class="btn vino" id="bEntrar">Entrar</button><button class="btn oro" id="bCrear">Crear mi cuenta</button><p class="err" id="err"></p></div>`;
+    const val=id=>document.getElementById(id).value.trim();
+    const ir=async(url,body)=>{const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok){document.getElementById('err').textContent=j.error||'No se pudo. Revisa tus datos.';return}cargar()};
+    document.getElementById('bEntrar').onclick=()=>ir('/api/auth/login',{email:val('cor'),password:val('pas')});
+    document.getElementById('bCrear').onclick=()=>ir('/api/auth/register',{email:val('cor'),password:val('pas'),nombre:val('nom'),telefono:val('tel')});
+    return;
+  }
+  if(c.falta==='app'){
+    const p1=esIOS?'Abre endulcora.com en <b>Safari</b>, toca <b>Compartir</b> (↑) y luego <b>«Agregar a inicio»</b>.':'Toca el botón de abajo y acepta <b>«Instalar»</b>.';
+    $c.innerHTML=cab+`<div class="box"><b>Último paso: la app de Endulcora con los avisos activos</b><p class="p">Las clases gratis se ven desde la app. Es gratis y tarda 1 minuto. Así te avisamos cada martes de la clase nueva.</p>
+    <div class="paso ok"><span class="n">✓</span>Ya tienes cuenta en endulcora.com</div>
+    <div class="paso${enApp()?' ok':''}"><span class="n">${enApp()?'✓':'1'}</span>${enApp()?'Ya estás en la app':p1}</div>
+    <div class="paso"><span class="n">2</span>Toca <b>«Activar avisos y ver la clase»</b> y luego <b>«Permitir»</b>.</div>
+    <button class="btn oro" id="bAct">Activar avisos y ver la clase</button><a class="btn vino" href="/membresia">Soy miembro</a><p class="err" id="err"></p></div>`;
+    document.getElementById('bAct').onclick=async()=>{
+      if(esIOS&&!enApp()){document.getElementById('err').textContent='En iPhone primero agrega Endulcora a tu inicio desde Safari y ábrela desde ahí.';return}
+      const ok=window.endulcoraActivarAvisos?await window.endulcoraActivarAvisos():false;
+      if(ok)cargar();else document.getElementById('err').textContent='Hay que permitir los avisos de Endulcora. Revisa los permisos de notificaciones de tu teléfono.';
+    };
+    return;
+  }
+  // falta compra
+  $c.innerHTML=cab+`<div class="box"><b>${esc(c.titulo)} · $${esc(c.precio)}</b><p class="p">Pago único: queda en tu cuenta para verlo cuando quieras, con su recetario en línea.${c.antesDeAlta?' Esta clase se publicó antes de que entraras a la membresía, por eso no está incluida.':''}</p>
+  <button class="btn vino" id="bComprar">Comprar $${esc(c.precio)}</button><a class="btn oro" href="/membresia">O hazte miembro y ve todo lo nuevo</a><p class="err" id="err"></p></div>`;
+  document.getElementById('bComprar').onclick=async()=>{const r=await fetch('/api/checkout/preference',{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify({items:[{tipo:'clase_grabada',slug}]})});const j=await r.json().catch(()=>({}));if(r.ok&&j.url)location.href=j.url;else document.getElementById('err').textContent=j.error||'No se pudo iniciar el pago.'};
+}
+cargar();
+</script>
+</body></html>

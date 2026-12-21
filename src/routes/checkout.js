@@ -75,6 +75,15 @@ router.post('/preference', async (req, res) => {
       });
       continue;
     }
+    if (linea.tipo === 'clase_grabada') {
+      // Clase o taller grabado a la venta suelta ($99 / $199). El precio sale
+      // de config/clases-grabadas.json, nunca del navegador.
+      if (!userId) return res.status(401).json({ error: 'Inicia sesión para comprar la clase: así queda en tu cuenta.' });
+      const clase = require('./clasesGrabadas').publicadas().find((c) => c.slug === String(linea.slug || '') && c.tipo === 'venta');
+      if (!clase || !(Number(clase.precio) > 0)) return res.status(404).json({ error: 'Esa clase ya no está a la venta.' });
+      resueltos.push({ tipo: 'clase_grabada', itemId: clase.slug, titulo: `Clase grabada: ${clase.titulo}`, precio: Number(clase.precio), cantidad: 1 });
+      continue;
+    }
     if (linea.tipo === 'taller') {
       const sesionTallerId = Number(linea.sesionTallerId);
       const tipoPago = linea.tipoPago === 'completo' ? 'completo' : 'anticipo';

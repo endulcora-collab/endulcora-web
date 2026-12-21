@@ -230,6 +230,9 @@ app.use('/api/checkout', checkoutRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/asistente', asistenteRoutes);
 app.use('/api/membresia/reto', require('./src/routes/reto'));
+app.use('/api/clases-grabadas', require('./src/routes/clasesGrabadas'));
+app.get('/clases-grabadas', (req, res) => res.sendFile(path.join(__dirname, 'public', 'clases-grabadas.html')));
+app.get('/clases-grabadas/:slug', (req, res) => res.sendFile(path.join(__dirname, 'public', 'clase-grabada.html')));
 app.use('/api/membresia', membresiaRoutes);
 // App de Endulcora: notificaciones push (src/push.js).
 const push = require('./src/push');
