@@ -77,9 +77,11 @@ function ejemplo(){
 }
 
 let D=VACIO(), guardarT=null, esMiembro=false, NIVEL='basica';
-const PANELES_FULL=[['ins','1 · Insumos'],['mer','2 · Mermas y rendimiento'],['rec','3 · Receta estandarizada'],['ven','4 · Precio de venta y carta'],['sug','5 · Precio completo sugerido'],['eq','6 · Punto de equilibrio'],['cot','Cotizador'],['prod','Hoja de producción']];
+const PANELES_FULL=[['ins','1 · Insumos'],['mer','2 · Mermas y rendimiento'],['rec','3 · Receta estandarizada'],['ven','4 · Precio de venta y carta'],['sug','5 · Precio completo sugerido'],['cot','Cotizador'],['prod','Hoja de producción'],['eq','6 · Punto de equilibrio'],['meta','Meta mensual'],['rep','Reporte del mes']];
+const SOLO_EMP=['eq','meta','rep'];
 let PANELES=PANELES_FULL;
 const esPlus=()=>NIVEL==='plus'||NIVEL==='emprendedor';
+const esEmp=()=>NIVEL==='emprendedor';
 let actual=location.hash.slice(1)||'ins';
 
 // ---------- cálculos ----------
@@ -113,13 +115,14 @@ function netoDe(precioCliente,comision){const v=D.venta;const sinCom=precioClien
 // ---------- render ----------
 function tabs(){
   if(!esPlus()){$('#tabs').innerHTML=`<button data-t="bas" class="on">Costo y ganancia</button>`+PANELES_FULL.map(([k,t])=>`<button data-t="lock" title="Disponible en Plus">🔒 ${t}</button>`).join('');return}
-  $('#tabs').innerHTML=PANELES.map(([k,t])=>`<button data-t="${k}" class="${k===actual?'on':''}">${t}</button>`).join('')}
+  $('#tabs').innerHTML=PANELES.map(([k,t])=>SOLO_EMP.includes(k)&&!esEmp()?`<button data-t="lockemp" title="Disponible en Emprendedor">🔒 ${t}</button>`:`<button data-t="${k}" class="${k===actual?'on':''}">${t}</button>`).join('')}
 function render(){
   tabs();
   if(!esMiembro){$('#app').innerHTML=`<div class="card bloqueo"><h2>La calculadora completa es para miembros</h2><p class="ayuda">Control de insumos, mermas, recetas estandarizadas, precio con impuestos y comisiones, precio sugerido y punto de equilibrio.</p><p><a class="btn p" style="text-decoration:none" href="/membresia">Hazte miembro →</a></p></div>`+levent();return}
   if(!esPlus()){$('#app').innerHTML=pBas()+levent();return}
-  const f={ins:pIns,mer:pMer,rec:pRec,ven:pVen,sug:pSug,eq:pEq,cot:pCot,prod:pProd}[actual]||pIns;
-  $('#app').innerHTML=f()+levent();
+  if(SOLO_EMP.includes(actual)&&!esEmp())actual='ins';
+  const f={meta:pMeta,rep:pRep,ins:pIns,mer:pMer,rec:pRec,ven:pVen,sug:pSug,eq:pEq,cot:pCot,prod:pProd}[actual]||pIns;
+  $('#app').innerHTML=f()+(esEmp()?'':subeEmp())+levent();
 }
 function levent(){return `<div class="levent"><div><h3>¿Quieres que tu negocio sí deje dinero?</h3><p style="margin:4px 0 0">Taller de emprendimiento de Levent: precios, ventas y plan de negocio para tu cocina.</p></div><a target="_blank" rel="noopener" href="https://wa.me/525547666806?text=${encodeURIComponent('Hola, soy miembro de Endulcora y quiero información del taller de emprendimiento de Levent.')}">Quiero informes por WhatsApp</a></div>`}
 const opc=(arr,sel)=>arr.map(([v,t])=>`<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(t)}</option>`).join('');
@@ -187,6 +190,16 @@ function pSug(){
   <div class="tabla"><table><tr><th>Producto</th><th class="num">Costo</th><th class="num">Mostrador / efectivo</th><th class="num">Con tarjeta</th><th class="num">En apps</th><th class="num">Mayoreo</th><th class="num">Ganancia por lote</th></tr>${rows||'<tr><td colspan=7 class="ayuda">Primero arma una receta en el panel 3.</td></tr>'}</table></div>
   <p class="ayuda">Mayoreo = tu margen menos 20 puntos (mínimo 25 %).</p></div>`;
 }
+function datosEq(){const totF=D.fijos.reduce((a,x)=>a+num(x.m),0);let peso=0,cm=0,pv=0;D.recetas.filter(r=>r.tipo!=='complementaria').forEach(r=>{const c=calcReceta(r);const p=precioDe(c.porcion,num(r.margen??60));const neto=netoDe(p.mostrador,0);const mz=num(D.mezcla[r.id]??(100/Math.max(1,D.recetas.length)));peso+=mz;cm+=(neto-c.porcion)*mz;pv+=p.mostrador*mz});return {totF,cmProm:peso?cm/peso:0,pvProm:peso?pv/peso:0,peso}}
+function pMeta(){const m=D.meta||(D.meta={ganancia:15000,dias:26});const e=datosEq();const pzs=e.cmProm>0?Math.ceil((e.totF+num(m.ganancia))/e.cmProm):0;
+  return `<div class="card"><h2>Meta mensual</h2><p class="ayuda">¿Cuánto quieres ganar libre al mes? Con tus gastos fijos (panel 6) y lo que te deja cada producto, te decimos cuánto vender.</p>
+  <div class="grid" style="margin-top:12px"><label><span>Ganancia libre que quieres al mes</span>${inp('meta.ganancia',m.ganancia)}</label><label><span>Días que trabajas al mes</span>${inp('meta.dias',m.dias)}</label></div>
+  <div class="kpis" style="margin-top:14px"><div class="kpi"><small>Porciones a vender al mes</small><b>${pzs.toLocaleString('es-MX')}</b></div><div class="kpi c"><small>Por día</small><b>${Math.ceil(pzs/Math.max(1,num(m.dias))).toLocaleString('es-MX')}</b></div><div class="kpi c"><small>Ventas del mes</small><b>${mx(pzs*e.pvProm)}</b></div><div class="kpi c"><small>Gastos fijos</small><b>${mx(e.totF)}</b></div></div>
+  ${e.cmProm<=0?'<div class="aviso">Primero arma tus recetas y precios: con los datos actuales cada venta no te deja ganancia.</div>':''}</div>`}
+function pRep(){const v=D.venta;const filas=D.recetas.filter(r=>r.tipo!=='complementaria').map(r=>{const c=calcReceta(r),m=num(r.margen??60),p=precioDe(c.porcion,m);return `<tr><td>${esc(r.nombre)}</td><td class="num">${mx(c.porcion)}</td><td class="num">${pc(100-m)}</td><td class="num">${mx(p.mostrador)}</td><td class="num">${mx(p.tarjeta)}</td><td class="num">${mx(p.app)}</td><td class="num">${mx(netoDe(p.mostrador,0)-c.porcion)}</td></tr>`}).join('');const e=datosEq();
+  return `<div class="card"><h2>Reporte del mes</h2><p class="ayuda">Resumen de costos y precios de todos tus productos. Imprímelo o guárdalo en PDF para revisarlo cada mes.</p><div class="fila"><button class="btn p" onclick="print()">🖨️ Imprimir / guardar PDF</button></div>
+  <div class="tabla" style="margin-top:12px"><table><tr><th>Producto</th><th class="num">Costo porción</th><th class="num">% de costo</th><th class="num">Precio carta</th><th class="num">Con tarjeta</th><th class="num">En apps</th><th class="num">Te deja</th></tr>${filas||'<tr><td colspan=7 class="ayuda">Aún no hay recetas.</td></tr>'}</table></div>
+  <div class="kpis" style="margin-top:14px"><div class="kpi c"><small>Gastos fijos</small><b>${mx(e.totF)}</b></div><div class="kpi"><small>Punto de equilibrio</small><b>${e.cmProm>0?Math.ceil(e.totF/e.cmProm).toLocaleString('es-MX')+' porciones':'—'}</b></div><div class="kpi c"><small>Insumos capturados</small><b>${D.insumos.length}</b></div><div class="kpi c"><small>Recetas</small><b>${D.recetas.length}</b></div></div></div>`}
 function pEq(){
   const totF=D.fijos.reduce((a,x)=>a+num(x.m),0);
   let peso=0,cm=0;const det=D.recetas.map(r=>{const c=calcReceta(r);const p=precioDe(c.porcion,num(r.margen??60));const neto=netoDe(p.mostrador,0);const mz=num(D.mezcla[r.id]??(100/Math.max(1,D.recetas.length)));peso+=mz;cm+=(neto-c.porcion)*mz;return {r,c,p,neto,mz}});
@@ -201,9 +214,11 @@ function pEq(){
 }
 
 
+function subeEmp(){return `<div class="card" style="background:var(--vino);color:#fff"><h2 style="color:#fff">Maneja tu negocio con Emprendedor</h2><p style="color:#f2dcef">Con <b>Emprendedor ($349)</b>: punto de equilibrio con tu renta y gastos fijos, <b>meta mensual</b> (cuánto vender para ganar lo que quieres), reporte del mes y 10 % en talleres.</p><p><a class="btn f" style="text-decoration:none" href="/membresia?nivel=emprendedor#niveles">Subir a Emprendedor →</a></p></div>`}
 function subePlus(){return `<div class="card" style="background:var(--vino);color:#fff"><h2 style="color:#fff">Desbloquea la calculadora completa</h2><p style="color:#f2dcef">Con <b>Plus ($199)</b>: insumos con tus precios, mermas, recetas estandarizadas, precio con impuestos y comisiones, punto de equilibrio, <b>cotizador por WhatsApp</b> y <b>hoja de producción</b>.</p><p><a class="btn f" style="text-decoration:none" href="/membresia?nivel=plus#niveles">Subir a Plus →</a></p></div>`}
-function pBas(){const b=D.basica;const lote=num(b.lote),pz=Math.max(1,num(b.piezas)),pr=num(b.precio);const extra=num(b.horas)*num(b.hora)+num(b.gas)+num(b.empaque)+num(b.envio);const base=(lote+extra)*(1+num(b.indirectos??10)/100);const costo=base/pz*(1+num(b.imprevistos??10)/100),gan=pr-costo,m=pr?gan/pr*100:0;const pcs=Math.max(1,num(b.pcosto??30)),sug=costo/(pcs/100);
-  return `<div class="card"><h2>Costo y ganancia</h2><p class="ayuda">Pon lo que gastas en un lote: ingredientes, tu tiempo (sí cuenta), gas y luz, empaque, envío y una parte de la renta y servicios. Luego cuántas piezas salieron y a cuánto las vendes.</p>
+function pBas(){if(!D.basicas)D.basicas=[Object.assign({nombre:'Mi producto'},D.basica)];D.basicaSel=Math.min(D.basicaSel||0,D.basicas.length-1);const b=D.basicas[D.basicaSel];D.basica=b;
+  const sel=`<div class="fila" style="flex-wrap:wrap;gap:6px">${D.basicas.map((x,i)=>`<button class="btn ${i===D.basicaSel?'p':'s'}" data-bsel="${i}">${esc(x.nombre||'Producto '+(i+1))}</button>`).join('')}${D.basicas.length<5?'<button class="btn s" data-bnew="1">+ Producto</button>':'<span class="ayuda">Máximo 5 productos en Básica. <a href="/membresia?nivel=plus#niveles">Sin límite en Plus</a></span>'}</div>`;const lote=num(b.lote),pz=Math.max(1,num(b.piezas)),pr=num(b.precio);const extra=num(b.horas)*num(b.hora)+num(b.gas)+num(b.empaque)+num(b.envio);const base=(lote+extra)*(1+num(b.indirectos??10)/100);const costo=base/pz*(1+num(b.imprevistos??10)/100),gan=pr-costo,m=pr?gan/pr*100:0;const pcs=Math.max(1,num(b.pcosto??30)),sug=costo/(pcs/100);
+  return sel+`<div class="card"><h2>${inp('basica.nombre',b.nombre||'Mi producto','text','style="font-weight:700;font-size:16px"')}</h2><h3 style="margin:4px 0">Costo y ganancia</h3><p class="ayuda">Pon lo que gastas en un lote: ingredientes, tu tiempo (sí cuenta), gas y luz, empaque, envío y una parte de la renta y servicios. Luego cuántas piezas salieron y a cuánto las vendes.</p>
   <div class="grid" style="margin-top:12px"><label><span>Ingredientes del lote</span>${inp('basica.lote',b.lote)}</label><label><span>Horas de trabajo</span>${inp('basica.horas',b.horas??2)}</label><label><span>Pago por hora</span>${inp('basica.hora',b.hora??80)}</label><label><span>Gas / luz / horno</span>${inp('basica.gas',b.gas??20)}</label><label><span>Empaque</span>${inp('basica.empaque',b.empaque??0)}</label><label><span>Envío</span>${inp('basica.envio',b.envio??0)}</label><label><span>Gastos indirectos % (renta, internet…)</span>${inp('basica.indirectos',b.indirectos??10)}</label><label><span>Piezas que salieron</span>${inp('basica.piezas',b.piezas)}</label><label><span>Precio de venta por pieza</span>${inp('basica.precio',b.precio)}</label><label><span>Imprevistos %</span>${inp('basica.imprevistos',b.imprevistos??10)}</label><label><span>% de costo que buscas</span>${inp('basica.pcosto',b.pcosto??30)}</label></div>
   <div class="kpis" style="margin-top:14px"><div class="kpi c"><small>Te cuesta cada pieza</small><b>${mx(costo)}</b></div><div class="kpi"><small>Ganas por pieza</small><b>${mx(gan)}</b></div><div class="kpi c"><small>Ganancia del lote</small><b>${mx(gan*pz)}</b></div><div class="kpi c"><small>Margen</small><b>${pc(m)}</b></div><div class="kpi c"><small>% de costo real</small><b>${pc(pr?costo/pr*100:0)}</b></div><div class="kpi"><small>Precio sugerido (${pcs} % de costo)</small><b>${mx(sug)}</b></div></div>
   ${m<40&&pr?'<div class="aviso">Tu margen está bajo. En repostería se recomienda ganar al menos 50 % del precio.</div>':''}</div>`+subePlus()}
@@ -233,7 +248,7 @@ function pProd(){const ops=[['','Elige receta…'],...D.recetas.map(r=>[r.id,r.n
 function setPath(p,val){const k=p.split('.');let o=D;for(let i=0;i<k.length-1;i++)o=o[k[i]];const last=k[k.length-1];o[last]=(typeof o[last]==='number'||val===''&&!isNaN(o[last]))&&val!==''?num(val):val;
   if(p==='venta.incluye')D.venta.incluye=val==='true';
   if(p==='venta.pais'){D.venta.pais=val;D.venta.impuesto=PAISES[val].iva}}
-function numPath(p){return /\.(cantidad|precio|bruto|neto|c|porciones|minutos|hora|energia|empaque|indirectos|merma|imprevistos|rindeCant|pcosto|horas|gas|impuesto|tarjeta|app|redondeo|m|lote|piezas|n|envio|anticipo)$/.test(p)}
+function numPath(p){return /\.(cantidad|precio|bruto|neto|c|porciones|minutos|hora|energia|empaque|indirectos|merma|imprevistos|rindeCant|pcosto|horas|gas|ganancia|dias|impuesto|tarjeta|app|redondeo|m|lote|piezas|n|envio|anticipo)$/.test(p)}
 document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.p){const p=t.dataset.p;let v=t.value;const k=p.split('.');let o=D;for(let i=0;i<k.length-1;i++)o=o[k[i]];
     if(p==='venta.incluye')o.incluye=v==='true';else if(p==='venta.pais'){o.pais=v;o.impuesto=PAISES[v].iva}else o[k[k.length-1]]=numPath(p)?num(v):v;}
@@ -245,6 +260,9 @@ document.addEventListener('change',e=>{const t=e.target;
 document.addEventListener('click',e=>{const t=e.target;
   if(t.id==='bWa'){const tel=String(D.cot.tel||'').replace(/\D/g,'').slice(-10);window.open('https://wa.me/'+(tel?'52'+tel:'')+'?text='+encodeURIComponent(textoCot()),'_blank');fetch('/api/membresia/reto/cotizacion',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).catch(()=>{});return}
   if(t.dataset.ficha!==undefined){imprimirFicha(D.recetas[+t.dataset.ficha]);return}
+  if(t.dataset.bsel!==undefined){D.basicaSel=+t.dataset.bsel;render();return}
+  if(t.dataset.bnew){D.basicas.push({nombre:'Producto '+(D.basicas.length+1),lote:0,piezas:1,precio:0});D.basicaSel=D.basicas.length-1;render();guardar();return}
+  if(t.dataset.t==='lockemp'){location.href='/membresia?nivel=emprendedor#niveles';return}
   if(t.dataset.t==='lock'){location.href='/membresia?nivel=plus#niveles';return}
   if(t.dataset.t){actual=t.dataset.t;location.hash=actual;render();window.scrollTo(0,0);return}
   if(t.dataset.del){if(!confirmarBorrado(t.dataset.del))return;const k=t.dataset.del.split('.');let o=D;for(let i=0;i<k.length-1;i++)o=o[k[i]];o.splice(+k[k.length-1],1);render();guardar();return}
