@@ -62,7 +62,7 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
 const PAISES={MX:{n:'México',iva:16},CO:{n:'Colombia',iva:19},AR:{n:'Argentina',iva:21},CL:{n:'Chile',iva:19},PE:{n:'Perú',iva:18},ES:{n:'España',iva:10},US:{n:'Estados Unidos',iva:8},OTRO:{n:'Otro',iva:0}};
-const VACIO=()=>({insumos:[],recetas:[],venta:{pais:'MX',impuesto:16,incluye:true,tarjeta:3.5,app:30,redondeo:5,competencia:{}},fijos:[],mezcla:{},basica:{lote:450,piezas:12,precio:90},cot:{cliente:'',tel:'',items:[],canal:'mostrador',envio:0,anticipo:50,notas:''},prod:{items:[]}});
+const VACIO=()=>({insumos:[],recetas:[],venta:{pais:'MX',impuesto:16,incluye:true,tarjeta:3.5,app:30,redondeo:5,competencia:{}},fijos:[],mezcla:{},basica:{lote:450,piezas:12,precio:90},cot:{cliente:'',tel:'',items:[],canal:'mostrador',envio:0,anticipo:50,notas:''},prod:{items:[]},pedidos:[],stock:{},mesVentas:''});
 
 function ejemplo(){
   const i=(n,u,c,p,b,ne)=>({id:uid(),nombre:n,unidad:u,cantidad:c,precio:p,bruto:b||0,neto:ne||0});
@@ -77,8 +77,8 @@ function ejemplo(){
 }
 
 let D=VACIO(), guardarT=null, esMiembro=false, NIVEL='basica';
-const PANELES_FULL=[['ins','1 · Insumos'],['mer','2 · Mermas y rendimiento'],['rec','3 · Receta estandarizada'],['ven','4 · Precio de venta y carta'],['sug','5 · Precio completo sugerido'],['cot','Cotizador'],['prod','Hoja de producción'],['eq','6 · Punto de equilibrio'],['meta','Meta mensual'],['rep','Reporte del mes']];
-const SOLO_EMP=['eq','meta','rep'];
+const PANELES_FULL=[['ins','1 · Insumos'],['mer','2 · Mermas y rendimiento'],['rec','3 · Receta estandarizada'],['ven','4 · Precio de venta y carta'],['sug','5 · Precio completo sugerido'],['cot','Cotizador'],['prod','Hoja de producción'],['ped','Pedidos'],['inv','Inventario'],['cat','Catálogo'],['eq','6 · Punto de equilibrio'],['meta','Meta mensual'],['vtas','Ventas del mes'],['cli','Clientes'],['rep','Reporte del mes']];
+const SOLO_EMP=['eq','meta','vtas','cli','rep'];
 let PANELES=PANELES_FULL;
 const esPlus=()=>NIVEL==='plus'||NIVEL==='emprendedor';
 const esEmp=()=>NIVEL==='emprendedor';
@@ -119,10 +119,10 @@ function tabs(){
 function render(){
   tabs();
   if(!esMiembro){$('#app').innerHTML=`<div class="card bloqueo"><h2>La calculadora completa es para miembros</h2><p class="ayuda">Control de insumos, mermas, recetas estandarizadas, precio con impuestos y comisiones, precio sugerido y punto de equilibrio.</p><p><a class="btn p" style="text-decoration:none" href="/membresia">Hazte miembro →</a></p></div>`+levent();return}
-  if(!esPlus()){$('#app').innerHTML=pBas()+levent();return}
+  if(!esPlus()){$('#app').innerHTML=retoCard()+pBas()+levent();return}
   if(SOLO_EMP.includes(actual)&&!esEmp())actual='ins';
-  const f={meta:pMeta,rep:pRep,ins:pIns,mer:pMer,rec:pRec,ven:pVen,sug:pSug,eq:pEq,cot:pCot,prod:pProd}[actual]||pIns;
-  $('#app').innerHTML=f()+(esEmp()?'':subeEmp())+levent();
+  const f={ped:pPed,inv:pInv,cat:pCat,vtas:pVtas,cli:pCli,meta:pMeta,rep:pRep,ins:pIns,mer:pMer,rec:pRec,ven:pVen,sug:pSug,eq:pEq,cot:pCot,prod:pProd}[actual]||pIns;
+  $('#app').innerHTML=retoCard()+f()+(esEmp()?'':subeEmp())+levent();
 }
 function levent(){return `<div class="levent"><div><h3>¿Quieres que tu negocio sí deje dinero?</h3><p style="margin:4px 0 0">Taller de emprendimiento de Levent: precios, ventas y plan de negocio para tu cocina.</p></div><a target="_blank" rel="noopener" href="https://wa.me/525547666806?text=${encodeURIComponent('Hola, soy miembro de Endulcora y quiero información del taller de emprendimiento de Levent.')}">Quiero informes por WhatsApp</a></div>`}
 const opc=(arr,sel)=>arr.map(([v,t])=>`<option value="${esc(v)}" ${v===sel?'selected':''}>${esc(t)}</option>`).join('');
@@ -232,7 +232,7 @@ function pCot(){const c=D.cot,v=D.venta;const ops=[['','Elige producto…'],...D
   <div class="fila"><button class="btn s" data-add="cotitem">+ Producto</button></div>
   <label style="display:block;margin-top:10px"><span>Notas (fecha de entrega, decoración…)</span>${inp('cot.notas',c.notas,'text')}</label>
   <div class="kpis" style="margin-top:14px"><div class="kpi c"><small>Subtotal</small><b>${mx(sub)}</b></div><div class="kpi c"><small>Envío</small><b>${mx(num(c.envio))}</b></div><div class="kpi"><small>Total</small><b>${mx(total)}</b></div><div class="kpi c"><small>Anticipo</small><b>${mx(ant)}</b></div></div>
-  <div class="fila"><button class="btn p" id="bWa">Enviar cotización por WhatsApp</button></div></div>`}
+  <div class="fila"><button class="btn p" id="bWa">Enviar cotización por WhatsApp</button><button class="btn s" id="bPed">Guardar como pedido</button></div></div>`}
 function textoCot(){const c=D.cot;let sub=0;const L=c.items.map(it=>{const r=D.recetas.find(x=>x.id===it.r);if(!r)return '';const cc=calcReceta(r),p=precioDe(cc.porcion,num(r.margen??60));const pu=c.canal==='tarjeta'?p.tarjeta:c.canal==='app'?p.app:p.mostrador;sub+=pu*num(it.n);return `• ${num(it.n)} × ${r.nombre}: ${mx(pu*num(it.n))}`}).filter(Boolean);
   const total=sub+num(c.envio);return `Hola ${c.cliente||''} 👋\nTe comparto tu cotización:\n\n${L.join('\n')}${num(c.envio)?`\n• Envío: ${mx(num(c.envio))}`:''}\n\n*Total: ${mx(total)}*\nAnticipo para apartar (${num(c.anticipo)} %): ${mx(total*num(c.anticipo)/100)}${c.notas?`\n\n📝 ${c.notas}`:''}\n\n¿Te lo aparto?`}
 function pProd(){const ops=[['','Elige receta…'],...D.recetas.map(r=>[r.id,r.nombre])];const tot={};let costo=0,min=0;
@@ -244,6 +244,52 @@ function pProd(){const ops=[['','Elige receta…'],...D.recetas.map(r=>[r.id,r.n
   <div class="card"><h2>Lista de compras</h2><div class="tabla"><table><tr><th>Insumo</th><th class="num">Cantidad a comprar</th><th class="num">Costo</th></tr>${lista||'<tr><td colspan=3 class="ayuda">Agrega recetas arriba.</td></tr>'}</table></div>
   <div class="kpis" style="margin-top:14px"><div class="kpi"><small>Costo total de producción</small><b>${mx(costo)}</b></div><div class="kpi c"><small>Tiempo de trabajo</small><b>${(min/60).toLocaleString('es-MX',{maximumFractionDigits:1})} h</b></div></div></div>`}
 
+// ---------- pedidos, inventario, catálogo, ventas, clientes, reto ----------
+const ESTADOS=[['pendiente','Pendiente'],['hecho','Ya lo hice'],['entregado','Entregado'],['cobrado','Entregado y cobrado'],['cancelado','Cancelado']];
+function precioItem(r,canal){const cc=calcReceta(r),p=precioDe(cc.porcion,num(r.margen??60));return {pu:canal==='tarjeta'?p.tarjeta:canal==='app'?p.app:p.mostrador,costo:cc.porcion}}
+function totPed(pd){let t=0,c=0;(pd.items||[]).forEach(it=>{const r=D.recetas.find(x=>x.id===it.r);if(!r)return;const q=precioItem(r,pd.canal);t+=q.pu*num(it.n);c+=q.costo*num(it.n)});return {venta:t+num(pd.envio),costo:c}}
+function telLimpio(t){return String(t||'').replace(/\D/g,'').slice(-10)}
+function waLink(tel,txt){const t=telLimpio(tel);return 'https://wa.me/'+(t?'52'+t:'')+'?text='+encodeURIComponent(txt)}
+function fechaTxt(f){return f?new Date(f+'T12:00:00').toLocaleDateString('es-MX',{weekday:'short',day:'numeric',month:'short'}):'Sin fecha'}
+function insumosPedido(pd){const tot={};(pd.items||[]).forEach(it=>{const r=D.recetas.find(x=>x.id===it.r);if(!r)return;const f0=num(it.n)/Math.max(1,num(r.porciones));const exp=(rr,f,prof)=>{if(prof>4)return;(rr.ing||[]).forEach(g=>{const sr=subDe(g);if(sr){exp(sr,f*num(g.c)/Math.max(0.0001,num(sr.rindeCant)||1),prof+1);return}const x=D.insumos.find(y=>y.id===g.i);if(!x)return;tot[x.id]=(tot[x.id]||0)+num(g.c)*f/rendimiento(x)})};exp(r,f0,0)});return tot}
+function descontar(pd){if(pd.descontado)return;const t=insumosPedido(pd);Object.entries(t).forEach(([id,c])=>{D.stock[id]=Math.max(0,num(D.stock[id])-c)});pd.descontado=true}
+function pPed(){const hoy=new Date().toISOString().slice(0,10);const L=D.pedidos.map((pd,k)=>({pd,k})).sort((a,b)=>(a.pd.estado==='pendiente'?0:1)-(b.pd.estado==='pendiente'?0:1)||String(a.pd.fecha||'9').localeCompare(String(b.pd.fecha||'9')));
+  const filas=L.map(({pd,k})=>{const t=totPed(pd),saldo=t.venta-num(pd.anticipo);const atras=pd.estado==='pendiente'&&pd.fecha&&pd.fecha<hoy;
+   const det=(pd.items||[]).map(it=>{const r=D.recetas.find(x=>x.id===it.r);return r?`${num(it.n)} × ${esc(r.nombre)}`:''}).filter(Boolean).join('<br>');
+   return `<tr${atras?' style="background:#fdecea"':''}><td>${inp(`pedidos.${k}.fecha`,pd.fecha||'','date')}</td><td><b>${esc(pd.cliente||'—')}</b><br><small>${det}</small></td><td class="num">${mx(t.venta)}</td><td>${inp(`pedidos.${k}.anticipo`,pd.anticipo)}</td><td class="num"><b>${mx(saldo)}</b></td><td><select data-p="pedidos.${k}.estado">${opc(ESTADOS,pd.estado)}</select></td><td><button class="btn s" data-waped="${k}">Recordar</button></td><td><button class="x" data-del="pedidos.${k}">×</button></td></tr>`}).join('');
+  const pend=D.pedidos.filter(p=>p.estado==='pendiente');const porCobrar=D.pedidos.filter(p=>p.estado!=='cobrado'&&p.estado!=='cancelado').reduce((a,p)=>a+totPed(p).venta-num(p.anticipo),0);
+  return `<div class="card"><h2>Agenda de pedidos</h2><p class="ayuda">Los pedidos se agregan desde el <b>Cotizador</b> con «Guardar como pedido». Aquí ves la fecha de entrega, el anticipo, lo que falta cobrar y en qué va cada uno. Al marcarlo «Ya lo hice», se descuentan los insumos de tu inventario.</p>
+  <div class="kpis" style="margin-top:12px"><div class="kpi"><small>Pedidos pendientes</small><b>${pend.length}</b></div><div class="kpi c"><small>Por cobrar</small><b>${mx(porCobrar)}</b></div></div>
+  <div class="tabla" style="margin-top:12px"><table><tr><th>Entrega</th><th>Cliente y pedido</th><th class="num">Total</th><th>Anticipo</th><th class="num">Saldo</th><th>Estado</th><th>WhatsApp</th><th></th></tr>${filas||'<tr><td colspan=8 class="ayuda">Aún no hay pedidos. Arma una cotización y dale «Guardar como pedido».</td></tr>'}</table></div>
+  <div class="fila"><button class="btn s" data-t="cot">+ Nuevo pedido (cotizador)</button>${pend.length?'<button class="btn p" id="bPedProd">Mandar pendientes a la hoja de producción</button>':''}</div></div>`}
+function pInv(){const nec={};D.pedidos.filter(p=>p.estado==='pendiente').forEach(pd=>{Object.entries(insumosPedido(pd)).forEach(([id,c])=>nec[id]=(nec[id]||0)+c)});let compra=0;
+  const filas=D.insumos.map(x=>{const st=num(D.stock[x.id]),n=nec[x.id]||0,falta=Math.max(0,n-st);compra+=falta*costoUnit(x);const f=v=>v.toLocaleString('es-MX',{maximumFractionDigits:1});
+   return `<tr${falta>0?' style="background:#fff4e0"':''}><td>${esc(x.nombre||'—')}</td><td>${inp('stock.'+x.id,st)} ${x.unidad}</td><td class="num">${f(n)} ${x.unidad}</td><td class="num"><b>${falta>0?f(falta)+' '+x.unidad:'✓'}</b></td><td class="num">${falta>0?mx(falta*costoUnit(x)):''}</td></tr>`}).join('');
+  return `<div class="card"><h2>Inventario</h2><p class="ayuda">Anota cuánto tienes de cada insumo. La calculadora te dice cuánto necesitas para tus pedidos pendientes y qué te falta comprar. Cuando marcas un pedido como «Ya lo hice», se descuenta solo.</p>
+  <div class="tabla" style="margin-top:12px"><table><tr><th>Insumo</th><th>Tengo</th><th class="num">Necesito (pedidos pendientes)</th><th class="num">Me falta comprar</th><th class="num">Costo</th></tr>${filas||'<tr><td colspan=5 class="ayuda">Primero captura tus insumos en el panel 1.</td></tr>'}</table></div>
+  <div class="kpis" style="margin-top:14px"><div class="kpi"><small>Compra que necesitas</small><b>${mx(compra)}</b></div></div><div class="fila"><button class="btn p" onclick="print()">🖨️ Imprimir lista</button></div></div>`}
+function textoCat(){const c=D.catalogo||{};const L=D.recetas.filter(r=>r.tipo!=='complementaria').map(r=>`• ${r.nombre}${r.porcionTam?' ('+r.porcionTam+')':''}: ${mx(precioItem(r,'mostrador').pu)}`);return `${c.titulo||'Mi menú'} 🍰\n\n${L.join('\n')}\n\nPedidos por este medio. ¿Qué se te antoja?`}
+function pCat(){const c=D.catalogo||(D.catalogo={titulo:'Mi menú'});const filas=D.recetas.filter(r=>r.tipo!=='complementaria').map(r=>`<tr><td>${esc(r.nombre)}</td><td>${esc(r.porcionTam||'')}</td><td class="num"><b>${mx(precioItem(r,'mostrador').pu)}</b></td></tr>`).join('');
+  return `<div class="card"><h2>Catálogo para tus clientes</h2><p class="ayuda">Tu menú con precios, listo para mandar por WhatsApp o imprimir. Los precios salen de tus recetas (precio de carta), así que siempre están al día.</p>
+  <label style="display:block;margin-top:10px"><span>Nombre de tu menú o negocio</span>${inp('catalogo.titulo',c.titulo,'text')}</label>
+  <div class="tabla" style="margin-top:12px"><table><tr><th>Producto</th><th>Porción</th><th class="num">Precio</th></tr>${filas||'<tr><td colspan=3 class="ayuda">Agrega recetas en el panel 3.</td></tr>'}</table></div>
+  <div class="fila"><button class="btn p" id="bCatWa">Mandar menú por WhatsApp</button><button class="btn s" onclick="print()">🖨️ Imprimir</button></div></div>`}
+function pVtas(){const mes=D.mesVentas||new Date().toISOString().slice(0,7);const ps=D.pedidos.filter(p=>(p.estado==='entregado'||p.estado==='cobrado')&&String(p.fecha||'').slice(0,7)===mes);let v=0,c=0;ps.forEach(p=>{const t=totPed(p);v+=t.venta;c+=t.costo});
+  const meta=num((D.meta||{}).ganancia),fijos=D.fijos.reduce((a,x)=>a+num(x.m),0),gan=v-c-fijos;const prods={};ps.forEach(p=>(p.items||[]).forEach(it=>{const r=D.recetas.find(x=>x.id===it.r);if(r)prods[r.nombre]=(prods[r.nombre]||0)+num(it.n)}));
+  const top=Object.entries(prods).sort((a,b)=>b[1]-a[1]).map(([n,q])=>`<tr><td>${esc(n)}</td><td class="num">${q}</td></tr>`).join('');
+  return `<div class="card"><h2>Ventas y ganancias del mes</h2><p class="ayuda">Suma los pedidos entregados del mes y te dice cuánto vendiste, cuánto te costó y cuánto ganaste de verdad (ya con tus gastos fijos).</p>
+  <label style="display:block;margin-top:10px;max-width:220px"><span>Mes</span><input type="month" data-p="mesVentas" value="${mes}"></label>
+  <div class="kpis" style="margin-top:14px"><div class="kpi c"><small>Pedidos entregados</small><b>${ps.length}</b></div><div class="kpi c"><small>Vendiste</small><b>${mx(v)}</b></div><div class="kpi c"><small>Costo de lo vendido</small><b>${mx(c)}</b></div><div class="kpi c"><small>Gastos fijos</small><b>${mx(fijos)}</b></div><div class="kpi"><small>Ganancia real</small><b>${mx(gan)}</b></div><div class="kpi c"><small>Ticket promedio</small><b>${mx(ps.length?v/ps.length:0)}</b></div></div>
+  ${meta?`<div class="aviso" style="background:#eef7ee;border-color:#9c9">Llevas ${pc(meta?Math.max(0,gan)/meta*100:0)} de tu meta de ganancia (${mx(meta)}).</div>`:''}
+  <h3 style="margin-top:14px">Lo que más vendiste</h3><div class="tabla"><table><tr><th>Producto</th><th class="num">Cantidad</th></tr>${top||'<tr><td colspan=2 class="ayuda">Marca tus pedidos como «Entregado» en Pedidos.</td></tr>'}</table></div></div>`}
+function pCli(){const M={};D.pedidos.filter(p=>p.estado!=='cancelado').forEach(p=>{const k=telLimpio(p.tel)||String(p.cliente||'').trim().toLowerCase();if(!k)return;const m=M[k]||(M[k]={nombre:p.cliente,tel:p.tel,n:0,total:0,ultimo:''});m.n++;m.total+=totPed(p).venta;if(String(p.fecha||'')>m.ultimo)m.ultimo=p.fecha||''});
+  const L=Object.values(M).sort((a,b)=>b.total-a.total);const filas=L.map((m,i)=>`<tr><td><b>${esc(m.nombre||'—')}</b>${m.n>1?' ⭐':''}</td><td class="num">${m.n}</td><td class="num">${mx(m.total)}</td><td>${fechaTxt(m.ultimo)}</td><td>${telLimpio(m.tel)?`<a class="btn s" style="text-decoration:none" target="_blank" rel="noopener" href="${esc(waLink(m.tel,`Hola ${m.nombre||''} 👋 ¿Cómo estás? Esta semana tengo lugar para pedidos. ¿Te preparo algo?`))}">Escribirle</a>`:''}</td></tr>`).join('');
+  return `<div class="card"><h2>Clientes frecuentes</h2><p class="ayuda">Tus clientes salen solos de tus pedidos: cuántas veces te han comprado, cuánto y cuándo fue la última. ⭐ = ya te compró más de una vez. Escríbeles a los que tienen tiempo sin pedir.</p>
+  <div class="kpis" style="margin-top:12px"><div class="kpi c"><small>Clientes</small><b>${L.length}</b></div><div class="kpi"><small>Te recompran</small><b>${L.filter(m=>m.n>1).length}</b></div></div>
+  <div class="tabla" style="margin-top:12px"><table><tr><th>Cliente</th><th class="num">Pedidos</th><th class="num">Te ha comprado</th><th>Último pedido</th><th>WhatsApp</th></tr>${filas||'<tr><td colspan=5 class="ayuda">Aún no hay pedidos.</td></tr>'}</table></div></div>`}
+let RETO=null;
+function retoCard(){if(!RETO||!RETO.titulo)return '';const ini=new Date(RETO.inicio+'T12:00:00').toLocaleDateString('es-MX',{day:'numeric',month:'long'});return `<div class="card" style="border:2px solid #c9a227"><h2 style="margin:0">🏆 ${esc(RETO.titulo)}${RETO.enCurso?`: llevas ${num(RETO.misPuntos)} puntos${RETO.miLugar?' · lugar '+RETO.miLugar:''}`:` · empieza el ${ini}`}</h2><p class="ayuda" style="margin:6px 0 0">Cada cotización que mandas por WhatsApp desde el Cotizador te da ${num((RETO.puntos||{}).cotizacion)||3} puntos (hasta 3 al día). Tu tarea del día y la foto de tu cliente se suben en <a href="/membresia#reto">el portal</a>.</p></div>`}
+
 // ---------- edición ----------
 function setPath(p,val){const k=p.split('.');let o=D;for(let i=0;i<k.length-1;i++)o=o[k[i]];const last=k[k.length-1];o[last]=(typeof o[last]==='number'||val===''&&!isNaN(o[last]))&&val!==''?num(val):val;
   if(p==='venta.incluye')D.venta.incluye=val==='true';
@@ -251,7 +297,8 @@ function setPath(p,val){const k=p.split('.');let o=D;for(let i=0;i<k.length-1;i+
 function numPath(p){return /\.(cantidad|precio|bruto|neto|c|porciones|minutos|hora|energia|empaque|indirectos|merma|imprevistos|rindeCant|pcosto|horas|gas|ganancia|dias|impuesto|tarjeta|app|redondeo|m|lote|piezas|n|envio|anticipo)$/.test(p)}
 document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.p){const p=t.dataset.p;let v=t.value;const k=p.split('.');let o=D;for(let i=0;i<k.length-1;i++)o=o[k[i]];
-    if(p==='venta.incluye')o.incluye=v==='true';else if(p==='venta.pais'){o.pais=v;o.impuesto=PAISES[v].iva}else o[k[k.length-1]]=numPath(p)?num(v):v;}
+    if(p==='venta.incluye')o.incluye=v==='true';else if(p==='venta.pais'){o.pais=v;o.impuesto=PAISES[v].iva}else o[k[k.length-1]]=(numPath(p)||p.startsWith('stock.'))?num(v):v;
+    const mE=p.match(/^pedidos\.(\d+)\.estado$/);if(mE&&['hecho','entregado','cobrado'].includes(v))descontar(D.pedidos[+mE[1]]);}
   else if(t.dataset.r){const r=D.recetas.find(x=>x.id===t.dataset.r);if(t.dataset.k==='margen')r.margen=num(t.value);else if(t.dataset.k==='pcosto')r.margen=Math.max(0,100-num(t.value));else D.venta.competencia[r.id]=t.value}
   else if(t.dataset.mz){D.mezcla[t.dataset.mz]=num(t.value)}
   else return;
@@ -259,6 +306,10 @@ document.addEventListener('change',e=>{const t=e.target;
 });
 document.addEventListener('click',e=>{const t=e.target;
   if(t.id==='bWa'){const tel=String(D.cot.tel||'').replace(/\D/g,'').slice(-10);window.open('https://wa.me/'+(tel?'52'+tel:'')+'?text='+encodeURIComponent(textoCot()),'_blank');fetch('/api/membresia/reto/cotizacion',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).catch(()=>{});return}
+  if(t.id==='bPed'){const c=D.cot;const items=c.items.filter(i=>i.r);if(!items.length){alert('Agrega al menos un producto.');return}D.pedidos.push({id:uid(),cliente:c.cliente,tel:c.tel,fecha:'',items:items.map(i=>({r:i.r,n:num(i.n)})),canal:c.canal,envio:num(c.envio),anticipo:Math.round(totPed({items,canal:c.canal,envio:c.envio}).venta*num(c.anticipo)/100),estado:'pendiente',notas:c.notas});D.cot=Object.assign(VACIO().cot,{anticipo:c.anticipo});actual='ped';location.hash='ped';render();guardar();return}
+  if(t.id==='bPedProd'){const m={};D.pedidos.filter(p=>p.estado==='pendiente').forEach(p=>(p.items||[]).forEach(it=>{const r=D.recetas.find(x=>x.id===it.r);if(r)m[r.id]=(m[r.id]||0)+num(it.n)/Math.max(1,num(r.porciones))}));D.prod.items=Object.entries(m).map(([r,n])=>({r,n:Math.ceil(n*10)/10}));actual='prod';location.hash='prod';render();guardar();return}
+  if(t.dataset.waped!==undefined){const pd=D.pedidos[+t.dataset.waped],tt=totPed(pd),saldo=tt.venta-num(pd.anticipo);window.open(waLink(pd.tel,`Hola ${pd.cliente||''} 👋 Te recuerdo tu pedido para el ${fechaTxt(pd.fecha)}:\n\n${(pd.items||[]).map(it=>{const r=D.recetas.find(x=>x.id===it.r);return r?'• '+num(it.n)+' × '+r.nombre:''}).filter(Boolean).join('\n')}\n\nTotal: ${mx(tt.venta)}\nAnticipo: ${mx(num(pd.anticipo))}\n*Saldo a pagar: ${mx(saldo)}*\n\n¡Gracias!`),'_blank');return}
+  if(t.id==='bCatWa'){window.open('https://wa.me/?text='+encodeURIComponent(textoCat()),'_blank');return}
   if(t.dataset.ficha!==undefined){imprimirFicha(D.recetas[+t.dataset.ficha]);return}
   if(t.dataset.bsel!==undefined){D.basicaSel=+t.dataset.bsel;render();return}
   if(t.dataset.bnew){D.basicas.push({nombre:'Producto '+(D.basicas.length+1),lote:0,piezas:1,precio:0});D.basicaSel=D.basicas.length-1;render();guardar();return}
@@ -298,7 +349,8 @@ $('#bCsv').onclick=()=>{const v=D.venta;const L=[['Producto','Costo por porción
   try{const r=await fetch('/api/membresia/calculadora',{credentials:'same-origin'});
     if(r.ok){esMiembro=true;const j=await r.json();NIVEL=j.nivel||'basica';D=Object.assign(VACIO(),j.datos||JSON.parse(localStorage.getItem('calcEndulcora')||'null')||{});estado(j.datos?'Datos de tu cuenta':'Empieza capturando tus insumos o carga el ejemplo')}
     else estado('Solo miembros')}catch(e){estado('Sin conexión')}
-  const V=VACIO();D.venta=Object.assign(V.venta,D.venta||{});D.basica=Object.assign(V.basica,D.basica||{});D.cot=Object.assign(V.cot,D.cot||{});D.prod=Object.assign(V.prod,D.prod||{});
+  const V=VACIO();D.venta=Object.assign(V.venta,D.venta||{});D.basica=Object.assign(V.basica,D.basica||{});D.cot=Object.assign(V.cot,D.cot||{});D.prod=Object.assign(V.prod,D.prod||{});D.pedidos=D.pedidos||[];D.stock=D.stock||{};
+  if(esMiembro)fetch('/api/membresia/reto',{credentials:'same-origin'}).then(r=>r.json()).then(j=>{RETO=j;render()}).catch(()=>{});
   if(!esPlus()){$('#bEjemplo').style.display='none';$('#bCsv').style.display='none'}
   render();
 })();
