@@ -620,10 +620,7 @@ router.get('/biblioteca-clases/:id/recetario', (req, res) => {
   const filename = path.basename(clase.recetarioUrl);
   const rutaCompleta = path.join(UPLOAD_DIR, filename);
   if (!fs.existsSync(rutaCompleta)) return res.status(404).send('No pudimos encontrar el recetario en este momento.');
-  const nombreDescarga = (clase.recetarioNombre || `Recetario${path.extname(filename)}`).replace(/"/g, '');
-  const disposicion = req.query.descargar ? 'attachment' : 'inline';
-  res.setHeader('Content-Disposition', `${disposicion}; filename="${nombreDescarga}"`);
-  res.sendFile(rutaCompleta);
+  return enviarArchivoSubido(req, res, clase.recetarioUrl, clase.recetarioNombre, 'No pudimos encontrar el recetario en este momento.');
 });
 
 // Descarga del recetario del mes: revisa la membresia en cada solicitud
@@ -641,15 +638,46 @@ router.get('/recetario', (req, res) => {
   const filename = path.basename(contenido.recetarioUrl);
   const rutaCompleta = path.join(UPLOAD_DIR, filename);
   if (!fs.existsSync(rutaCompleta)) return res.status(404).send('No pudimos encontrar el recetario en este momento.');
-  const nombreDescarga = contenido.recetarioNombre || `Recetario${path.extname(filename)}`;
-  res.download(rutaCompleta, nombreDescarga);
+  return enviarArchivoSubido(req, res, contenido.recetarioUrl, contenido.recetarioNombre, 'No pudimos encontrar el recetario en este momento.');
 });
 
-function enviarArchivoSubido(res, url, nombre, textoNoEncontrado) {
+// Recetarios SOLO en visor (regla de Manuel, 21 dic 2026: quien entra con
+// la prueba de 7 días no debe poder bajarse todo). La misma URL sirve el
+// visor (HTML) y, con ?pagina=N, cada página como imagen PNG sin cache.
+// Archivos que no son PDF se muestran como imagen dentro del visor.
+const CACHE_RECETARIOS_DIR = path.join(UPLOAD_DIR, 'lectura-cache', 'recetarios');
+function htmlVisor(titulo) {
+  const t = String(titulo || 'Recetario').replace(/[<>&"]/g, '');
+  return `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${t}</title>
+<style>body{margin:0;background:#2b1530;font-family:system-ui,sans-serif;color:#fff}header{position:sticky;top:0;background:#4E1454;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;z-index:2}header a{color:#f5c542;text-decoration:none;font-weight:700;font-size:14px}h1{font-size:15px;margin:0}main{max-width:900px;margin:0 auto;padding:12px}img{display:block;width:100%;margin:0 0 12px;background:#fff;border-radius:6px;-webkit-user-drag:none;user-select:none}p{text-align:center;opacity:.7;font-size:13px}</style></head>
+<body oncontextmenu="return false"><header><h1>${t}</h1><a href="/membresia">← Mi membresía</a></header><main id="m"><p id="c">Cargando…</p></main>
+<script>(async()=>{const m=document.getElementById('m'),c=document.getElementById('c');const base=location.pathname+(location.search?location.search+'&':'?');let n=1;
+while(n<200){const r=await fetch(base+'pagina='+n,{credentials:'same-origin'});if(!r.ok)break;const b=await r.blob();const i=new Image();i.alt='Página '+n;i.src=URL.createObjectURL(b);m.insertBefore(i,c);n++;}
+c.textContent=n>1?'Recetario solo para ver en línea mientras tu membresía esté activa.':'No pudimos abrir el recetario. Intenta de nuevo.';})()</script></body></html>`;
+}
+async function enviarArchivoSubido(req, res, url, nombre, textoNoEncontrado) {
   const filename = path.basename(url);
   const rutaCompleta = path.join(UPLOAD_DIR, filename);
   if (!fs.existsSync(rutaCompleta)) return res.status(404).send(textoNoEncontrado);
-  res.download(rutaCompleta, (nombre || `Recetario${path.extname(filename)}`).replace(/"/g, ''));
+  res.set('Cache-Control', 'private, no-store');
+  const esPdf = path.extname(filename).toLowerCase() === '.pdf';
+  if (req.query.pagina === undefined) return res.type('html').send(htmlVisor(String(nombre || 'Recetario').replace(/\.[a-z0-9]+$/i, '')));
+  const numero = parseInt(req.query.pagina, 10);
+  if (!Number.isInteger(numero) || numero < 1) return res.status(400).end();
+  if (!esPdf) return numero === 1 ? res.sendFile(rutaCompleta) : res.status(404).end();
+  const rutaCache = path.join(CACHE_RECETARIOS_DIR, filename, `pagina-${numero}.png`);
+  try {
+    if (!fs.existsSync(rutaCache)) {
+      const buffer = await generarPaginaLecturaPDF(rutaCompleta, numero);
+      if (!buffer) return res.status(404).end();
+      fs.mkdirSync(path.dirname(rutaCache), { recursive: true });
+      fs.writeFileSync(rutaCache, buffer);
+    }
+    res.type('png').sendFile(rutaCache);
+  } catch (e) {
+    console.error('[membresia] visor de recetario:', e.message);
+    res.status(500).end();
+  }
 }
 
 // Recetario de la clase en vivo de esta semana. Ya no se expone el link de
@@ -662,17 +690,17 @@ router.get('/recetario-live', (req, res) => {
   }
   const contenido = store.getContent();
   if (!contenido.clase_recetario_url) return res.status(404).send('Esta clase todavía no tiene recetario.');
-  enviarArchivoSubido(res, contenido.clase_recetario_url, contenido.clase_recetario_nombre, 'No pudimos encontrar el recetario en este momento.');
+  enviarArchivoSubido(req, res, contenido.clase_recetario_url, contenido.clase_recetario_nombre, 'No pudimos encontrar el recetario en este momento.');
 });
 
 router.get('/recetario-masterclass', (req, res) => {
   const vista = registroVistaPrevia(req);
-  if (vista) return enviarArchivoSubido(res, vista.accesoRecetarioUrl, vista.accesoRecetarioNombre, 'No pudimos encontrar el recetario en este momento.');
+  if (vista) return enviarArchivoSubido(req, res, vista.accesoRecetarioUrl, vista.accesoRecetarioNombre, 'No pudimos encontrar el recetario en este momento.');
   const usuario = miembroActivoDeRequest(req);
   if (!usuario) return res.status(403).send('Necesitas una membresía activa para descargar el recetario.');
   const r = registroMasterclassConRecetario(usuario);
   if (!r) return res.status(404).send('No hay recetario de master class en tu cuenta.');
-  enviarArchivoSubido(res, r.accesoRecetarioUrl, r.accesoRecetarioNombre, 'No pudimos encontrar el recetario en este momento.');
+  enviarArchivoSubido(req, res, r.accesoRecetarioUrl, r.accesoRecetarioNombre, 'No pudimos encontrar el recetario en este momento.');
 });
 
 // Link del correo del recetario: entra a su cuenta (el token es el mismo
@@ -700,7 +728,7 @@ router.get('/recetario-regalo', (req, res) => {
   const usuario = miembroActivoDeRequest(req);
   if (!usuario) return res.status(403).send('Necesitas una membresía activa para descargar el recetario.');
   if (!usuario.regaloRecetarioUrl) return res.status(404).send('No hay recetario guardado en tu cuenta.');
-  enviarArchivoSubido(res, usuario.regaloRecetarioUrl, usuario.regaloRecetarioNombre, 'No pudimos encontrar el recetario en este momento.');
+  enviarArchivoSubido(req, res, usuario.regaloRecetarioUrl, usuario.regaloRecetarioNombre, 'No pudimos encontrar el recetario en este momento.');
 });
 
 // Lectura de la revista mensual: igual que el recetario, revisa la
@@ -872,7 +900,10 @@ router.put('/calculadora', express.json({ limit: '450kb' }), (req, res) => {
 // dueño 21 dic 2026). Cada página lleva nombre, correo y folio del miembro.
 router.get('/ebooks/:id/descargar', async (req, res) => {
   const usuario = req.session && req.session.userId ? store.getUserById(req.session.userId) : null;
-  if (!tieneNivel(usuario, 'plus')) return res.status(403).send('La descarga en PDF es para miembros Plus y Emprendedor.');
+  // Desde el 21 dic 2026 los eBooks de la membresía son solo para leer en el
+  // visor (ningún nivel descarga): así la prueba de 7 días no sirve para
+  // bajarse todo. Quien quiera el PDF lo compra aparte.
+  if (!esAdmin(req) || !usuario) return res.status(403).send('Los eBooks de la membresía se leen en el visor. Si quieres el PDF, cómpralo desde su ficha.');
   const id = Number(req.params.id);
   const producto = productosLegiblesMembresia().find((p) => p.id === id);
   if (!producto) return res.status(404).send('Ese eBook no está disponible.');

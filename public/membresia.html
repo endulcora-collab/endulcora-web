@@ -160,7 +160,7 @@ body { background: #FBF4E9; }
         <p class="text-[13px] text-carbon/75">Revista mensual en línea</p><p class="text-center text-lg text-flama">✓</p><p class="text-center text-lg text-flama">✓</p><p class="text-center text-lg text-flama">✓</p>
       </div>
       <div class="grid grid-cols-[1fr_64px_64px_64px] items-center gap-x-1 px-4 py-3 sm:px-6">
-        <p class="text-[13px] text-carbon/75">1 eBook nuevo al mes</p><p class="text-center text-[11px] font-600 text-carbon/60">Leer</p><p class="text-center text-[11px] font-600 text-carbon/60">Leer y descargar</p><p class="text-center text-[11px] font-600 text-carbon/60">Leer y descargar</p>
+        <p class="text-[13px] text-carbon/75">1 eBook nuevo al mes</p><p class="text-center text-[11px] font-600 text-carbon/60">Leer</p><p class="text-center text-[11px] font-600 text-carbon/60">Leer</p><p class="text-center text-[11px] font-600 text-carbon/60">Leer</p>
       </div>
       <div class="grid grid-cols-[1fr_64px_64px_64px] items-center gap-x-1 px-4 py-3 sm:px-6">
         <p class="text-[13px] text-carbon/75">Calculadora de costos</p><p class="text-center text-[11px] font-600 text-carbon/60">Básica</p><p class="text-center text-[11px] font-600 text-carbon/60">Completa</p><p class="text-center text-[11px] font-600 text-carbon/60">Completa</p>
@@ -366,7 +366,7 @@ body { background: #FBF4E9; }
           <h3 id="tituloRegalo" class="mt-1 font-display text-2xl leading-tight text-vino"></h3>
           <p id="detalleRegalo" class="mt-2 text-sm text-carbon/65"></p>
           <div class="mt-4 flex flex-wrap justify-center gap-2 sm:justify-start">
-            <a id="linkRecetarioRegalo" href="/api/membresia/recetario-regalo" class="hidden items-center gap-2 rounded-full boton-vivo bg-vino px-6 py-3 font-ui text-[13px] font-700 uppercase tracking-wider text-crema hover:bg-morado transition">Descargar mi recetario</a>
+            <a id="linkRecetarioRegalo" href="/api/membresia/recetario-regalo" class="hidden items-center gap-2 rounded-full boton-vivo bg-vino px-6 py-3 font-ui text-[13px] font-700 uppercase tracking-wider text-crema hover:bg-morado transition">Ver mi recetario</a>
             <button type="button" id="btnReactivarRegalo" class="hidden rounded-full boton-vivo bg-flama px-6 py-3 font-ui text-[13px] font-700 uppercase tracking-wider text-carbon hover:brightness-105 transition">Reactivar membresía</button>
           </div>
           <p id="errorRegalo" class="mt-3 hidden rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700"></p>
@@ -379,14 +379,14 @@ body { background: #FBF4E9; }
       <h3 id="tituloRecetarioMasterclass" class="mt-1 font-display text-2xl leading-tight text-vino">Recetario de la master class</h3>
       <p class="mt-2 text-sm text-carbon/65">Tu lugar ya está asegurado. Aquí tienes tu recetario, guardado en tu membresía para que lo descargues cuando quieras.</p>
       <a href="/api/membresia/recetario-masterclass" class="mt-4 inline-flex items-center gap-2 rounded-full boton-vivo bg-vino px-6 py-3 font-ui text-[13px] font-700 uppercase tracking-wider text-crema hover:bg-morado transition">
-        Descargar mi recetario
+        Ver mi recetario
       </a>
     </div>
 
     <div id="bloqueRecetarioLive" class="mt-6 hidden rounded-3xl bg-white p-6 ring-1 ring-vino/10">
       <p class="font-ui text-[11px] font-700 uppercase tracking-widest text-morado">Recetario de la clase en vivo</p>
       <a href="/api/membresia/recetario-live" class="mt-4 inline-flex items-center gap-2 rounded-full boton-vivo bg-vino px-6 py-3 font-ui text-[13px] font-700 uppercase tracking-wider text-crema hover:bg-morado transition">
-        Descargar recetario del live
+        Ver recetario del live
       </a>
     </div>
 
@@ -401,7 +401,7 @@ body { background: #FBF4E9; }
     <div id="bloqueRecetarioMes" class="mt-6 hidden rounded-3xl bg-white p-6 ring-1 ring-vino/10">
       <p class="font-ui text-[11px] font-700 uppercase tracking-widest text-morado">Recetario de <span id="recetarioMesEtiqueta"></span></p>
       <a id="linkRecetarioMes" href="/api/membresia/recetario" class="mt-4 inline-flex items-center gap-2 rounded-full boton-vivo bg-vino px-6 py-3 font-ui text-[13px] font-700 uppercase tracking-wider text-crema hover:bg-morado transition">
-        Descargar recetario
+        Ver recetario
       </a>
     </div>
 
@@ -505,7 +505,7 @@ body { background: #FBF4E9; }
         Ver recetario
       </button>
       <a id="linkDescargarRecetarioBiblioteca" href="#" class="hidden inline-flex items-center gap-2 rounded-full border border-vino/30 px-6 py-3 font-ui text-[13px] font-700 uppercase tracking-wider text-vino hover:bg-vino/5 transition">
-        Descargar recetario
+        Ver recetario
       </a>
     </div>
     <div id="visorRecetarioBiblioteca" class="mt-4 hidden overflow-hidden rounded-2xl ring-1 ring-vino/10">
@@ -1203,7 +1203,7 @@ function abrirLectorEbook(id){
   lectorEbookPagina = 1;
   document.getElementById('lectorEbookTitulo').textContent = lectorEbookActual.titulo;
   const bd = document.getElementById('btnDescargarEbook');
-  bd.classList.toggle('hidden', NIVEL_ACTUAL === 'basica');
+  bd.classList.add('hidden');
   bd.href = '/api/membresia/ebooks/' + encodeURIComponent(id) + '/descargar';
   document.getElementById('lectorEbookPaginaTotal').textContent = lectorEbookActual.totalPaginas;
   const modal = document.getElementById('modalLectorEbook');
@@ -1398,7 +1398,7 @@ function abrirModalBibliotecaMembresia(id){
   btnRecetario.classList.toggle('hidden', !clase.recetarioDisponible);
   btnRecetario.dataset.claseId = clase.id;
   const linkDescarga = document.getElementById('linkDescargarRecetarioBiblioteca');
-  linkDescarga.classList.toggle('hidden', !clase.recetarioDisponible);
+  linkDescarga.classList.add('hidden');
   linkDescarga.href = `/api/membresia/biblioteca-clases/${clase.id}/recetario?descargar=1`;
 }
 
