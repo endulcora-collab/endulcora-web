@@ -2160,6 +2160,25 @@ async function init() {
     // Cruz (inscripcion 254) pasa de Galleta Decorada Navideña 28 nov
     // (sesion 540) al 29 nov (sesion 534), misma sede Nativitas y mismo
     // horario. Una sola vez.
+    // 22 dic 2026: Saludables y Macarons del mié 23 dic se cancelaron; las 2
+    // inscritas pasan al sáb 26 (ya están así en el Excel). Una sola vez. No se
+    // marca sheetsSincronizado=false para no duplicar su fila en el Excel.
+    if (!data._migMover23a26dic) {
+      for (const [insId, de, a] of [[405, 485, 487], [302, 484, 486]]) {
+        const ins = (data.inscripcionesTaller || []).find((i) => i.id === insId && i.sesionTallerId === de);
+        const destino = data.sesionesTaller.find((s) => s.id === a);
+        if (ins && destino) {
+          ins.sesionTallerId = a;
+          ins.fecha = destino.fecha;
+          ins.horario = destino.horario;
+          ins.recordatorio1diaEnviado = false;
+          ins.recordatorio2diasEnviado = false;
+          ins.recordatorioMismoDiaEnviado = false;
+        }
+      }
+      data._migMover23a26dic = true;
+      changed = true;
+    }
     if (!data._migCambioFechaInscripcion254) {
       const ins = (data.inscripcionesTaller || []).find((i) => i.id === 254 && i.sesionTallerId === 540);
       const destino = data.sesionesTaller.find((s) => s.id === 534);
@@ -4521,8 +4540,10 @@ module.exports = {
   // alguien que todavia no asegura su lugar.
   getInscripcionesTallerParaRecordatorio(campoBandera, fechaISO) {
     const data = load();
+    // Nunca recordar un taller cuya sesión se canceló.
+    const canceladas = new Set((data.sesionesTaller || []).filter((s) => s.cancelado).map((s) => s.id));
     return data.inscripcionesTaller.filter(
-      (i) => i.estadoPago === 'pagado' && i.fecha === fechaISO && !i[campoBandera]
+      (i) => i.estadoPago === 'pagado' && i.fecha === fechaISO && !i[campoBandera] && !canceladas.has(i.sesionTallerId)
     );
   },
   marcarRecordatorioTallerEnviado(id, campoBandera) {
