@@ -252,6 +252,8 @@ function dispararPurchase(pedido){
   if(comprasDisparada) return;
   comprasDisparada = true;
   const valor = parseFloat(String(pedido.total).replace(/,/g,'')) || 0;
+  // Un pedido de $0 (regalo de la encuesta) no es una compra.
+  if(valor <= 0 || pedido.regaloEncuesta) return;
 
   if(typeof fbq === 'function'){
     fbq('track', 'Purchase', {
