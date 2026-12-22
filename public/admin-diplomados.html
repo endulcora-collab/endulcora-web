@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Apartados de diplomados · Admin</title>
+<style>body{font-family:Helvetica,Arial,sans-serif;margin:20px;color:#2b1630}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #ddd;padding:8px;text-align:left;font-size:14px}th{background:#f4ecf6}.ok{color:#2e9e57;font-weight:700}</style></head><body>
+<h1>Apartados de diplomados</h1><p><a href="/admin/">← Volver al panel</a></p><div id="r">Cargando…</div>
+<script>
+fetch('/admin/api/diplomados/apartados',{credentials:'include'}).then(r=>{if(!r.ok)throw r.status;return r.json()}).then(L=>{
+ const g={};L.filter(x=>x.estado==='aprobado').forEach(x=>{const k=x.diplomado+' '+x.dia+' '+x.turno;g[k]=(g[k]||0)+1});
+ const e=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ document.getElementById('r').innerHTML='<p>'+(Object.entries(g).map(([k,v])=>e(k)+': <b>'+v+'</b>/10').join(' · ')||'Aún no hay apartados pagados.')+'</p><table><tr><th>Fecha</th><th>Estado</th><th>Nombre</th><th>WhatsApp</th><th>Correo</th><th>Grupo</th><th>Precio congelado</th><th>Liquidar antes de</th></tr>'+
+ L.map(x=>'<tr><td>'+e(String(x.fecha).slice(0,10))+'</td><td class="'+(x.estado==='aprobado'?'ok':'')+'">'+e(x.estado)+'</td><td>'+e(x.nombre)+'</td><td><a href="https://wa.me/52'+e(x.whatsapp)+'">'+e(x.whatsapp)+'</a></td><td>'+e(x.email)+'</td><td>'+e(x.diplomado+' · '+x.dia+' '+x.turno)+'</td><td>$'+Number(x.precioCongelado||0).toLocaleString('es-MX')+' ('+e(x.mesPrecio)+')</td><td>'+e(x.liquidarAntesDe)+'</td></tr>').join('')+'</table>';
+}).catch(s=>document.getElementById('r').textContent=s===401?'Entra al panel primero.':'No se pudo cargar.');
+</script></body></html>

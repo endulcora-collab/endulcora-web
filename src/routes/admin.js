@@ -2596,6 +2596,15 @@ router.post('/api/membresia/nivel-regalo', requireAdmin, (req, res) => {
   res.json({ ok: true, total: tocados.length, miembros: tocados });
 });
 
+
+// Apartados de diplomados (pedidos con promo 'diplomado').
+router.get('/api/diplomados/apartados', requireAdmin, (req, res) => {
+  const filas = store.getOrders().filter((o) => o.promo === 'diplomado' && o.estado !== 'error').map((o) => ({
+    id: o.id, fecha: o.createdAt, estado: o.estado, email: o.email, monto: o.total, ...(o.promoDetalle || {}),
+  })).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+  res.json(filas);
+});
+
 router.post('/api/campanas/enviar', requireAdmin, (req, res) => {
   const { asunto, cuerpo, contactoIds, imagenes, archivos, videoUrl, botonTexto } = req.body || {};
   if (!asunto || !String(asunto).trim()) return res.status(400).json({ error: 'Ponle un asunto al correo.' });

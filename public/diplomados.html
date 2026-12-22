@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZNFKC6PS8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YZNFKC6PS8');
+  gtag('config', 'G-R0X7WJWFW6', { page_location: location.origin + location.pathname });
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Diplomados de Panadería y Pastelería · Endulcora</title>
+<script src="/js/ga-eventos.js" defer></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Helvetica,Arial,sans-serif;background:#FBF6EF;color:#2b1630}
+a{color:#4E1454}.wrap{max-width:980px;margin:0 auto;padding:22px}
+header{display:flex;justify-content:space-between;align-items:center}header img{height:46px}
+.hero{text-align:center;padding:26px 0 8px}.hero h1{color:#4E1454;font-size:clamp(28px,5vw,46px);margin:0}.hero p{font-size:19px;color:#5d4a61}
+.tag{display:inline-block;background:#F2C64B;color:#4E1454;font-weight:800;border-radius:30px;padding:6px 16px;margin-top:8px}
+.dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:22px}
+.card{background:#fff;border-radius:22px;padding:22px;box-shadow:0 4px 18px rgba(78,20,84,.08)}.card img{width:100%;border-radius:14px}
+h2{color:#4E1454}ul{padding-left:20px;line-height:1.6}
+.precios{display:flex;gap:12px;flex-wrap:wrap}.precio{flex:1;min-width:150px;background:#fff;border:2px solid #eadcf0;border-radius:16px;padding:14px;text-align:center}
+.precio.hoy{border-color:#4E1454;background:#4E1454;color:#fff}.precio b{font-size:26px;display:block}
+form{display:grid;gap:12px}input,select{font-size:17px;padding:12px;border:1px solid #cdbcd3;border-radius:12px;width:100%}
+button{background:#4E1454;color:#fff;font-size:19px;font-weight:800;border:0;border-radius:40px;padding:15px;cursor:pointer}
+.aviso{background:#fff7df;border:2px solid #F2C64B;border-radius:14px;padding:12px 16px;font-size:15px}
+.err{color:#b00020;font-weight:700}.ok{background:#e7f7ec;border:2px solid #2e9e57;border-radius:14px;padding:14px;margin:14px 0}
+</style></head><body><div class="wrap">
+<header><a href="/"><img src="/logo-endulcora.png" alt="Endulcora"></a><a href="https://wa.me/5215575933916">¿Dudas? WhatsApp</a></header>
+<div id="msg"></div>
+<section class="hero"><h1>Diplomados de Panadería y Pastelería</h1>
+<p>Para principiantes, desde cero y sin experiencia. 12 clases de 4 horas, una por semana, en Nativitas.</p>
+<span class="tag">Inicio: miércoles 3 y sábado 6 de marzo de 2027 · solo 10 lugares por grupo</span></section>
+<div class="dos">
+<div class="card"><img src="/img/diplomados/DiplomadoPanaderia_anuncio_1x1_v2.jpg" alt="Diplomado de Panadería"><h2>Diplomado de Panadería</h2>
+<p>Panes de caja y de mesa, pan dulce mexicano, masas enriquecidas, hojaldre y laminados, masa madre y fermentaciones.</p><p><b>Grupos:</b> miércoles en la mañana o sábado en la mañana.</p></div>
+<div class="card"><img src="/img/diplomados/DiplomadoReposteria_anuncio_1x1_v2.jpg" alt="Diplomado de Pastelería"><h2>Diplomado de Pastelería</h2>
+<p>Bizcochos y bases, rellenos y cremas, galletería, tartas y pays, chocolate y decoración de pasteles.</p><p><b>Grupos:</b> miércoles en la tarde o sábado en la tarde.</p></div>
+</div>
+<div class="card" style="margin-top:18px"><h2>Incluye</h2><ul>
+<li>Insumos de cada clase (te llevas lo que haces)</li><li>Equipo en préstamo durante la clase</li><li>Filipina</li>
+<li>Recetario digital de cada sesión</li><li>3 eBooks</li><li>Membresía Endulcora mientras cursas</li>
+<li>Una sesión de modelo de negocio para vender lo que aprendes</li><li>Constancia Endulcora con folio</li></ul>
+<p style="font-size:14px;color:#6b5a6e">El temario detallado se entrega al inicio; aquí van los temas generales.</p></div>
+<div class="card" style="margin-top:18px"><h2>Precio</h2><div class="precios" id="precios"></div>
+<p>Aparta hoy con <b>$1,000</b> y congelas el precio del mes en que apartas.</p></div>
+<div class="card" style="margin-top:18px" id="apartar"><h2>Aparta tu lugar con $1,000</h2>
+<form id="f">
+<input name="nombre" placeholder="Nombre completo" required autocomplete="name">
+<input name="whatsapp" placeholder="WhatsApp (10 dígitos)" required inputmode="tel" autocomplete="tel">
+<input name="email" type="email" placeholder="Correo" required autocomplete="email">
+<select name="grupo" id="grupo" required><option value="">Elige tu grupo</option></select>
+<div class="aviso">El apartado de <b>$1,000 congela el precio</b> del mes en que apartas y <b>NO es reembolsable</b>. El resto se liquida a más tardar el <b>24 de febrero</b> (grupos de miércoles) o el <b>27 de febrero</b> (grupos de sábado). Pago seguro con Mercado Pago.</div>
+<button type="submit">Aparta con $1,000</button><div class="err" id="err"></div></form></div>
+<p style="text-align:center;margin:26px 0;font-size:14px;color:#6b5a6e">Endulcora Estudio Gastronómico · Nativitas, CDMX · No incluye DC-3.</p>
+</div>
+<script>
+const $=s=>document.querySelector(s);const fmt=n=>'$'+Number(n).toLocaleString('es-MX');
+const q=new URLSearchParams(location.search);
+if(q.get('apartado')==='ok')$('#msg').innerHTML='<div class="ok">¡Listo! Recibimos tu apartado. Te escribimos por WhatsApp para confirmar tu lugar.</div>';
+if(q.get('apartado')==='pendiente')$('#msg').innerHTML='<div class="ok">Tu pago está en proceso. En cuanto se confirme te escribimos por WhatsApp.</div>';
+if(q.get('pago')==='error')$('#msg').innerHTML='<div class="ok" style="border-color:#b00020;background:#fdeaea">El pago no se completó. Puedes intentarlo de nuevo abajo.</div>';
+fetch('/api/checkout/diplomados').then(r=>r.json()).then(d=>{
+  $('#precios').innerHTML=d.precios.map(p=>`<div class="precio ${p.mes===d.precioHoy.mes?'hoy':''}">${p.mes[0].toUpperCase()+p.mes.slice(1)}<b>${fmt(p.precio)}</b>${p.mes===d.precioHoy.mes?'precio de hoy':''}</div>`).join('');
+  d.grupos.forEach(g=>{const o=document.createElement('option');o.value=g.id;o.disabled=g.disponibles<=0;o.textContent=`${g.diplomado} · ${g.dia} en la ${g.turno} · ${g.disponibles>0?g.disponibles+' lugares':'lleno'}`;$('#grupo').appendChild(o)});
+});
+$('#f').addEventListener('submit',async e=>{e.preventDefault();$('#err').textContent='';const b=e.target.querySelector('button');b.disabled=true;b.textContent='Abriendo Mercado Pago…';
+  const r=await fetch('/api/checkout/diplomados/apartar',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(e.target)))});
+  const j=await r.json().catch(()=>({}));if(r.ok&&j.url){location.href=j.url;return}
+  $('#err').textContent=j.error||'No se pudo iniciar el pago.';b.disabled=false;b.textContent='Aparta con $1,000';});
+</script></body></html>

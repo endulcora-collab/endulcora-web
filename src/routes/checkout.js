@@ -703,6 +703,77 @@ async function aplicarPagoAlPedido(info) {
   return store.getOrder(order.id);
 }
 
+
+// ---- Diplomados: apartado de $1,000 (BORRADOR, config/diplomados.json) ----
+// Congela el precio del mes en que aparta; no es reembolsable. El pago entra
+// como pedido normal (webhook /api/checkout/webhook) con promo 'diplomado'.
+function configDiplomados() {
+  return JSON.parse(require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'config', 'diplomados.json'), 'utf8'));
+}
+function precioDiplomadoHoy(c, hoy = new Date(Date.now() - 6 * 3600 * 1000).toISOString().slice(0, 10)) {
+  return c.precios.find((p) => hoy <= p.hasta) || c.precios[c.precios.length - 1];
+}
+function lugaresDiplomado(c) {
+  const usados = {};
+  for (const o of store.getOrders()) {
+    if (o.promo !== 'diplomado' || o.estado !== 'aprobado') continue;
+    const g = o.promoDetalle && o.promoDetalle.grupo;
+    usados[g] = (usados[g] || 0) + 1;
+  }
+  return c.grupos.map((g) => ({ ...g, ocupados: usados[g.id] || 0, disponibles: Math.max(0, c.cupo - (usados[g.id] || 0)) }));
+}
+router.get('/diplomados', (req, res) => {
+  const c = configDiplomados();
+  res.json({ apartado: c.apartado, precioHoy: precioDiplomadoHoy(c), precios: c.precios, cupo: c.cupo, grupos: lugaresDiplomado(c) });
+});
+router.post('/diplomados/apartar', async (req, res) => {
+  const client = mpClient();
+  if (!client) return res.status(503).json({ error: 'Los pagos todavía no están configurados.' });
+  const c = configDiplomados();
+  const { nombre, whatsapp, email, grupo } = req.body || {};
+  const correo = String(email || '').trim().toLowerCase();
+  const tel = String(whatsapp || '').replace(/\D/g, '').slice(-10);
+  const nom = String(nombre || '').trim().slice(0, 120);
+  if (nom.length < 3) return res.status(400).json({ error: 'Escribe tu nombre completo.' });
+  if (tel.length !== 10) return res.status(400).json({ error: 'Escribe tu WhatsApp a 10 dígitos.' });
+  if (!EMAIL_RE.test(correo)) return res.status(400).json({ error: 'Escribe un correo válido.' });
+  const g = lugaresDiplomado(c).find((x) => x.id === grupo);
+  if (!g) return res.status(400).json({ error: 'Elige tu grupo.' });
+  if (g.disponibles <= 0) return res.status(409).json({ error: 'Ese grupo ya está lleno. Elige otro.' });
+  const p = precioDiplomadoHoy(c);
+  const titulo = `Apartado Diplomado de ${g.diplomado} (${g.dia} ${g.turno})`;
+  const viewToken = crypto.randomBytes(24).toString('hex');
+  const order = store.addOrder({
+    items: [{ tipo: 'diplomado', itemId: `diplomado-${g.id}`, titulo, precio: c.apartado, cantidad: 1 }],
+    total: c.apartado, email: correo, telefono: tel,
+    userId: req.session && req.session.userId ? req.session.userId : null, viewToken,
+  });
+  // Sin correo genérico de compra: la confirmación del diplomado se arma aparte.
+  store.updateOrder(order.id, { promo: 'diplomado', correoEnviado: true, promoDetalle: { nombre: nom, whatsapp: tel, grupo: g.id, diplomado: g.diplomado, dia: g.dia, turno: g.turno, precioCongelado: p.precio, mesPrecio: p.mes, liquidarAntesDe: g.liquidar, noReembolsable: true } });
+  try {
+    const resultado = await new Preference(client).create({
+      body: {
+        items: [{ id: `diplomado-${g.id}`, title: titulo, quantity: 1, unit_price: c.apartado, currency_id: 'MXN' }],
+        payer: { email: correo },
+        external_reference: String(order.id),
+        back_urls: {
+          success: `${SITE_URL}/diplomados?apartado=ok`,
+          failure: `${SITE_URL}/diplomados?pago=error`,
+          pending: `${SITE_URL}/diplomados?apartado=pendiente`,
+        },
+        auto_return: 'approved',
+        notification_url: `${SITE_URL}/api/checkout/webhook`,
+      },
+    });
+    store.updateOrder(order.id, { mpPreferenceId: resultado.id });
+    const url = process.env.MP_SANDBOX === 'true' ? (resultado.sandbox_init_point || resultado.init_point) : resultado.init_point;
+    res.status(201).json({ url });
+  } catch (err) {
+    store.updateOrder(order.id, { estado: 'error' });
+    res.status(502).json({ error: 'No se pudo iniciar el pago. Intenta de nuevo en un momento.' });
+  }
+});
+
 module.exports = router;
 module.exports.aplicarPagoAlPedido = aplicarPagoAlPedido;
 module.exports.mpClient = mpClient;
