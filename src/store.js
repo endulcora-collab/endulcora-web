@@ -4625,6 +4625,7 @@ module.exports = {
       negocio: txt(e.negocio, 30), tipoNegocio: txt(e.tipoNegocio, 120), comoCalcula: txt(e.comoCalcula, 30),
       dificultades: lista(e.dificultades, 8), pagaria: txt(e.pagaria, 30), talleres: lista(e.talleres, 12),
       tallerOtro: txt(e.tallerOtro, 160), horarios: lista(e.horarios, 8), edad: txt(e.edad, 10), comoNosConocio: txt(e.comoNosConocio, 40),
+      recetaDeseada: txt(e.recetaDeseada, 160), frenos: lista(e.frenos, 5), frenoOtro: txt(e.frenoOtro, 120),
       fecha: new Date().toISOString(),
     };
     const pf = perfil || {};
