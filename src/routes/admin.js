@@ -2513,8 +2513,8 @@ router.get('/api/clientes/lista', requireAdmin, async (req, res) => {
   const r = store.getClientes360(filtros);
   if (req.query.formato === 'csv') {
     const esc = (v) => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
-    const filas = [['nombre', 'email', 'telefono', 'alcaldia', 'para_que_cocina', 'cumple', 'gastado', 'compras', 'talleres']]
-      .concat(r.lista.map((c) => [c.nombre, c.email, c.telefono, c.alcaldia, c.motivo, c.cumple, c.gastado, c.compras, c.talleres]));
+    const filas = [['nombre', 'email', 'telefono', 'alcaldia', 'para_que_cocina', 'cumple', 'gastado', 'compras', 'talleres', 'encuesta', 'negocio', 'taller_interes', 'horario_sede']]
+      .concat(r.lista.map((c) => [c.nombre, c.email, c.telefono, c.alcaldia, c.motivo, c.cumple, c.gastado, c.compras, c.talleres, c.encuesta ? 'sí' : 'no', c.negocio, c.tallerInteres, c.horarioSede]));
     res.set('Content-Type', 'text/csv; charset=utf-8');
     res.set('Content-Disposition', 'attachment; filename="clientes.csv"');
     return res.send('\ufeff' + filas.map((f) => f.map(esc).join(',')).join('\n'));
