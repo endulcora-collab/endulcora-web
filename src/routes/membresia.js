@@ -262,7 +262,16 @@ async function registrarPagoMembresia(authorizedPaymentId) {
   if (!res.ok) return;
   const info = await res.json();
   const usuario = info.preapproval_id ? store.getUserByPreapprovalId(info.preapproval_id) : null;
-  guardarPagoDesdeInfo(info, usuario);
+  const nuevo = guardarPagoDesdeInfo(info, usuario);
+  // Cobro domiciliado aprobado: se manda una sola vez a Meta como Purchase.
+  if (nuevo && MAPA_ESTADO_PAGO[info.status] === 'aprobado') {
+    const { enviarPurchaseCAPI } = require('../metaConversions');
+    await enviarPurchaseCAPI({
+      order: { id: info.id, email: usuario ? usuario.email : '', total: Number(info.transaction_amount) || 0, items: [{ itemId: 'membresia' }] },
+      eventId: `membresia-${info.id}`,
+      sourceUrl: `${SITE_URL}/membresia`,
+    });
+  }
 }
 
 // Trae y guarda los cobros pasados de una suscripcion que no se hayan

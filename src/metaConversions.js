@@ -17,7 +17,14 @@ function sha256(valor) {
 //
 // Nunca lanza: si falta configuracion o la llamada falla, solo registra en
 // consola y regresa. La medicion nunca debe frenar ni romper una venta.
-async function enviarPurchaseCAPI({ order, siteUrl }) {
+// Un pedido de $0 (p. ej. el regalo de la encuesta) no es una venta: no se
+// manda a Meta.
+function esCompraReal(order) {
+  return !!order && !order.regaloEncuesta && (Number(order.total) || 0) > 0;
+}
+
+async function enviarPurchaseCAPI({ order, siteUrl, eventId, sourceUrl }) {
+  if (!esCompraReal(order)) return;
   if (!META_PIXEL_ID || !META_CAPI_TOKEN) {
     console.log('[meta-capi] META_PIXEL_ID o META_CAPI_TOKEN no configurados; se omite el envio del Purchase por servidor.');
     return;
@@ -32,9 +39,9 @@ async function enviarPurchaseCAPI({ order, siteUrl }) {
     const evento = {
       event_name: 'Purchase',
       event_time: Math.floor(Date.now() / 1000),
-      event_id: `orden-${order.id}`,
+      event_id: eventId || `orden-${order.id}`,
       action_source: 'website',
-      event_source_url: `${siteUrl}/gracias?orden=${order.id}`,
+      event_source_url: sourceUrl || `${siteUrl}/gracias?orden=${order.id}`,
       user_data: userData,
       custom_data: {
         value: order.total,
@@ -59,10 +66,10 @@ async function enviarPurchaseCAPI({ order, siteUrl }) {
       console.error(`[meta-capi] Meta rechazo el evento del pedido ${order.id}:`, JSON.stringify(data.error || data), data.error && data.error.fbtrace_id ? `fbtrace_id=${data.error.fbtrace_id}` : '');
       return;
     }
-    console.log(`[meta-capi] Purchase del pedido ${order.id} enviado (event_id=orden-${order.id}).`, JSON.stringify(data));
+    console.log(`[meta-capi] Purchase del pedido ${order.id} enviado (event_id=${evento.event_id}).`, JSON.stringify(data));
   } catch (err) {
     console.error(`[meta-capi] No se pudo enviar el Purchase del pedido ${order.id}:`, err.message);
   }
 }
 
-module.exports = { enviarPurchaseCAPI };
+module.exports = { enviarPurchaseCAPI, esCompraReal };
