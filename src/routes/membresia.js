@@ -44,7 +44,8 @@ function tieneNivel(usuario, minimo) {
 function precioPara(usuario, nivel = 'basica') {
   const base = NIVELES[nivel].precio;
   // Quien fue suspendido vuelve pagando $100 extra (antes: $200 en lugar de $100).
-  return usuario && usuario.membresiaMorosa ? base + (PRECIO_REINGRESO - PRECIO_MEMBRESIA) : base;
+  // Segunda oportunidad de exmiembros (22 dic 2026): sin cargo de reingreso.
+  return usuario && usuario.membresiaMorosa && !regalo.esSegundaOportunidad(usuario) ? base + (PRECIO_REINGRESO - PRECIO_MEMBRESIA) : base;
 }
 
 // Fecha estimada del siguiente cobro mensual (para no cobrar doble al cambiar de nivel).

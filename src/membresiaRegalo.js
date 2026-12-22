@@ -43,14 +43,30 @@ function yaTuvoMembresiaORegalo(u) {
 // quien ya fue miembro y cancelo vuelve pagando. Una vez por persona:
 // misma cuenta, mismo telefono o misma cuenta de Mercado Pago.
 const yaUsoRegalo = yaTuvoMembresiaORegalo;
+// Segunda oportunidad (22 dic 2026, campaña a exmiembros): quien fue miembro
+// o tuvo regalo ANTES de CORTE_SEGUNDA puede tomar los 7 días UNA vez más,
+// sin el cargo de reingreso. Se considera usada en cuanto activa un regalo
+// después del corte (membresiaRegaloHasta posterior al corte).
+const CORTE_SEGUNDA = new Date('2026-12-22T06:00:00Z');
+function usoRegaloDespuesDelCorte(u) {
+  return !!(u.membresiaRegaloHasta && new Date(u.membresiaRegaloHasta) > fechaFinRegalo(CORTE_SEGUNDA));
+}
+function esSegundaOportunidad(usuario) {
+  if (!usuario || usuario.membresiaEstado === 'activa') return false;
+  return yaUsoRegalo(usuario) && !usuario.regaloRechazado && !usoRegaloDespuesDelCorte(usuario);
+}
+function bloqueaRegalo(u, segunda) {
+  return segunda ? usoRegaloDespuesDelCorte(u) : yaUsoRegalo(u);
+}
 function esElegibleRegalo(usuario) {
   if (!usuario) return false;
   if (usuario.membresiaEstado === 'activa') return false;
-  if (yaUsoRegalo(usuario)) return false;
+  const segunda = yaUsoRegalo(usuario);
+  if (segunda && !esSegundaOportunidad(usuario)) return false;
   const tel = ultimos10Digitos(usuario.telefono);
   if (tel.length === 10) {
     const mismoTelefono = store.getUsers().some(
-      (u) => u.id !== usuario.id && ultimos10Digitos(u.telefono) === tel && yaUsoRegalo(u)
+      (u) => u.id !== usuario.id && ultimos10Digitos(u.telefono) === tel && bloqueaRegalo(u, true)
     );
     if (mismoTelefono) return false;
   }
@@ -61,7 +77,8 @@ function esElegibleRegalo(usuario) {
 // otra cuenta de endulcora.com.
 function payerYaUsoRegalo(payerId, usuarioId) {
   if (!payerId) return false;
-  return store.getUsers().some((u) => u.id !== usuarioId && u.regaloPayerId === String(payerId));
+  // Desde la segunda oportunidad solo bloquea un regalo activado después del corte.
+  return store.getUsers().some((u) => u.id !== usuarioId && u.regaloPayerId === String(payerId) && usoRegaloDespuesDelCorte(u));
 }
 
 function regaloActivo(usuario, ahora = new Date()) {
@@ -143,6 +160,8 @@ module.exports = {
   DIAS_REGALO,
   RECORDATORIOS_REGALO,
   fechaFinRegalo,
+  esSegundaOportunidad,
+  CORTE_SEGUNDA,
   esElegibleRegalo,
   payerYaUsoRegalo,
   regaloActivo,
