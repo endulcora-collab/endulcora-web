@@ -2516,7 +2516,7 @@ const ESTADOS_MEXICO = [
 
 // Los talleres presenciales solo corren en estos dos bloques fijos — ni el
 // formulario de admin ni ninguna importacion aceptan otro horario.
-const HORARIOS_VALIDOS_TALLER = ['10:00 am – 2:00 pm', '4:00 pm – 8:00 pm'];
+const HORARIOS_VALIDOS_TALLER = ['10:00 am – 2:00 pm', '4:00 pm – 8:00 pm', '8:00 pm – 11:00 pm'];
 
 // Para pasar cualquier texto (estado o pais) a una etiqueta de campañas
 // filtrable: minusculas y sin acentos (ej. "Querétaro" -> "queretaro").
