@@ -1,0 +1,16 @@
+{
+  "borrador": false,
+  "apartado": 1000,
+  "precios": [
+    { "hasta": "2027-01-31", "precio": 14500, "mes": "enero" },
+    { "hasta": "2027-02-28", "precio": 15500, "mes": "febrero" },
+    { "hasta": "2027-03-31", "precio": 16500, "mes": "marzo" }
+  ],
+  "cupo": 10,
+  "grupos": [
+    { "id": "pan-mie", "diplomado": "Panadería", "dia": "Miércoles", "turno": "mañana", "inicio": "2027-03-03", "liquidar": "2027-02-24" },
+    { "id": "pan-sab", "diplomado": "Panadería", "dia": "Sábado", "turno": "mañana", "inicio": "2027-03-06", "liquidar": "2027-02-27" },
+    { "id": "pas-mie", "diplomado": "Pastelería", "dia": "Miércoles", "turno": "tarde", "inicio": "2027-03-03", "liquidar": "2027-02-24" },
+    { "id": "pas-sab", "diplomado": "Pastelería", "dia": "Sábado", "turno": "tarde", "inicio": "2027-03-06", "liquidar": "2027-02-27" }
+  ]
+}
