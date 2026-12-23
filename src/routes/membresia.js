@@ -22,9 +22,10 @@ const PRECIO_REINGRESO = 200;
 const PRECIO_MEMBRESIA_ANUAL = 1000;
 // 3 niveles (dueño, 21 dic 2026): Básica $100, Plus $199, Emprendedor $349.
 const NIVELES = {
-  basica: { nombre: 'Básica', precio: 100 },
-  plus: { nombre: 'Plus', precio: 199 },
-  emprendedor: { nombre: 'Emprendedor', precio: 349 },
+  // anual (23 dic 2026): las tres con pago anual, 12 meses sin cobro mensual.
+  basica: { nombre: 'Básica', precio: 100, anual: PRECIO_MEMBRESIA_ANUAL },
+  plus: { nombre: 'Plus', precio: 199, anual: 1990 },
+  emprendedor: { nombre: 'Emprendedor', precio: 349, anual: 3490 },
 };
 const ORDEN_NIVEL = { basica: 1, plus: 2, emprendedor: 3 };
 // Nivel de regalo con fecha límite (21 dic 2026: a los miembros de antes de
@@ -102,8 +103,8 @@ router.post('/suscribirse', requireCliente, async (req, res) => {
   const usuario = store.getUserById(req.session.userId);
   if (!usuario) return res.status(401).json({ error: 'Tienes que iniciar sesión.' });
   const nivelPedido = NIVELES[req.body && req.body.nivel] ? req.body.nivel : 'basica';
-  // El plan anual ($1,000) es solo de la Básica.
-  const planPedido = req.body && req.body.plan === 'anual' && nivelPedido === 'basica' ? 'anual' : 'mensual';
+  // Plan anual en los 3 niveles (23 dic 2026): $1,000 / $1,990 / $3,490.
+  const planPedido = req.body && req.body.plan === 'anual' ? 'anual' : 'mensual';
   // Quien cancelo durante su mes de regalo sigue "activa" hasta que se le
   // acabe; puede volver a domiciliar su membresia antes, y el primer cobro
   // se programa para el dia en que termina el regalo (no se le cobra doble).
@@ -145,13 +146,13 @@ router.post('/suscribirse', requireCliente, async (req, res) => {
   }
 
   try {
-    const monto = planPedido === 'anual' ? PRECIO_MEMBRESIA_ANUAL : precioPara(usuario, nivelPedido);
+    const monto = planPedido === 'anual' ? NIVELES[nivelPedido].anual : precioPara(usuario, nivelPedido);
     const creado = await crearSuscripcion(client, usuario, {
       // En cambio de nivel, el primer cobro del nivel nuevo llega cuando tocaba el siguiente cobro (no paga doble).
       primerCobro: reactivaRegalo ? usuario.membresiaRegaloHasta : (cambioNivel ? siguienteCobroEstimado(usuario) : null),
       monto,
       frequency: planPedido === 'anual' ? 12 : 1,
-      reason: planPedido === 'anual' ? 'Membresía Endulcora · anual' : `Membresía Endulcora ${NIVELES[nivelPedido].nombre}${usuario.membresiaMorosa ? ' · reingreso' : ''}`,
+      reason: planPedido === 'anual' ? `Membresía Endulcora ${NIVELES[nivelPedido].nombre} · anual` : `Membresía Endulcora ${NIVELES[nivelPedido].nombre}${usuario.membresiaMorosa ? ' · reingreso' : ''}`,
     });
     // membresiaMorosa se queda hasta que entre el primer cobro aprobado (ver
     // guardarPagoDesdeInfo y aplicarEstadoDesdePreapprovalInfo).
