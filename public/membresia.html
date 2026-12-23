@@ -180,7 +180,7 @@ body { background: #FBF4E9; }
         <p class="text-[13px] text-carbon/75">Curso online del reto (en vivo con Tania)</p><p class="text-center text-[11px] font-600 text-carbon/60">Solo en vivo</p><p class="text-center text-[11px] font-600 text-carbon/60">En vivo + grabación 1 semana</p><p class="text-center text-[11px] font-600 text-carbon/60">Completo, sin límite</p>
       </div>
     </div>
-    <p class="px-4 py-3 text-[11px] text-carbon/45 sm:px-6">Precios por mes en MXN. La Básica también se puede pagar al año ($1,000).</p>
+    <p class="px-4 py-3 text-[11px] text-carbon/45 sm:px-6">Precios por mes en MXN. También se pagan al año: Básica $1,000, Plus $1,990 y Emprendedor $3,490.</p>
   </div>
 
   <!-- Invitado: login/registro -->
@@ -306,7 +306,7 @@ body { background: #FBF4E9; }
       <!-- Solo visible para quien esta en el plan mensual: cambia a pagar una
            vez al año en vez de cada mes. -->
       <button type="button" id="btnCambiarAAnual" class="mt-6 hidden inline-flex items-center gap-2 rounded-full border border-vino/20 px-5 py-2.5 font-ui text-[12px] font-700 uppercase tracking-wider text-vino hover:bg-vino/5 transition">
-        <span id="cambiarAAnualSpinner" class="spinner hidden"></span> Cambiar a plan anual ($1,000/año)
+        <span id="cambiarAAnualSpinner" class="spinner hidden"></span> Cambiar a plan anual (<span id="cambiarAAnualPrecio">$1,000</span>/año)
       </button>
       <p id="cambiarAAnualError" class="mt-3 hidden rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700"></p>
       <button type="button" id="btnCancelarMembresia" class="mt-6 block font-ui text-[11px] uppercase tracking-wider text-carbon/40 hover:text-red-500 transition">Cancelar membresía</button>
@@ -631,6 +631,7 @@ async function cargarVistaMembresia(){
       PLAN_ACTUAL = data.plan || 'mensual';
       document.getElementById('btnCambiarAAnual').classList.toggle('hidden', PLAN_ACTUAL === 'anual' || !!REGALO);
       pintarNivelMiembro(data);
+      document.getElementById('cambiarAAnualPrecio').textContent = pesos((PRECIOS_NIVEL[NIVEL_ACTUAL] || PRECIOS_NIVEL.basica).a);
       cargarContenidoMembresia();
       cargarBibliotecaMembresia();
       cargarBibliotecaEbooks();
@@ -639,8 +640,7 @@ async function cargarVistaMembresia(){
       mostrarVista('oferta');
       // Con el mes gratis disponible, esa es la oferta: no se muestra ademas
       // la de pagar $100 desde hoy.
-      if(data.precioMensual){ document.getElementById('planMensualPrecio').innerHTML = '$' + data.precioMensual + '<span class="text-sm font-cuerpo">/mes</span>'; }
-      if(data.precioAnual){ document.getElementById('planAnualPrecio').innerHTML = '$' + Number(data.precioAnual).toLocaleString('es-MX') + '<span class="text-sm font-cuerpo">/año</span>'; }
+      if(data.niveles){ Object.keys(data.niveles).forEach(k => { if(PRECIOS_NIVEL[k]){ if(data.niveles[k].precio) PRECIOS_NIVEL[k].m = data.niveles[k].precio; if(data.niveles[k].anual) PRECIOS_NIVEL[k].a = data.niveles[k].anual; } }); }
       document.getElementById('ofertaReingreso').classList.toggle('hidden', !data.suspendidaPorPago);
       seleccionarPlan('mensual');
       seleccionarNivel(new URLSearchParams(location.search).get('nivel') || 'plus');
@@ -664,9 +664,18 @@ function seleccionarNivel(n){
     b.classList.toggle('border-flama', on); b.classList.toggle('border-transparent', !on);
     b.setAttribute('aria-pressed', String(on));
   });
-  if(NIVEL_SELECCIONADO !== 'basica') seleccionarPlan('mensual');
-  document.getElementById('selectorPlan').classList.toggle('hidden', NIVEL_SELECCIONADO !== 'basica');
-  document.getElementById('planAhorroNota').classList.toggle('hidden', NIVEL_SELECCIONADO !== 'basica' || PLAN_SELECCIONADO === 'anual');
+  pintarPreciosPlan();
+}
+// Plan anual en los 3 niveles (23 dic 2026).
+const PRECIOS_NIVEL = { basica:{m:100,a:1000}, plus:{m:199,a:1990}, emprendedor:{m:349,a:3490} };
+function pesos(n){ return '$' + Number(n).toLocaleString('es-MX'); }
+function pintarPreciosPlan(){
+  const p = PRECIOS_NIVEL[NIVEL_SELECCIONADO] || PRECIOS_NIVEL.basica;
+  document.getElementById('planMensualPrecio').innerHTML = pesos(p.m) + '<span class="text-sm font-cuerpo">/mes</span>';
+  document.getElementById('planAnualPrecio').innerHTML = pesos(p.a) + '<span class="text-sm font-cuerpo">/año</span>';
+  const nota = document.getElementById('planAhorroNota');
+  nota.textContent = 'Pagando una vez al año ahorras ' + pesos(p.m * 12 - p.a) + ' MXN frente a 12 pagos mensuales.';
+  nota.classList.toggle('hidden', PLAN_SELECCIONADO === 'anual');
 }
 document.querySelectorAll('.nivel-tarjeta').forEach(b => b.addEventListener('click', () => seleccionarNivel(b.dataset.nivel)));
 async function cambiarNivel(n){
@@ -915,7 +924,7 @@ document.getElementById('btnSuscribirse').addEventListener('click', async () => 
     const res = await fetch('/api/membresia/suscribirse', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ plan: NIVEL_SELECCIONADO==='basica' ? PLAN_SELECCIONADO : 'mensual', nivel: NIVEL_SELECCIONADO }),
+      body: JSON.stringify({ plan: PLAN_SELECCIONADO, nivel: NIVEL_SELECCIONADO }),
     });
     const data = await res.json();
     if(!res.ok) throw new Error(data.error || 'No se pudo iniciar la suscripción');
@@ -973,7 +982,8 @@ document.getElementById('btnCancelarMembresia').addEventListener('click', async 
 });
 
 document.getElementById('btnCambiarAAnual').addEventListener('click', async () => {
-  if(!confirm('¿Cambiar tu membresía a plan anual? Se cancela tu suscripción mensual y se crea una nueva de $1,000 MXN al año — tendrás que confirmar tu tarjeta con Mercado Pago una vez más.')) return;
+  const pa = (PRECIOS_NIVEL[NIVEL_ACTUAL] || PRECIOS_NIVEL.basica).a;
+  if(!confirm('¿Cambiar tu membresía a plan anual? Se cancela tu suscripción mensual y se crea una nueva de ' + pesos(pa) + ' MXN al año — tendrás que confirmar tu tarjeta con Mercado Pago una vez más.')) return;
   const err = document.getElementById('cambiarAAnualError');
   const spinner = document.getElementById('cambiarAAnualSpinner');
   const btn = document.getElementById('btnCambiarAAnual');
@@ -984,7 +994,7 @@ document.getElementById('btnCambiarAAnual').addEventListener('click', async () =
     const res = await fetch('/api/membresia/suscribirse', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ plan: 'anual' }),
+      body: JSON.stringify({ plan: 'anual', nivel: NIVEL_ACTUAL }),
     });
     const data = await res.json();
     if(!res.ok) throw new Error(data.error || 'No se pudo cambiar tu membresía a anual');
