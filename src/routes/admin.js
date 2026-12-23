@@ -166,6 +166,23 @@ router.delete('/api/media/:id', requireAdmin, (req, res) => {
 // ---- Contenido general del sitio ----
 // ---- App de Endulcora: notificaciones ----
 const push = require('../push');
+// Solo lectura (23 dic 2026): tamaño y huella SHA-256 del archivo que sirve
+// cada eBook, para comprobar reemplazos sin bajar el PDF. No da links.
+router.get('/api/ebooks-huellas', requireAdminOLectura, (req, res) => {
+  const filas = (store.getProducts ? store.getProducts() : store.getData().products || [])
+    .filter((p) => p.archivo && /\.pdf$/i.test(p.archivo))
+    .map((p) => {
+      const ruta = path.join(UPLOAD_DIR, path.basename(p.archivo));
+      try {
+        const buf = fs.readFileSync(ruta);
+        return { id: p.id, titulo: p.titulo, archivoNombre: p.archivoNombre, bytes: buf.length, sha256: crypto.createHash('sha256').update(buf).digest('hex') };
+      } catch (e) {
+        return { id: p.id, titulo: p.titulo, archivoNombre: p.archivoNombre, bytes: 0, sha256: '' };
+      }
+    });
+  res.set('Cache-Control', 'no-store').json({ total: filas.length, filas });
+});
+
 router.get('/api/push', requireAdminOLectura, async (req, res) => {
   try { res.json(await push.resumen()); } catch (e) { res.status(500).json({ error: e.message }); }
 });
