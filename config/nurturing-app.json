@@ -591,15 +591,6 @@
       "imagen": "/img/app/nurturing/21-27dic/05.jpg"
     },
     {
-      "id": "21-27dic-06",
-      "fecha": "2026-12-23",
-      "hora": "14:00",
-      "titulo": "Macarons lisos, con «pie» y sin grietas. 💜",
-      "cuerpo": "Nativitas · miércoles 23 o sábado 26 de diciembre · 4:00 PM a 8:00 PM",
-      "url": "/talleres/macarons-para-principiantes-3",
-      "imagen": "/img/app/nurturing/21-27dic/06.jpg"
-    },
-    {
       "id": "21-27dic-09",
       "fecha": "2026-12-23",
       "hora": "20:45",
@@ -618,6 +609,14 @@
       "imagen": ""
     },
     {
+      "id": "huecos-2026-12-25-1100",
+      "fecha": "2026-12-25",
+      "hora": "11:00",
+      "titulo": "🎄 ¡Feliz Navidad de parte de Endulcora!",
+      "cuerpo": "Hoy toca descansar y disfrutar. Te dejamos la revista de regalo para leerla con calma.",
+      "url": "/revista"
+    },
+    {
       "id": "app-26dic",
       "fecha": "2026-12-26",
       "hora": "11:00",
@@ -627,6 +626,14 @@
       "imagen": ""
     },
     {
+      "id": "huecos-2026-12-27-1100",
+      "fecha": "2026-12-27",
+      "hora": "11:00",
+      "titulo": "🍰 Lo que más se leyó esta semana",
+      "cuerpo": "Las recetas y los artículos favoritos de la revista, en el blog.",
+      "url": "/blog"
+    },
+    {
       "id": "velas-28dic",
       "fecha": "2026-12-28",
       "hora": "11:00",
@@ -634,6 +641,14 @@
       "cuerpo": "Del 5 de enero al 3 de febrero, una tarea diaria para vender tus primeras velas. Pregúntanos.",
       "url": "https://wa.me/5215575933916?text=Hola%2C%20quiero%20entrar%20al%20Reto%2030%20d%C3%ADas%20de%20Velas%20Comestibles",
       "imagen": ""
+    },
+    {
+      "id": "huecos-2026-12-28-1800",
+      "fecha": "2026-12-28",
+      "hora": "18:00",
+      "titulo": "📖 Ya salió la revista de enero",
+      "cuerpo": "La N.º 03 llegó con recetas, historias y tendencias para emprender.",
+      "url": "/revista"
     },
     {
       "id": "28dic-3ene-01",
@@ -717,6 +732,14 @@
       "imagen": "/img/app/nurturing/28dic-3ene/09.jpg"
     },
     {
+      "id": "huecos-2027-01-01-1800",
+      "fecha": "2027-01-01",
+      "hora": "18:00",
+      "titulo": "✨ Feliz 2027",
+      "cuerpo": "Este año aprende algo que puedas vender. Mira los ebooks a $150.",
+      "url": "/elige-tus-ebooks"
+    },
+    {
       "id": "velas-2ene",
       "fecha": "2027-01-02",
       "hora": "11:00",
@@ -770,6 +793,14 @@
       "imagen": ""
     },
     {
+      "id": "huecos-2027-01-06-1100",
+      "fecha": "2027-01-06",
+      "hora": "11:00",
+      "titulo": "👑 Día de Reyes",
+      "cuerpo": "¿Ya partiste la rosca? Aprende a hacerla y a venderla con el ebook.",
+      "url": "/ebooks/rosca-de-reyes"
+    },
+    {
       "id": "velas-7ene",
       "fecha": "2027-01-07",
       "hora": "18:00",
@@ -788,6 +819,14 @@
       "imagen": ""
     },
     {
+      "id": "huecos-2027-01-09-1100",
+      "fecha": "2027-01-09",
+      "hora": "11:00",
+      "titulo": "🕯️ Reto de Velas: semana 1",
+      "cuerpo": "¿Cómo va tu vela? Comparte tu foto en la Comunidad.",
+      "url": "/membresia"
+    },
+    {
       "id": "rev-10ene",
       "fecha": "2027-01-10",
       "hora": "11:00",
@@ -795,6 +834,46 @@
       "cuerpo": "Contesta 6 preguntas y descárgala. Ideas para vender en enero.",
       "url": "/encuesta",
       "imagen": ""
+    },
+    {
+      "id": "huecos-2027-01-11-1100",
+      "fecha": "2027-01-11",
+      "hora": "11:00",
+      "titulo": "📚 5 ebooks por $500",
+      "cuerpo": "Arma tu paquete con las recetas que más venden.",
+      "url": "/elige-tus-ebooks"
+    },
+    {
+      "id": "huecos-2027-01-12-1100",
+      "fecha": "2027-01-12",
+      "hora": "11:00",
+      "titulo": "🧮 ¿Cuánto cobrar por tu postre?",
+      "cuerpo": "La calculadora de la membresía te dice el precio justo.",
+      "url": "/membresia"
+    },
+    {
+      "id": "huecos-2027-01-13-1100",
+      "fecha": "2027-01-13",
+      "hora": "11:00",
+      "titulo": "📖 La revista de enero",
+      "cuerpo": "Ya está la N.º 03, gratis para miembros.",
+      "url": "/revista"
+    },
+    {
+      "id": "huecos-2027-01-14-1100",
+      "fecha": "2027-01-14",
+      "hora": "11:00",
+      "titulo": "🗓️ Talleres de esta semana",
+      "cuerpo": "Todavía hay lugar. Pregúntanos por WhatsApp.",
+      "url": "https://wa.me/5215575933916"
+    },
+    {
+      "id": "huecos-2027-01-15-1100",
+      "fecha": "2027-01-15",
+      "hora": "11:00",
+      "titulo": "🕯️ Reto de Velas: semana 2",
+      "cuerpo": "Nuevo paso del reto. ¡Tú puedes!",
+      "url": "/membresia"
     },
     {
       "id": "app-16ene",
