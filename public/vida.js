@@ -135,6 +135,8 @@
     m.querySelector('.app-boton').onclick = function(){ m.remove(); activarAvisos(); };
   }
 
+  // Paginas de compra: ningun aviso flotante (tapaba la barra de pagar en iPhone, 23 dic 2026).
+  var enCompra = /^\/(elige-tus-ebooks|ebooks\/|producto|carrito|checkout|pago|inscripcion-taller|acceso-anticipado|membresia|buen-fin|talleres\/|gracias)/.test(location.pathname);
   function listo(){
     document.querySelectorAll('#btnInstalarApp, [data-instalar-app]').forEach(function(b){
       b.addEventListener('click', instalar);
@@ -148,10 +150,10 @@
       activarAvisos();
       var alTocar = function(){ document.removeEventListener('pointerdown', alTocar, true); if (Notification.permission === 'default') activarAvisos(); };
       document.addEventListener('pointerdown', alTocar, true);
-      if (!yaAvisos) setTimeout(function(){ if (Notification.permission === 'default') aviso('🎁 Activa los avisos y te regalamos la Revista de Diciembre.', 'Activar', activarAvisos); }, 4000);
+      if (!yaAvisos && !enCompra) setTimeout(function(){ if (Notification.permission === 'default') aviso('🎁 Activa los avisos y te regalamos la Revista de Diciembre.', 'Activar', activarAvisos); }, 4000);
     }
     // Invitacion a bajar la app (15 dic 2026): solo en celular, sin app, una vez por persona.
-    else if (!instalada && /android|iphone|ipad|ipod/i.test(ua) && !/\/instalar-app/.test(location.pathname)) {
+    else if (!instalada && !enCompra && /android|iphone|ipad|ipod/i.test(ua) && !/\/instalar-app/.test(location.pathname)) {
       var vista = false; try { vista = localStorage.getItem('endulcoraInvitaApp') === '1'; } catch(e){}
       if (!vista) setTimeout(function(){ try{ localStorage.setItem('endulcoraInvitaApp','1'); }catch(e){} aviso('📲 Baja la app de Endulcora y llévate la Revista de Diciembre gratis', 'Bajar la app', function(){ location.href = '/instalar-app'; }); }, 6000);
     }
