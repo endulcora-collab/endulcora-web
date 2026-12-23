@@ -333,9 +333,25 @@ app.get('/blog/:slug', (req, res) => {
   res.send(html);
 });
 
+// Revista vigente: la N.º 03 de enero sale sola el lunes 28 dic 2026 a las 10:00 (CDMX).
+const REVISTA_ENERO_DESDE = Date.parse('2026-12-28T10:00:00-06:00');
+function revistaEsEnero() { return Date.now() >= REVISTA_ENERO_DESDE; }
+function enviarPaginaRevista(res, archivo) {
+  const ruta = path.join(__dirname, 'public', archivo);
+  if (!revistaEsEnero()) return res.sendFile(ruta);
+  let html = require('fs').readFileSync(ruta, 'utf8');
+  html = html.replace(/revista de diciembre/gi, 'revista de enero')
+    .replace(/Revista Endulcora de diciembre/g, 'Revista Endulcora de enero')
+    .replace(/recetas de Navidad/g, 'Rosca de Reyes, tamales de la Candelaria')
+    .replace(/ideas para vender esta Navidad/g, 'ideas para vender en enero')
+    .replace(/N\.º 02 · Diciembre 2026/g, 'N.º 03 · Enero 2027')
+    .replace(/En este número:[^<]*/, 'En este número: la Rosca de Reyes (historia, receta casera y 5 variantes para vender), tamales y atole de la Candelaria, cómo vender en la cuesta de enero, ensaladas y aderezos, repostería keto, coctelería, el Reto de Velas, tendencias 2027 y la agenda de talleres de enero y febrero.');
+  res.type('html').send(html);
+}
+
 app.get('/revista/desbloquear', (req, res) => res.sendFile(path.join(__dirname, 'public', 'revista-desbloquear.html')));
 app.get(['/revista', '/revista-gratis'], (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'revista.html'));
+  enviarPaginaRevista(res, 'revista.html');
 });
 
 app.get('/blog', (req, res) => {
@@ -409,7 +425,7 @@ app.get('/buen-fin', (req, res) => {
 
 // Encuesta del emprendedor (regalo: 1 eBook). Ver guardarEncuestaEmprendedor.
 app.get(['/encuesta', '/encuesta-emprendedor'], (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'encuesta.html'));
+  enviarPaginaRevista(res, 'encuesta.html');
 });
 
 // Revista de diciembre de regalo por contestar la encuesta.
@@ -424,6 +440,7 @@ app.get('/encuesta/revista/:token', async (req, res) => {
   try { conApp = await require('./src/push').suscripcionActiva(req.query.ep); } catch (_) { conApp = false; }
   if (!miembro && !conApp) return res.redirect(302, '/revista/desbloquear?t=' + encodeURIComponent(req.params.token));
   require('./src/push').contarDescarga(conApp ? 'app' : 'miembro').catch(() => {});
+  if (revistaEsEnero()) return res.download(path.join(__dirname, 'seed-archivos', 'revista-mensual', 'Endulcora_Revista_N03_Enero2027.pdf'), 'Endulcora_Revista_Enero_2027.pdf');
   res.download(path.join(__dirname, 'seed-archivos', 'revista-mensual', 'Endulcora_Revista_N02_Diciembre2026.pdf'), 'Endulcora_Revista_Diciembre_2026.pdf');
 });
 
