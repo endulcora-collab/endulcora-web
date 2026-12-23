@@ -1112,6 +1112,7 @@
               <select id="sesionHorario" required class="mt-1 rounded-lg border border-vino/15 bg-white px-3 py-2 text-sm">
                 <option value="10:00 am – 2:00 pm">10:00 am – 2:00 pm</option>
                 <option value="4:00 pm – 8:00 pm">4:00 pm – 8:00 pm</option>
+                <option value="8:00 pm – 11:00 pm">8:00 pm – 11:00 pm (nocturno)</option>
               </select>
             </label>
             <label>
@@ -1314,6 +1315,11 @@
           <select id="f360cumple" class="rounded-xl border border-vino/15 bg-crema/60 px-3 py-2.5 text-sm"><option value="">Cumpleaños: todos</option><option value="semana">Cumple esta semana</option><option value="mes">Cumple este mes</option></select>
           <select id="f360compro" class="rounded-xl border border-vino/15 bg-crema/60 px-3 py-2.5 text-sm"><option value="">Compras: todos</option><option value="si">Ya compró</option><option value="no">Nunca ha comprado</option></select>
           <select id="f360correo" class="rounded-xl border border-vino/15 bg-crema/60 px-3 py-2.5 text-sm"><option value="">Correos: todos</option><option value="abrio">Abre los correos</option><option value="clic">Da clic en los correos</option><option value="nunca">Nunca abre</option></select>
+          <select id="f360encuesta" class="rounded-xl border border-vino/15 bg-crema/60 px-3 py-2.5 text-sm"><option value="">Encuesta: todos</option><option value="si">Contestó la encuesta</option><option value="no">No la ha contestado</option></select>
+          <select id="f360negocio" class="rounded-xl border border-vino/15 bg-crema/60 px-3 py-2.5 text-sm"><option value="">Negocio: todos</option><option value="tengo">Ya tiene negocio</option><option value="quiero">Quiere emprender</option><option value="gusto">Por gusto</option></select>
+          <select id="f360taller" class="rounded-xl border border-vino/15 bg-crema/60 px-3 py-2.5 text-sm"><option value="">Taller de interés: todos</option><option value="pan">Pan y panadería</option><option value="pasteles">Pasteles y decoración</option><option value="galletas">Galletas</option><option value="chocolateria">Chocolatería</option><option value="saludables">Saludables</option><option value="salado">Cocina salada</option><option value="bebidas">Bebidas y coctelería</option><option value="negocio">Negocio: costos y ventas</option></select>
+          <select id="f360horario" class="rounded-xl border border-vino/15 bg-crema/60 px-3 py-2.5 text-sm"><option value="">Horario: todos</option><option value="semana manana">Entre semana mañana</option><option value="semana tarde">Entre semana tarde</option><option value="fin de semana">Fin de semana</option></select>
+          <select id="f360sede" class="rounded-xl border border-vino/15 bg-crema/60 px-3 py-2.5 text-sm"><option value="">Sede: todas</option><option value="Nativitas">Nativitas</option><option value="Division">División del Norte</option><option value="en linea">En línea</option></select>
           <div class="flex gap-2 lg:col-span-6">
             <button type="submit" class="rounded-full bg-vino px-6 py-2.5 font-ui text-[12px] font-700 uppercase tracking-wider text-crema">Ver lista</button>
             <button type="button" id="f360csv" class="rounded-full border border-vino/20 px-5 py-2.5 font-ui text-[12px] font-600 uppercase tracking-wider text-vino">Descargar CSV</button>
@@ -2012,7 +2018,7 @@ const F360_MOTIVO = { gusto: 'Por gusto', vender: 'Quiere vender', negocio: 'Ya 
 const pesos360 = (n) => '$' + Number(n || 0).toLocaleString('es-MX');
 function filtros360(){
   const p = new URLSearchParams();
-  [['q','f360q'],['motivo','f360motivo'],['alcaldia','f360alc'],['cumple','f360cumple'],['compro','f360compro'],['correo','f360correo']].forEach(([k,id]) => { const v = $(id).value.trim(); if(v) p.set(k, v); });
+  [['q','f360q'],['motivo','f360motivo'],['alcaldia','f360alc'],['cumple','f360cumple'],['compro','f360compro'],['correo','f360correo'],['encuesta','f360encuesta'],['negocio','f360negocio'],['taller','f360taller'],['horario','f360horario'],['sede','f360sede']].forEach(([k,id]) => { const v = $(id).value.trim(); if(v) p.set(k, v); });
   return p;
 }
 async function cargarF360(){
@@ -2026,6 +2032,19 @@ async function cargarF360(){
       + r.lista.map((c) => '<tr class="border-t border-vino/10"><td class="py-2 pr-3"><div class="font-600 text-carbon">' + escapeHtml(c.nombre || '—') + '</div><div class="text-xs text-carbon/60">' + escapeHtml(c.email) + (c.telefono ? ' · ' + escapeHtml(c.telefono) : '') + '</div></td><td class="pr-3">' + escapeHtml(c.alcaldia || '—') + '</td><td class="pr-3">' + escapeHtml(F360_MOTIVO[c.motivo] || '—') + '</td><td class="pr-3">' + escapeHtml(c.cumple || '—') + '</td><td class="pr-3 text-right font-600">' + pesos360(c.gastado) + '</td><td><button data-f360="' + escapeHtml(c.email) + '" class="rounded-full border border-vino/20 px-3 py-1 text-xs font-600 text-vino">Ver ficha</button></td></tr>').join('')
       + '</tbody></table>';
   }catch(e){ box.innerHTML = '<p class="text-sm text-red-700">' + escapeHtml(e.message) + '</p>'; }
+}
+const ENC360 = { tengo:'Ya tiene negocio', quiero:'Quiere emprender', gusto:'Por gusto' };
+function bloqueEncuesta360(e){
+  if(!e) return '<h4 class="mt-5 font-ui text-xs font-700 uppercase tracking-wider text-vino">Encuesta</h4><p class="mt-1 text-sm text-carbon/50">No la ha contestado.</p>';
+  const j = (v) => escapeHtml([].concat(v || []).filter(Boolean).join(', '));
+  const fila = (k, v) => v ? '<div class="rounded-xl bg-crema/60 p-3"><div class="text-[11px] uppercase tracking-wider text-carbon/50">' + k + '</div><div class="mt-1 text-sm font-600 text-carbon">' + v + '</div></div>' : '';
+  return '<h4 class="mt-5 font-ui text-xs font-700 uppercase tracking-wider text-vino">Encuesta · ' + escapeHtml(String(e.fecha || '').slice(0,10)) + '</h4><div class="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-3">'
+    + fila('Negocio', escapeHtml((ENC360[e.negocio] || e.negocio || '') + (e.tipoNegocio ? ' · ' + e.tipoNegocio : '')))
+    + fila('Talleres que quiere', j(e.talleres) + (e.tallerOtro ? ' · otro: ' + escapeHtml(e.tallerOtro) : ''))
+    + fila('Horario y sede', j(e.horarios)) + fila('Edad', escapeHtml(e.edad || '')) + fila('Cómo nos conoció', escapeHtml(e.comoNosConocio || ''))
+    + fila('Cómo calcula costos', escapeHtml(e.comoCalcula || '')) + fila('Qué se le complica', j(e.dificultades)) + fila('Cuánto pagaría', escapeHtml(e.pagaria || ''))
+    + fila('Receta o taller que quiere', escapeHtml(e.recetaDeseada || '')) + fila('Qué le detiene', j(e.frenos) + (e.frenoOtro ? ' · ' + escapeHtml(e.frenoOtro) : ''))
+    + '</div>';
 }
 async function verFicha360(email){
   const box = $('f360ficha');
@@ -2045,8 +2064,9 @@ async function verFicha360(email){
       + dato('Total gastado', pesos360(f.resumen.gastado)) + dato('Talleres', f.resumen.talleres) + dato('Compras en línea', f.resumen.compras) + dato('Meses de membresía', f.resumen.mesesMembresia)
       + dato('Alcaldía o municipio', escapeHtml(p.alcaldia || '')) + dato('Para qué cocina', F360_MOTIVO[p.motivo] || '') + dato('Cumpleaños', p.cumpleMes ? p.cumpleDia + '/' + p.cumpleMes : '') + dato('De dónde llegó', escapeHtml([...new Set(origenes)].join(', ')))
       + '</div>'
-      + lista('Talleres', f.talleres.map((t) => escapeHtml(t.taller + ' · ' + t.fecha + ' · ' + t.sede) + ' — ' + escapeHtml(t.estadoPago || '') + (t.asistio ? ' · asistió' : '') + (t.comoSeEntero ? ' · dijo: ' + escapeHtml(t.comoSeEntero) : '')))
-      + lista('Compras en línea (ebooks y más)', f.pedidos.map((x) => escapeHtml((x.items || []).join(', ')) + ' — ' + pesos360(x.total) + ' · ' + escapeHtml(x.estado) + ' · ' + String(x.fecha || '').slice(0,10)))
+      + bloqueEncuesta360(p.encuesta)
+      + lista('Talleres', f.talleres.map((t) => escapeHtml(t.taller + ' · ' + t.fecha + ' · ' + t.sede) + ' — ' + escapeHtml(t.estadoPago || '') + (t.asistio ? ' · asistió' : '') + (t.comoSeEntero ? ' · dijo: ' + escapeHtml(t.comoSeEntero) : '') + (t.porTelefono ? ' · <span class="text-carbon/50">por su teléfono, con el correo ' + escapeHtml(t.correoUsado || '') + '</span>' : '')))
+      + lista('Compras en línea (ebooks y más)', f.pedidos.map((x) => escapeHtml((x.items || []).join(', ')) + ' — ' + pesos360(x.total) + ' · ' + escapeHtml(x.estado) + ' · ' + String(x.fecha || '').slice(0,10) + (x.porTelefono ? ' · <span class="text-carbon/50">por su teléfono, con el correo ' + escapeHtml(x.correoUsado || '') + '</span>' : '')))
       + lista('Clases gratis y lives (vio sin comprar)', f.clasesGratis.map((r) => escapeHtml(String(r.fecha || r.alta || '').slice(0,10)) + (r.interesTemas ? ' · le interesa: ' + escapeHtml([].concat(r.interesTemas).join(', ')) : '')))
       + lista('Correos que abrió o a los que dio clic', (f.correos || []).map((e) => escapeHtml(e.asunto) + ' — ' + (e.tipo === 'clic' ? 'dio clic ' + e.n + ' vez(es)' + (e.urls && e.urls.length ? ': ' + e.urls.map((u) => escapeHtml(u.replace(/^https?:\/\/(www\.)?/, '').slice(0, 50))).join(', ') : '') : 'lo abrió ' + e.n + ' vez(es)') + ' · ' + String(e.ultimo || '').slice(0, 10)))
       + lista('Etiquetas', (c.etiquetas || []).map(escapeHtml))
@@ -6514,7 +6534,7 @@ function mostrarDetalleCliente(user){
         </form>
         <div class="mt-5 border-t border-vino/10 pt-4">
           <span class="font-ui text-[11px] font-600 uppercase tracking-widest text-carbon/60">Membresía (a mano, sin pasar por Mercado Pago)</span>
-          <p class="mt-1 text-xs text-carbon/50">Estado actual: <strong>${escapeHtml(ETIQUETA_MEMBRESIA[user.membresiaEstado] || user.membresiaEstado)}${user.membresiaEstado === 'activa' ? ` · Plan ${user.membresiaPlan === 'anual' ? 'anual ($1,000/año)' : 'mensual ($100/mes)'}` : ''}</strong>. Si la pones "Activa" a mano (sin que se haya suscrito), el cliente no tiene un cobro recurrente real — tendrás que quitarle el acceso tú mismo cuando corresponda.</p>
+          <p class="mt-1 text-xs text-carbon/50">Estado actual: <strong>${escapeHtml(ETIQUETA_MEMBRESIA[user.membresiaEstado] || user.membresiaEstado)}${user.membresiaEstado === 'activa' ? ` · Plan ${user.membresiaPlan === 'anual' ? 'anual' : 'mensual'}` : ''}</strong>. Si la pones "Activa" a mano (sin que se haya suscrito), el cliente no tiene un cobro recurrente real — tendrás que quitarle el acceso tú mismo cuando corresponda.</p>
           <form id="formMembresiaCliente" class="mt-3 flex flex-wrap gap-3">
             <select id="clienteMembresiaEstado" class="min-w-[180px] flex-1 rounded-xl border border-vino/15 bg-crema/60 px-4 py-3">
               <option value="ninguna" ${user.membresiaEstado === 'ninguna' ? 'selected' : ''}>Sin membresía</option>

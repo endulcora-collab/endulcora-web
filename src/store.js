@@ -1267,6 +1267,33 @@ async function init() {
       }
       data.products.push(item);
     }
+    // 23 dic 2026: PDF de eBooks corregidos (crédito solo del Chef Luis y
+    // WhatsApp 55 7593 3916). Se sobrescribe una vez el archivo que sirve la
+    // web, emparejado por nombre de archivo (solo si el nombre es único).
+    if (!data._migVelasCorregido23dic) {
+      const origen = path.join(__dirname, '..', 'seed-archivos', 'velas-comestibles', 'Velas_Comestibles_Endulcora.pdf');
+      const prod = (data.products || []).filter((p) => p.archivoNombre === 'Velas_Comestibles_Endulcora.pdf' && String(p.archivo || '').startsWith('/uploads/'));
+      if (fs.existsSync(origen) && prod.length === 1) {
+        try { fs.copyFileSync(origen, path.join(UPLOAD_DIR, path.basename(prod[0].archivo))); } catch (err) { console.error('[migración] Velas', err.message); }
+      }
+      data._migVelasCorregido23dic = true;
+      changed = true;
+    }
+    if (!data._migEbooksCorregidos23dic) {
+      const CORREGIDOS = ["aguas-michoacanas/EBOOK_AGUAS_MICHOACANAS_Endulcora.pdf", "barbacoa/Endulcora_Barbacoa_eBook.pdf", "bomboneria/Bomboneria_Endulcora.pdf", "cake-roll/Cake_Roll_Endulcora.pdf", "cena-navidena/Cena_Navidena_Endulcora.pdf", "cheesecakes-horneados/Cheesecakes_Horneados_Endulcora.pdf", "cocina-argentina/Cocina_Argentina_Endulcora.pdf", "cocina-espanola/Endulcora_Cocina_Espanola_eBook.pdf", "cocteleria-de-barrio/Cocteleria_de_Barrio_Endulcora.pdf", "cocteleria-mexicana/Endulcora_Cocteleria_Mexicana_eBook.pdf", "crepas/Crepas_Endulcora.pdf", "dulces-mexicanos-tradicionales/Endulcora_Dulces_Mexicanos_Tradicionales_eBook.pdf", "empanadas-argentinas/Empanadas_Argentinas_Endulcora.pdf", "fresas-cubiertas/Endulcora_Fresas_Cubiertas_eBook.pdf", "galletas-decoradas/EBOOK_GALLETAS_DECORADAS_Endulcora.pdf", "galletas-tipo-new-york/Endulcora_Galletas_NY_eBook.pdf", "galleteria-fina/Galleteria_Fina_Endulcora.pdf", "gomas-y-gomitas/EBOOK_GOMAS_Y_GOMITAS_Endulcora.pdf", "la-cosecha-de-otono/EBOOK_LA_COSECHA_DE_OTONO_Endulcora.pdf", "macarons/Endulcora_Macarons_eBook.pdf", "masa-madre/Endulcora_Masa_Madre_eBook.pdf", "nogada-de-autor/Endulcora_Nogada_de_Autor_eBook.pdf", "palomitas-gourmet-de-autor/Endulcora_Palomitas_Gourmet_de_Autor_eBook.pdf", "pan-de-muerto-gourmet/EBOOK_PAN_DE_MUERTO_GOURMET_Endulcora.pdf", "pan-de-muerto/Endulcora_Pan_de_Muerto_eBook.pdf", "panaderia-mexicana-salada/Endulcora_Panaderia_Mexicana_Salada_eBook.pdf", "panes-laminados/Panes_Laminados_Endulcora.pdf", "panques-pound-cakes-gourmet/Endulcora_Panques_Pound_Cakes_Gourmet_eBook.pdf", "pasteleria-basica/Endulcora_Pasteleria_Basica_eBook.pdf", "pasteleria-cientifica-diabeticos/EBOOK_PASTELERIA_CIENTIFICA_DIABETICOS_Endulcora.pdf", "pavos-navidenos/Pavos_Navidenos_Endulcora.pdf", "pays-y-tartas/Pays_y_Tartas_Endulcora.pdf", "pizza/Endulcora_Pizza_eBook.pdf", "postres-en-vaso/Endulcora_Postres_en_Vaso_eBook.pdf", "postres-navidenos/Postres_Navidenos_Endulcora.pdf", "pumpkin-spice/EBOOK_PUMPKIN_SPICE_Endulcora.pdf", "recetarios-masterclass/Endulcora_Recetario_MasterClass_Galletas_NY.pdf", "reposteria-para-diabeticos/Endulcora_Reposteria_Diabeticos_eBook.pdf", "roles-gourmet/Endulcora_Roles_Gourmet_eBook.pdf", "rosca-de-reyes/Rosca_de_Reyes_Endulcora.pdf", "sushi/Endulcora_Sushi_eBook.pdf", "tablas-charcuteria/Endulcora_Tablas_de_Charcuteria_eBook.pdf", "tacos-de-canasta/Endulcora_Tacos_de_Canasta_eBook.pdf", "tamales-oaxaquenos/Endulcora_Tamales_Oaxaquenos_eBook.pdf", "tamales-regionales/Endulcora_Tamales_Regionales_eBook.pdf", "tiramisu-douyin/Endulcora_Tiramisu_Douyin_eBook.pdf", "trufas/Trufas_Endulcora.pdf", "velas-comestibles/Endulcora_Velas_Comestibles_eBook.pdf"];
+      const ebooks = (data.products || []).filter((p) => p.archivo && String(p.archivo).startsWith('/uploads/'));
+      for (const rel of CORREGIDOS) {
+        const origen = path.join(__dirname, '..', 'seed-archivos', rel);
+        if (!fs.existsSync(origen)) continue;
+        const nombre = path.basename(rel);
+        const coinciden = ebooks.filter((p) => p.archivoNombre === nombre);
+        if (coinciden.length !== 1) { console.log('[migración] eBook corregido sin pareja única:', rel, coinciden.length); continue; }
+        try { fs.copyFileSync(origen, path.join(UPLOAD_DIR, path.basename(coinciden[0].archivo))); }
+        catch (err) { console.error('[migración] no se pudo reemplazar', rel, err.message); }
+      }
+      data._migEbooksCorregidos23dic = true;
+      changed = true;
+    }
     // Desde el 18 dic 2026 los eBooks son solo PDF + modelo de negocio: se
     // quitan de las fichas las menciones al anexo Excel y a la app.
     if (!data._migFichasSinAnexos) {
@@ -2160,6 +2187,25 @@ async function init() {
     // Cruz (inscripcion 254) pasa de Galleta Decorada Navideña 28 nov
     // (sesion 540) al 29 nov (sesion 534), misma sede Nativitas y mismo
     // horario. Una sola vez.
+    // 22 dic 2026: Saludables y Macarons del mié 23 dic se cancelaron; las 2
+    // inscritas pasan al sáb 26 (ya están así en el Excel). Una sola vez. No se
+    // marca sheetsSincronizado=false para no duplicar su fila en el Excel.
+    if (!data._migMover23a26dic) {
+      for (const [insId, de, a] of [[405, 485, 487], [302, 484, 486]]) {
+        const ins = (data.inscripcionesTaller || []).find((i) => i.id === insId && i.sesionTallerId === de);
+        const destino = data.sesionesTaller.find((s) => s.id === a);
+        if (ins && destino) {
+          ins.sesionTallerId = a;
+          ins.fecha = destino.fecha;
+          ins.horario = destino.horario;
+          ins.recordatorio1diaEnviado = false;
+          ins.recordatorio2diasEnviado = false;
+          ins.recordatorioMismoDiaEnviado = false;
+        }
+      }
+      data._migMover23a26dic = true;
+      changed = true;
+    }
     if (!data._migCambioFechaInscripcion254) {
       const ins = (data.inscripcionesTaller || []).find((i) => i.id === 254 && i.sesionTallerId === 540);
       const destino = data.sesionesTaller.find((s) => s.id === 534);
@@ -2497,7 +2543,7 @@ const ESTADOS_MEXICO = [
 
 // Los talleres presenciales solo corren en estos dos bloques fijos — ni el
 // formulario de admin ni ninguna importacion aceptan otro horario.
-const HORARIOS_VALIDOS_TALLER = ['10:00 am – 2:00 pm', '4:00 pm – 8:00 pm'];
+const HORARIOS_VALIDOS_TALLER = ['10:00 am – 2:00 pm', '4:00 pm – 8:00 pm', '8:00 pm – 11:00 pm'];
 
 // Para pasar cualquier texto (estado o pais) a una etiqueta de campañas
 // filtrable: minusculas y sin acentos (ej. "Querétaro" -> "queretaro").
@@ -4521,8 +4567,10 @@ module.exports = {
   // alguien que todavia no asegura su lugar.
   getInscripcionesTallerParaRecordatorio(campoBandera, fechaISO) {
     const data = load();
+    // Nunca recordar un taller cuya sesión se canceló.
+    const canceladas = new Set((data.sesionesTaller || []).filter((s) => s.cancelado).map((s) => s.id));
     return data.inscripcionesTaller.filter(
-      (i) => i.estadoPago === 'pagado' && i.fecha === fechaISO && !i[campoBandera]
+      (i) => i.estadoPago === 'pagado' && i.fecha === fechaISO && !i[campoBandera] && !canceladas.has(i.sesionTallerId)
     );
   },
   marcarRecordatorioTallerEnviado(id, campoBandera) {
@@ -4604,6 +4652,7 @@ module.exports = {
       negocio: txt(e.negocio, 30), tipoNegocio: txt(e.tipoNegocio, 120), comoCalcula: txt(e.comoCalcula, 30),
       dificultades: lista(e.dificultades, 8), pagaria: txt(e.pagaria, 30), talleres: lista(e.talleres, 12),
       tallerOtro: txt(e.tallerOtro, 160), horarios: lista(e.horarios, 8), edad: txt(e.edad, 10), comoNosConocio: txt(e.comoNosConocio, 40),
+      recetaDeseada: txt(e.recetaDeseada, 160), frenos: lista(e.frenos, 5), frenoOtro: txt(e.frenoOtro, 120),
       fecha: new Date().toISOString(),
     };
     const pf = perfil || {};
@@ -4695,18 +4744,29 @@ module.exports = {
     const talleres = (data.inscripcionesTaller || []).filter((i) => eq(i.correo)).map((i) => ({ id: i.id, taller: i.taller, fecha: i.fecha, sede: i.sede, estadoPago: i.estadoPago, montoPagado: i.montoPagado, asistio: i.asistio, comoSeEntero: i.comoSeEntero, origen: require('./origenTrafico').origenDe(i).etiqueta, alta: i.createdAt }));
     const membresia = (data.membresiaPagos || []).filter((m) => eq(m.email)).map((m) => ({ fecha: m.createdAt, monto: m.monto || m.amount || null, estado: m.estado || m.status || null }));
     const clasesGratis = [...(data.registrosClaseGratis || []), ...(data.registrosVideoEnVivo || [])].filter((r) => eq(r.correo)).map((r) => ({ fecha: r.fecha, interesTemas: r.interesTemas, estado: r.estado, alta: r.createdAt }));
+    let perfil = (data.perfilesClientes || {})[email] || null;
+    // Cruce por telefono: quien uso otro correo al inscribirse o comprar.
+    const tel10 = (v) => String(v || '').replace(/\D/g, '').slice(-10);
+    const telCliente = tel10((perfil && perfil.telefono) || (contacto && contacto.telefono));
+    if (telCliente.length === 10) {
+      (data.inscripcionesTaller || []).filter((i) => !eq(i.correo) && tel10(i.whatsapp || i.telefono) === telCliente).forEach((i) => {
+        talleres.push({ id: i.id, taller: i.taller, fecha: i.fecha, sede: i.sede, estadoPago: i.estadoPago, montoPagado: i.montoPagado, asistio: i.asistio, comoSeEntero: i.comoSeEntero, origen: require('./origenTrafico').origenDe(i).etiqueta, alta: i.createdAt, porTelefono: true, correoUsado: i.correo });
+      });
+      (data.orders || []).filter((o) => !eq(o.email) && tel10(o.telefono) === telCliente).forEach((o) => {
+        pedidos.push({ id: o.id, estado: o.estado, total: o.total, items: (o.items || []).map((x) => x.title || x.nombre || x.slug || x.id), origen: require('./origenTrafico').origenDe(o).etiqueta, fecha: o.createdAt, porTelefono: true, correoUsado: o.email });
+      });
+    }
+    const ins = (data.inscripcionesTaller || []).find((i) => eq(i.correo) && i.cumpleMes);
+    if (ins && !(perfil && perfil.cumpleMes)) perfil = { ...(perfil || {}), cumpleDia: ins.cumpleDia, cumpleMes: ins.cumpleMes };
     const aprobado = (e) => ['aprobado', 'pagado', 'approved'].includes(String(e || '').toLowerCase());
     const gastado = pedidos.filter((p) => aprobado(p.estado)).reduce((s, p) => s + (Number(p.total) || 0), 0)
       + talleres.reduce((s, t) => s + (Number(t.montoPagado) || 0), 0)
       + membresia.reduce((s, m) => s + (Number(m.monto) || 0), 0);
-    let perfil = (data.perfilesClientes || {})[email] || null;
-    const ins = (data.inscripcionesTaller || []).find((i) => eq(i.correo) && i.cumpleMes);
-    if (ins && !(perfil && perfil.cumpleMes)) perfil = { ...(perfil || {}), cumpleDia: ins.cumpleDia, cumpleMes: ins.cumpleMes };
     return { email, contacto, perfil, resumen: { gastado, compras: pedidos.filter((p) => aprobado(p.estado)).length, talleres: talleres.length, clasesGratis: clasesGratis.length, mesesMembresia: membresia.length }, pedidos, talleres, membresia, clasesGratis };
   },
   // Listas segmentadas para la ficha 360: junta todos los correos conocidos
   // (contactos de campanas + inscritos + pedidos + perfiles) y filtra.
-  getClientes360({ q, motivo, alcaldia, cumple, compro, limite, filtroCorreo } = {}) {
+  getClientes360({ q, motivo, alcaldia, cumple, compro, limite, filtroCorreo, negocio, taller, horario, sede, encuesta } = {}) {
     const data = load();
     const por = new Map();
     const tomar = (correo, nombre, tel) => {
@@ -4734,7 +4794,7 @@ module.exports = {
       const c = tomar(m.email, m.nombre); if (c) c.gastado += Number(m.monto) || 0;
     });
     Object.entries(data.perfilesClientes || {}).forEach(([e, p]) => {
-      const c = tomar(e); if (!c) return;
+      const c = tomar(e, p.nombre, p.telefono); if (!c) return;
       c.perfil = p;
       if (p.cumpleMes) { c.cumpleDia = p.cumpleDia; c.cumpleMes = p.cumpleMes; }
     });
@@ -4762,6 +4822,13 @@ module.exports = {
       if (compro === 'si' && !c.gastado) return false;
       if (compro === 'no' && c.gastado) return false;
       if (filtroCorreo && !filtroCorreo(c.email)) return false;
+      const en = c.perfil && c.perfil.encuesta;
+      if (encuesta === 'si' && !en) return false;
+      if (encuesta === 'no' && en) return false;
+      if (negocio && !(en && en.negocio === negocio)) return false;
+      if (taller && !(en && (en.talleres || []).includes(taller))) return false;
+      if (horario && !(en && (en.horarios || []).includes(horario))) return false;
+      if (sede && !(en && (en.horarios || []).includes(sede))) return false;
       return true;
     });
     const total = lista.length;
@@ -4770,6 +4837,10 @@ module.exports = {
       email: c.email, nombre: c.nombre, telefono: c.telefono, gastado: c.gastado, compras: c.compras, talleres: c.talleres,
       alcaldia: (c.perfil && c.perfil.alcaldia) || '', motivo: (c.perfil && c.perfil.motivo) || '',
       cumple: c.cumpleMes ? `${c.cumpleDia}/${c.cumpleMes}` : '',
+      encuesta: !!(c.perfil && c.perfil.encuesta),
+      negocio: (c.perfil && c.perfil.encuesta && c.perfil.encuesta.negocio) || '',
+      tallerInteres: (c.perfil && c.perfil.encuesta && (c.perfil.encuesta.talleres || []).join(' | ')) || '',
+      horarioSede: (c.perfil && c.perfil.encuesta && (c.perfil.encuesta.horarios || []).join(' | ')) || '',
     }));
     return { total, lista };
   },

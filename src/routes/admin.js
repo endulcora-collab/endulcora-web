@@ -166,6 +166,23 @@ router.delete('/api/media/:id', requireAdmin, (req, res) => {
 // ---- Contenido general del sitio ----
 // ---- App de Endulcora: notificaciones ----
 const push = require('../push');
+// Solo lectura (23 dic 2026): tamaño y huella SHA-256 del archivo que sirve
+// cada eBook, para comprobar reemplazos sin bajar el PDF. No da links.
+router.get('/api/ebooks-huellas', requireAdminOLectura, (req, res) => {
+  const filas = (store.getProducts ? store.getProducts() : store.getData().products || [])
+    .filter((p) => p.archivo && /\.pdf$/i.test(p.archivo))
+    .map((p) => {
+      const ruta = path.join(UPLOAD_DIR, path.basename(p.archivo));
+      try {
+        const buf = fs.readFileSync(ruta);
+        return { id: p.id, titulo: p.titulo, archivoNombre: p.archivoNombre, bytes: buf.length, sha256: crypto.createHash('sha256').update(buf).digest('hex') };
+      } catch (e) {
+        return { id: p.id, titulo: p.titulo, archivoNombre: p.archivoNombre, bytes: 0, sha256: '' };
+      }
+    });
+  res.set('Cache-Control', 'no-store').json({ total: filas.length, filas });
+});
+
 router.get('/api/push', requireAdminOLectura, async (req, res) => {
   try { res.json(await push.resumen()); } catch (e) { res.status(500).json({ error: e.message }); }
 });
@@ -2488,7 +2505,7 @@ router.get('/api/links-clics', requireAdminOLectura, (req, res) => res.json(stor
 router.get('/api/encuesta-emprendedor', requireAdminOLectura, (req, res) => {
   const filas = store.getEncuestasEmprendedor();
   if (req.query.formato === 'csv') {
-    const cols = ['fecha', 'nombre', 'email', 'telefono', 'alcaldia', 'cumple', 'edad', 'negocio', 'tipoNegocio', 'comoCalcula', 'dificultades', 'pagaria', 'talleres', 'tallerOtro', 'horarios', 'comoNosConocio'];
+    const cols = ['fecha', 'nombre', 'email', 'telefono', 'alcaldia', 'cumple', 'edad', 'negocio', 'tipoNegocio', 'comoCalcula', 'dificultades', 'pagaria', 'talleres', 'tallerOtro', 'horarios', 'comoNosConocio', 'recetaDeseada', 'frenos', 'frenoOtro'];
     const q = (v) => `"${String(Array.isArray(v) ? v.join(' | ') : (v ?? '')).replace(/"/g, '""')}"`;
     res.type('text/csv').set('Content-Disposition', 'attachment; filename="encuesta-emprendedor.csv"');
     return res.send('\ufeff' + [cols.join(','), ...filas.map((f) => cols.map((c) => q(f[c])).join(','))].join('\n'));
@@ -2498,7 +2515,7 @@ router.get('/api/encuesta-emprendedor', requireAdminOLectura, (req, res) => {
     filas.forEach((f) => [].concat(f[campo] || []).forEach((v) => { if (v) m[v] = (m[v] || 0) + 1; }));
     return Object.entries(m).sort((x, y) => y[1] - x[1]);
   };
-  res.json({ total: filas.length, conteos: { negocio: contar('negocio'), comoCalcula: contar('comoCalcula'), dificultades: contar('dificultades'), pagaria: contar('pagaria'), talleres: contar('talleres'), horarios: contar('horarios'), edad: contar('edad'), comoNosConocio: contar('comoNosConocio') }, filas });
+  res.json({ total: filas.length, conteos: { negocio: contar('negocio'), comoCalcula: contar('comoCalcula'), dificultades: contar('dificultades'), pagaria: contar('pagaria'), talleres: contar('talleres'), horarios: contar('horarios'), edad: contar('edad'), comoNosConocio: contar('comoNosConocio'), frenos: contar('frenos') }, filas });
 });
 
 router.get('/api/clientes/lista', requireAdmin, async (req, res) => {
@@ -2513,8 +2530,8 @@ router.get('/api/clientes/lista', requireAdmin, async (req, res) => {
   const r = store.getClientes360(filtros);
   if (req.query.formato === 'csv') {
     const esc = (v) => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
-    const filas = [['nombre', 'email', 'telefono', 'alcaldia', 'para_que_cocina', 'cumple', 'gastado', 'compras', 'talleres']]
-      .concat(r.lista.map((c) => [c.nombre, c.email, c.telefono, c.alcaldia, c.motivo, c.cumple, c.gastado, c.compras, c.talleres]));
+    const filas = [['nombre', 'email', 'telefono', 'alcaldia', 'para_que_cocina', 'cumple', 'gastado', 'compras', 'talleres', 'encuesta', 'negocio', 'taller_interes', 'horario_sede']]
+      .concat(r.lista.map((c) => [c.nombre, c.email, c.telefono, c.alcaldia, c.motivo, c.cumple, c.gastado, c.compras, c.talleres, c.encuesta ? 'sí' : 'no', c.negocio, c.tallerInteres, c.horarioSede]));
     res.set('Content-Type', 'text/csv; charset=utf-8');
     res.set('Content-Disposition', 'attachment; filename="clientes.csv"');
     return res.send('\ufeff' + filas.map((f) => f.map(esc).join(',')).join('\n'));

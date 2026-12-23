@@ -54,7 +54,14 @@ button:disabled{opacity:.6}.err{color:#b3261e;font-weight:600;min-height:1.2em}
 <div class="q"><b>6. ¿Qué horario y sede te acomodan? <small>(los que quieras)</small></b><div class="opc">
 <label><input type=checkbox name=horarios value="semana manana"> Entre semana mañana</label><label><input type=checkbox name=horarios value="semana tarde"> Entre semana tarde</label><label><input type=checkbox name=horarios value="fin de semana"> Fin de semana</label><label><input type=checkbox name=horarios value="Nativitas"> Nativitas</label><label><input type=checkbox name=horarios value="Division"> División del Norte</label><label><input type=checkbox name=horarios value="en linea"> En línea</label></div></div>
 
-<div class="q"><b>7. Cuéntanos de ti</b>
+<div class="q"><b>7. ¿Qué receta o taller te gustaría que diéramos? <small>(opcional)</small></b>
+<input type=text id=recetaDeseada maxlength=160 placeholder="Por ejemplo: roles de canela, pastel de tres leches…"></div>
+
+<div class="q"><b>8. ¿Qué te ha detenido para tomar un taller? <small>(opcional, los que quieras)</small></b><div class="opc">
+<label><input type=checkbox name=frenos value="horario"> El horario</label><label><input type=checkbox name=frenos value="distancia"> La distancia</label><label><input type=checkbox name=frenos value="precio"> El precio</label><label><input type=checkbox name=frenos value="tema"> No encuentro el tema que busco</label><label><input type=checkbox name=frenos value="otro"> Otro</label></div>
+<input type=text id=frenoOtro maxlength=120 placeholder="¿Qué otra cosa?"></div>
+
+<div class="q"><b>9. Cuéntanos de ti</b>
 <input type=text id=nombre placeholder="Nombre" autocomplete="name">
 <div class="fila"><input type=tel id=whatsapp placeholder="WhatsApp (10 dígitos)" autocomplete="tel"><input type=email id=correo placeholder="Correo *" autocomplete="email"></div>
 <input type=text id=alcaldia list=alc placeholder="Alcaldía o municipio"><datalist id=alc></datalist>
@@ -89,7 +96,7 @@ button:disabled{opacity:.6}.err{color:#b3261e;font-weight:600;min-height:1.2em}
         var origen=null;try{origen=JSON.parse(localStorage.getItem('endulcora_origen')||'null')}catch(e){}
     var body={correo:correo,nombre:$('nombre').value,whatsapp:$('whatsapp').value,aceptaPromociones:$('promos').checked,ebookId:elegido,origen:origen,
       perfil:{alcaldia:$('alcaldia').value,cumpleDia:$('cumpleDia').value,cumpleMes:$('cumpleMes').value},
-      encuesta:{negocio:uno('negocio'),tipoNegocio:$('tipoNegocio').value,comoCalcula:uno('comoCalcula'),dificultades:varios('dificultades'),pagaria:uno('pagaria'),talleres:varios('talleres'),tallerOtro:$('tallerOtro').value,horarios:varios('horarios'),edad:uno('edad'),comoNosConocio:uno('comoNosConocio')}};
+      encuesta:{negocio:uno('negocio'),tipoNegocio:$('tipoNegocio').value,comoCalcula:uno('comoCalcula'),dificultades:varios('dificultades'),pagaria:uno('pagaria'),talleres:varios('talleres'),tallerOtro:$('tallerOtro').value,horarios:varios('horarios'),edad:uno('edad'),comoNosConocio:uno('comoNosConocio'),recetaDeseada:$('recetaDeseada').value,frenos:varios('frenos'),frenoOtro:$('frenoOtro').value}};
     var b=$('enviar');b.disabled=true;b.textContent='Enviando…';
     fetch('/api/encuesta',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})}).then(function(x){
       if(!x.ok)throw new Error(x.j.error||'No se pudo enviar.');

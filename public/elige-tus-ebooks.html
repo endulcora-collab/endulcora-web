@@ -671,7 +671,7 @@ function abrirPago(){
   }
   const titulos = PROMO.ebooks.filter(e => ELEGIDOS.has(e.id)).map(e => e.titulo);
   document.getElementById('resumenPago').innerHTML = `
-    <p class="font-600 text-vino">${n === 1 ? '1 eBook' : `${n} eBooks`} · $${pesos(totalPara(n))} <span class="font-400 text-carbon/45 line-through">$${pesos(normalPara([...ELEGIDOS]))}</span></p>
+    <p class="font-600 text-vino">${n === 1 ? '1 eBook' : `${n} eBooks`} · $${pesos(totalPara(n))} ${normalPara([...ELEGIDOS]) > totalPara(n) ? `<span class="font-400 text-carbon/45 line-through">$${pesos(normalPara([...ELEGIDOS]))}</span>` : ''}</p>
     <p class="mt-1 text-[12px] text-carbon/60">${titulos.map(t => escapeHtml(t)).join(' · ')}</p>`;
   document.getElementById('btnPagarTexto').textContent = `Pagar $${pesos(totalPara(n))} con Mercado Pago`;
   document.getElementById('errorPago').classList.add('hidden');
