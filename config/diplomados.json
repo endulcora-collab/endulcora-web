@@ -1,5 +1,5 @@
 {
-  "borrador": true,
+  "borrador": false,
   "apartado": 1000,
   "precios": [
     { "hasta": "2027-01-31", "precio": 14500, "mes": "enero" },
