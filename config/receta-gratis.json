@@ -1,0 +1,269 @@
+{
+ "_leeme": "Página «Lee gratis la receta» (/receta-gratis/:slug). Cada entrada es un ebook. paginas = PNG de la receta gratis en seed-archivos/receta-gratis/<slug>/ (se sirven con marca de agua, nunca públicas). bloqueadas = solo número y título: los ingredientes y pasos NUNCA van aquí. publicada:false = solo se ve con ?prueba=<clave de prueba>.",
+ "paginas": {
+  "velas-comestibles": {
+   "publicada": true,
+   "productoSlug": "velas-comestibles-paquete",
+   "productoId": 60,
+   "ebook": "Velas Comestibles",
+   "titulo": "Lee gratis la receta de la vela de chocolate semiamargo con naranja confitada",
+   "subtitulo": "La receta completa, con ingredientes, temperatura y pasos, del ebook Velas Comestibles de Chef Luis.",
+   "recetaGratis": "Vela de Chocolate Semiamargo con Naranja Confitada",
+   "foto": "/img/receta-gratis/velas-comestibles/portada-29.webp",
+   "paginas": [
+    "receta.png"
+   ],
+   "totalRecetas": 50,
+   "precioEbook": 150,
+   "precioPaquete": 500,
+   "tamanoPaquete": 5,
+   "bloqueadas": [
+    {
+     "n": 1,
+     "titulo": "Vela de Mantequilla de Ajo Rostizado y Romero Fresco",
+     "foto": "/img/receta-gratis/velas-comestibles/01.webp"
+    },
+    {
+     "n": 2,
+     "titulo": "Vela de Mantequilla a las Finas Hierbas (Tomillo, Orégano, Salvia)",
+     "foto": "/img/receta-gratis/velas-comestibles/02.webp"
+    },
+    {
+     "n": 3,
+     "titulo": "Vela de Mantequilla de Trufa Negra y Sal en Escamas",
+     "foto": "/img/receta-gratis/velas-comestibles/03.webp"
+    },
+    {
+     "n": 4,
+     "titulo": "Vela de Mantequilla de Tomate Deshidratado y Albahaca",
+     "foto": "/img/receta-gratis/velas-comestibles/04.webp"
+    },
+    {
+     "n": 5,
+     "titulo": "Vela de Mantequilla de Chile de Árbol, Limón y Sal de Mar",
+     "foto": "/img/receta-gratis/velas-comestibles/05.webp"
+    },
+    {
+     "n": 6,
+     "titulo": "Vela de Mantequilla de Cebolla Caramelizada al Balsámico",
+     "foto": "/img/receta-gratis/velas-comestibles/06.webp"
+    },
+    {
+     "n": 7,
+     "titulo": "Vela de Mantequilla de Cilantro, Jalapeño y Ralladura de Limón Verde",
+     "foto": "/img/receta-gratis/velas-comestibles/07.webp"
+    },
+    {
+     "n": 8,
+     "titulo": "Vela de Mantequilla de Pimienta Negra Quebrada y Parmesano",
+     "foto": "/img/receta-gratis/velas-comestibles/08.webp"
+    },
+    {
+     "n": 9,
+     "titulo": "Vela de Mantequilla de Tocino Ahumado y Miel de Maple",
+     "foto": "/img/receta-gratis/velas-comestibles/09.webp"
+    },
+    {
+     "n": 10,
+     "titulo": "Vela de Mantequilla de Queso Azul y Nuez Picada",
+     "foto": "/img/receta-gratis/velas-comestibles/10.webp"
+    },
+    {
+     "n": 11,
+     "titulo": "Vela de Mantequilla de Miso Blanco y Ajonjolí Tostado",
+     "foto": "/img/receta-gratis/velas-comestibles/11.webp"
+    },
+    {
+     "n": 12,
+     "titulo": "Vela de Mantequilla de Pimentón de la Vera (Dulce y Picante)",
+     "foto": "/img/receta-gratis/velas-comestibles/12.webp"
+    },
+    {
+     "n": 13,
+     "titulo": "Vela de Mantequilla de Chipotle, Piloncillo y un toque de Cacao",
+     "foto": "/img/receta-gratis/velas-comestibles/13.webp"
+    },
+    {
+     "n": 14,
+     "titulo": "Vela de Mantequilla de Sriracha y Miel de Abeja",
+     "foto": "/img/receta-gratis/velas-comestibles/14.webp"
+    },
+    {
+     "n": 15,
+     "titulo": "Vela de Mantequilla de Alga Nori y Sésamo Negro",
+     "foto": "/img/receta-gratis/velas-comestibles/15.webp"
+    },
+    {
+     "n": 16,
+     "titulo": "Vela de Tuétano Asado con Perejil y Alcaparras Fritas",
+     "foto": "/img/receta-gratis/velas-comestibles/16.webp"
+    },
+    {
+     "n": 17,
+     "titulo": "Vela de Tuétano con Costra de Chiles Secos (Pasilla y Guajillo)",
+     "foto": "/img/receta-gratis/velas-comestibles/17.webp"
+    },
+    {
+     "n": 18,
+     "titulo": "Vela de Grasa de Pato Confitado con Tomillo y Ajo",
+     "foto": "/img/receta-gratis/velas-comestibles/18.webp"
+    },
+    {
+     "n": 19,
+     "titulo": "Vela de Grasa de Pato a la Naranja (Estilo L'Orange)",
+     "foto": "/img/receta-gratis/velas-comestibles/19.webp"
+    },
+    {
+     "n": 20,
+     "titulo": "Vela de Sebo de Res (Tallow) con Ajo Confitado",
+     "foto": "/img/receta-gratis/velas-comestibles/20.webp"
+    },
+    {
+     "n": 21,
+     "titulo": "Vela de Sebo de Res con Habanero y Cebolla Morada",
+     "foto": "/img/receta-gratis/velas-comestibles/21.webp"
+    },
+    {
+     "n": 22,
+     "titulo": "Vela de Manteca de Cerdo Ibérico con Pimentón y Ajo",
+     "foto": "/img/receta-gratis/velas-comestibles/22.webp"
+    },
+    {
+     "n": 23,
+     "titulo": "Vela de Manteca de Cerdo con Especias de Chorizo",
+     "foto": "/img/receta-gratis/velas-comestibles/23.webp"
+    },
+    {
+     "n": 24,
+     "titulo": "Vela de Grasa de Wagyu con Sal Ahumada",
+     "foto": "/img/receta-gratis/velas-comestibles/24.webp"
+    },
+    {
+     "n": 25,
+     "titulo": "Vela de Sebo con Chimichurri Clásico Argentino",
+     "foto": "/img/receta-gratis/velas-comestibles/25.webp"
+    },
+    {
+     "n": 26,
+     "titulo": "Vela de Chocolate Blanco y Vainilla de Papantla",
+     "foto": "/img/receta-gratis/velas-comestibles/26.webp"
+    },
+    {
+     "n": 27,
+     "titulo": "Vela de Manteca de Cacao con Té Matcha y Miel",
+     "foto": "/img/receta-gratis/velas-comestibles/27.webp"
+    },
+    {
+     "n": 28,
+     "titulo": "Vela de Mantequilla Dulce de Canela y Azúcar Mascabado",
+     "foto": "/img/receta-gratis/velas-comestibles/28.webp"
+    },
+    {
+     "n": 30,
+     "titulo": "Vela de Chocolate Blanco con Polvo de Frambuesa Liofilizada",
+     "foto": "/img/receta-gratis/velas-comestibles/30.webp"
+    },
+    {
+     "n": 31,
+     "titulo": "Vela de Praliné de Avellana y Manteca de Cacao",
+     "foto": "/img/receta-gratis/velas-comestibles/31.webp"
+    },
+    {
+     "n": 32,
+     "titulo": "Vela de Mantequilla con Reducción de Higo",
+     "foto": "/img/receta-gratis/velas-comestibles/32.webp"
+    },
+    {
+     "n": 33,
+     "titulo": "Vela de Ganache Firme de Cacao y Caramelo Salado",
+     "foto": "/img/receta-gratis/velas-comestibles/33.webp"
+    },
+    {
+     "n": 34,
+     "titulo": "Vela de Chocolate Rubí con Pétalos de Rosa Comestibles",
+     "foto": "/img/receta-gratis/velas-comestibles/34.webp"
+    },
+    {
+     "n": 35,
+     "titulo": "Vela de Nuez Moscada, Clavo y Jengibre (Estilo Gingerbread)",
+     "foto": "/img/receta-gratis/velas-comestibles/35.webp"
+    },
+    {
+     "n": 36,
+     "titulo": "Vela de Manteca de Cacao con Cardamomo y Pistache",
+     "foto": "/img/receta-gratis/velas-comestibles/36.webp"
+    },
+    {
+     "n": 37,
+     "titulo": "Vela de Chocolate con Leche y Trozos de Galleta Amaretto",
+     "foto": "/img/receta-gratis/velas-comestibles/37.webp"
+    },
+    {
+     "n": 38,
+     "titulo": "Vela de Mantequilla con Crema de Cacahuate y Sal de Mar",
+     "foto": "/img/receta-gratis/velas-comestibles/38.webp"
+    },
+    {
+     "n": 39,
+     "titulo": "Vela de Manteca de Cacao Sabor Café de Olla (Canela y Piloncillo)",
+     "foto": "/img/receta-gratis/velas-comestibles/39.webp"
+    },
+    {
+     "n": 40,
+     "titulo": "Vela de Chocolate Blanco con Coco Tostado y Almendra",
+     "foto": "/img/receta-gratis/velas-comestibles/40.webp"
+    },
+    {
+     "n": 41,
+     "titulo": "Vela de Aceite de Coco con Curry Amarillo y Lemongrass",
+     "foto": "/img/receta-gratis/velas-comestibles/41.webp"
+    },
+    {
+     "n": 42,
+     "titulo": "Vela de Margarina Vegana de Ajo y Cebollín",
+     "foto": "/img/receta-gratis/velas-comestibles/42.webp"
+    },
+    {
+     "n": 43,
+     "titulo": "Vela de Aceite de Coco con Cúrcuma, Jengibre y Pimienta Negra",
+     "foto": "/img/receta-gratis/velas-comestibles/43.webp"
+    },
+    {
+     "n": 44,
+     "titulo": "Vela de Manteca de Cacao con Lavanda y Miel de Agave",
+     "foto": "/img/receta-gratis/velas-comestibles/44.webp"
+    },
+    {
+     "n": 45,
+     "titulo": "Vela de Aceite de Coco Refinado con Eneldo y Limón Eureka",
+     "foto": "/img/receta-gratis/velas-comestibles/45.webp"
+    },
+    {
+     "n": 46,
+     "titulo": "Vela de Manteca Vegetal Sabor Mantequilla con Za'atar",
+     "foto": "/img/receta-gratis/velas-comestibles/46.webp"
+    },
+    {
+     "n": 47,
+     "titulo": "Vela de Manteca de Anacardo (Nuez de la India) y Cilantro",
+     "foto": "/img/receta-gratis/velas-comestibles/47.webp"
+    },
+    {
+     "n": 48,
+     "titulo": "Vela de Aceite de Coco con Jengibre Fresco y Chile Serrano",
+     "foto": "/img/receta-gratis/velas-comestibles/48.webp"
+    },
+    {
+     "n": 49,
+     "titulo": "Vela Vegana de Semillas de Calabaza (Pepián)",
+     "foto": "/img/receta-gratis/velas-comestibles/49.webp"
+    },
+    {
+     "n": 50,
+     "titulo": "Vela Vegana Estilo Ghee con Especias Chai",
+     "foto": "/img/receta-gratis/velas-comestibles/50.webp"
+    }
+   ]
+  }
+ }
+}

@@ -4889,6 +4889,46 @@ module.exports = {
     save(data);
     return item;
   },
+  // Página «Lee gratis la receta» (src/recetaGratis.js, 25 dic 2026).
+  addLeadRecetaGratis(lead) {
+    const data = load();
+    if (!Array.isArray(data.leadsRecetaGratis)) data.leadsRecetaGratis = [];
+    const id = data.leadsRecetaGratis.reduce((m, l) => Math.max(m, l.id || 0), 0) + 1;
+    const item = { id, ...lead, creadoEn: new Date().toISOString() };
+    data.leadsRecetaGratis.push(item);
+    save();
+    return item;
+  },
+  deleteLeadRecetaGratis(id) {
+    const data = load();
+    const antes = (data.leadsRecetaGratis || []).length;
+    data.leadsRecetaGratis = (data.leadsRecetaGratis || []).filter((l) => l.id !== Number(id));
+    if (data.leadsRecetaGratis.length === antes) return false;
+    save();
+    return true;
+  },
+  getLeadsRecetaGratis() {
+    return load().leadsRecetaGratis || [];
+  },
+  updateLeadRecetaGratis(id, patch) {
+    const l = (load().leadsRecetaGratis || []).find((x) => x.id === Number(id));
+    if (!l) return null;
+    Object.assign(l, patch);
+    save();
+    return l;
+  },
+  contarEventoRecetaGratis(slug, evento) {
+    const data = load();
+    if (!data.eventosRecetaGratis || typeof data.eventosRecetaGratis !== 'object') data.eventosRecetaGratis = {};
+    const dia = new Date(Date.now() - 6 * 3600 * 1000).toISOString().slice(0, 10);
+    const k = `${slug}|${dia}|${evento}`;
+    data.eventosRecetaGratis[k] = (data.eventosRecetaGratis[k] || 0) + 1;
+    save();
+  },
+  getEventosRecetaGratis() {
+    return load().eventosRecetaGratis || {};
+  },
+
   addRegistroClaseGratis({ nombre, whatsapp, correo, fecha, horario, yaTomoTaller, interesTemas, esDeMexico, estado, pais, aceptaAvisoPrivacidad }) {
     const data = load();
     const fechaTrim = String(fecha || '').trim();

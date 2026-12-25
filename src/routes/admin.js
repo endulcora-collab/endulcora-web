@@ -168,6 +168,9 @@ router.delete('/api/media/:id', requireAdmin, (req, res) => {
 const push = require('../push');
 // Solo lectura (23 dic 2026): tamaño y huella SHA-256 del archivo que sirve
 // cada eBook, para comprobar reemplazos sin bajar el PDF. No da links.
+router.get('/api/receta-gratis', requireAdminOLectura, (req, res) => res.json(require('../recetaGratis').resumen()));
+router.delete('/api/receta-gratis/leads/:id', requireAdmin, (req, res) => res.json({ ok: store.deleteLeadRecetaGratis(req.params.id) }));
+
 router.get('/api/ebooks-huellas', requireAdminOLectura, (req, res) => {
   const filas = (store.getProducts ? store.getProducts() : store.getData().products || [])
     .filter((p) => p.archivo && /\.pdf$/i.test(p.archivo))

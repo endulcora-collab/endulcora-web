@@ -1106,6 +1106,7 @@ async function cargarBibliotecaEbooks(){
 let APARTADOS_PORTAL = [];
 let EBOOK_MENSUAL = { mensual:false };
 async function desbloquearEbook(e){
+  if(EBOOK_MENSUAL.enPrueba){ alert('Tu eBook del mes se abre con tu primer pago, al terminar tus 7 días gratis.'); return; }
   if(!EBOOK_MENSUAL.puedeDesbloquear){ alert('Ya desbloqueaste tu eBook de este mes. El próximo mes podrás elegir otro.'); return; }
   if(!confirm('¿Desbloquear «' + e.titulo + '» como tu eBook de este mes? Solo puedes elegir uno al mes.')) return;
   const r = await fetch('/api/membresia/ebooks/' + e.id + '/desbloquear', { method:'POST' });
@@ -1137,7 +1138,7 @@ function pintarBibliotecaEbooks(){
     crearCoverflow(el, g.items, {
       ancho: 150, alto: 300, proporcion: 4/3,
       portada: e => e.imagen ? `<img src="${escapeHtml(e.imagen)}" alt="${escapeHtml(e.titulo || '')}" loading="lazy">` : `<div class="grid h-full place-items-center p-3 text-center font-titulo text-sm text-crema">${escapeHtml(e.titulo)}</div>`,
-      titulo: e => `<p class="font-titulo text-base text-crema">${escapeHtml(e.titulo)}</p><p class="mt-0.5 font-ui text-[10px] uppercase tracking-widest text-crema/50">${e.totalPaginas} páginas · ${e.desbloqueado ? 'toca para leer' : (EBOOK_MENSUAL.puedeDesbloquear ? '🔒 toca para desbloquearlo este mes' : '🔒 se desbloquea con un mes más')}</p>`,
+      titulo: e => `<p class="font-titulo text-base text-crema">${escapeHtml(e.titulo)}</p><p class="mt-0.5 font-ui text-[10px] uppercase tracking-widest text-crema/50">${e.totalPaginas} páginas · ${e.desbloqueado ? 'toca para leer' : (EBOOK_MENSUAL.enPrueba ? '🔒 se abre con tu primer pago' : EBOOK_MENSUAL.puedeDesbloquear ? '🔒 toca para desbloquearlo este mes' : '🔒 se desbloquea con un mes más')}</p>`,
       abrir: e => e.desbloqueado ? abrirLectorEbook(e.id) : desbloquearEbook(e),
     });
   });
