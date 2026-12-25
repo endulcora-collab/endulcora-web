@@ -102,25 +102,43 @@ async function revisarMorosos(ahora = new Date()) {
   return suspendidos;
 }
 
-// Una sola vez: regresa el acceso a quien se suspendio aunque Mercado Pago
-// si tenia un cobro aprobado de su suscripcion en los 30 dias previos. Como
-// su suscripcion ya se cancelo, queda con acceso hasta 30 dias despues de
-// ese cobro (sin domiciliar) y puede volver a domiciliar a $100, no a $200.
+// Suspension equivocada: Mercado Pago tenia un cobro aprobado que todavia
+// cubria el periodo (30 dias + 5 de gracia) el dia en que se suspendio.
+// Devuelve la fecha (ms) de ese cobro, o null si la suspension fue correcta.
+function cobroQueCubria(usuario, cobros) {
+  const susp = new Date(usuario.membresiaSuspendidaEn || '').getTime();
+  if (Number.isNaN(susp)) return null;
+  const ultimo = Math.max(0, ...(cobros || []).filter((c) => c.estado === 'aprobado').map((c) => new Date(c.fecha).getTime()).filter((t) => !Number.isNaN(t)));
+  if (!ultimo) return null;
+  return susp <= ultimo + (diasPeriodo(usuario) + DIAS_GRACIA) * DIA_MS ? ultimo : null;
+}
+
+// Regresa el acceso a quien se suspendio aunque si habia pagado.
+// 25 dic 2026: tambien revisa las cuentas en "cancelada". Al suspender se
+// cancelaba la suscripcion en Mercado Pago, su webhook las pasaba a
+// "cancelada" y esta reparacion (que solo veia "suspendida") no las
+// encontraba: asi se quedaron fuera 20 personas del corte del 21 nov.
+// Si el cobro todavia cubre hoy, el acceso dura hasta 30 dias despues del
+// cobro; si ya no, se le dan 30 dias desde hoy como reposicion. Sin cobro
+// nuevo y sin reingreso: puede volver a domiciliar a su precio normal.
+// Se hace una sola vez por cuenta (marca membresiaSuspensionErronea).
 async function repararSuspendidosPorError(ahora = new Date()) {
   const { cobrosDePreapprovalEnMercadoPago } = require('./routes/membresia');
   const reparados = [];
   for (const u of store.getUsers()) {
-    if (!u.membresiaMorosa || u.membresiaEstado !== 'suspendida' || !u.membresiaPreapprovalId) continue;
+    if (u.membresiaSuspensionErronea || !u.membresiaSuspendidaEn || !u.membresiaPreapprovalId) continue;
+    if (u.membresiaEstado !== 'suspendida' && u.membresiaEstado !== 'cancelada') continue;
     const cobros = await cobrosDePreapprovalEnMercadoPago(u.membresiaPreapprovalId);
     if (!cobros) continue;
-    const ultimo = Math.max(0, ...cobros.filter((c) => c.estado === 'aprobado').map((c) => new Date(c.fecha).getTime()).filter((t) => !Number.isNaN(t)));
-    if (!ultimo || ahora.getTime() > ultimo + diasPeriodo(u) * DIA_MS) continue;
-    regalo.activarMesPagado(store.getUserById(u.id), { origen: 'pago-recuperado', ahora: new Date(ultimo) });
-    store.updateUser(u.id, { membresiaMorosa: false, correoSuspensionEnviado: false, membresiaSuspendidaEn: '', membresiaSuspensionErronea: u.membresiaSuspendidaEn || new Date().toISOString(), membresiaRestauradaEn: ahora.toISOString() });
+    const ultimo = cobroQueCubria(u, cobros);
+    if (!ultimo) continue;
+    const desde = ahora.getTime() <= ultimo + diasPeriodo(u) * DIA_MS ? new Date(ultimo) : ahora;
+    regalo.activarMesPagado(store.getUserById(u.id), { origen: 'pago-recuperado', ahora: desde });
+    store.updateUser(u.id, { membresiaMorosa: false, correoSuspensionEnviado: false, membresiaSuspendidaEn: '', membresiaSuspensionErronea: u.membresiaSuspendidaEn, membresiaRestauradaEn: ahora.toISOString() });
     reparados.push(u.email);
     console.warn(`[membresia] Acceso regresado (si habia pagado): ${u.email}`);
   }
   return reparados;
 }
 
-module.exports = { repararSuspendidosPorError, revisarMorosos, estaMoroso, DIAS_GRACIA };
+module.exports = { cobroQueCubria, repararSuspendidosPorError, revisarMorosos, estaMoroso, DIAS_GRACIA };
