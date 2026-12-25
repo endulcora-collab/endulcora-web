@@ -2,7 +2,7 @@
  "_leeme": "Página «Lee gratis la receta» (/receta-gratis/:slug). Cada entrada es un ebook. paginas = PNG de la receta gratis en seed-archivos/receta-gratis/<slug>/ (se sirven con marca de agua, nunca públicas). bloqueadas = solo número y título: los ingredientes y pasos NUNCA van aquí. publicada:false = solo se ve con ?prueba=<clave de prueba>.",
  "paginas": {
   "velas-comestibles": {
-   "publicada": false,
+   "publicada": true,
    "productoSlug": "velas-comestibles-paquete",
    "productoId": 60,
    "ebook": "Velas Comestibles",

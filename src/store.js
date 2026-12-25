@@ -4899,6 +4899,14 @@ module.exports = {
     save();
     return item;
   },
+  deleteLeadRecetaGratis(id) {
+    const data = load();
+    const antes = (data.leadsRecetaGratis || []).length;
+    data.leadsRecetaGratis = (data.leadsRecetaGratis || []).filter((l) => l.id !== Number(id));
+    if (data.leadsRecetaGratis.length === antes) return false;
+    save();
+    return true;
+  },
   getLeadsRecetaGratis() {
     return load().leadsRecetaGratis || [];
   },
