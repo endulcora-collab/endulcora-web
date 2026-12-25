@@ -234,6 +234,14 @@ app.use('/api/clases-grabadas', require('./src/routes/clasesGrabadas'));
 app.get('/clases-grabadas', (req, res) => res.sendFile(path.join(__dirname, 'public', 'clases-grabadas.html')));
 app.get('/clases-grabadas/:slug', (req, res) => res.sendFile(path.join(__dirname, 'public', 'clase-grabada.html')));
 app.use('/api/membresia', membresiaRoutes);
+// Página «Lee gratis la receta» (src/recetaGratis.js). Sin publicar solo se
+// ve con ?prueba=<RECETA_GRATIS_PRUEBA>.
+app.use('/api/receta-gratis', rateLimit({ windowMs: 10 * 60 * 1000, max: 120, standardHeaders: true, legacyHeaders: false }), require('./src/recetaGratis').router);
+app.get('/receta-gratis/:slug', (req, res) => {
+  if (!require('./src/recetaGratis').pagina(req.params.slug, req.query.prueba)) return res.status(404).sendFile(path.join(__dirname, 'public', '404.html'), (e) => e && res.end());
+  res.set('X-Robots-Tag', 'noindex');
+  res.sendFile(path.join(__dirname, 'public', 'receta-gratis.html'));
+});
 // App de Endulcora: notificaciones push (src/push.js).
 const push = require('./src/push');
 const rastreoCorreo = require('./src/rastreoCorreo');

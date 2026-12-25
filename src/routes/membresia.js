@@ -807,7 +807,11 @@ async function paginasDeProducto(producto) {
 // todos empiezan de cero. Se guarda en usuario.ebooksDesbloqueados [{id, mes}].
 const INICIO_EBOOK_MENSUAL = Date.parse('2027-01-01T06:00:00Z');
 function mesCDMX(t = Date.now()) { return new Date(t - 6 * 3600 * 1000).toISOString().slice(0, 7); }
+// Durante los 7 días gratis no se abre ningún eBook: se abre con el primer
+// pago, para que nadie lea el eBook y cancele (25 dic 2026, página «Lee
+// gratis la receta»). En la prueba sí usa la app, la calculadora y clases.
 function estadoDesbloqueo(usuario, ahora = Date.now()) {
+  if (usuario && regalo.regaloActivo(usuario, new Date(ahora))) return { mensual: true, ids: new Set(), puede: false, enPrueba: true };
   if (ahora < INICIO_EBOOK_MENSUAL || !usuario) return { mensual: false, ids: null, puede: false };
   const lista = Array.isArray(usuario.ebooksDesbloqueados) ? usuario.ebooksDesbloqueados : [];
   return { mensual: true, ids: new Set(lista.map((x) => Number(x.id))), puede: !lista.some((x) => x.mes === mesCDMX(ahora)) };
@@ -835,7 +839,7 @@ router.get('/ebooks', async (req, res) => {
     }))
   );
   const visibles = lista.filter((l) => l.totalPaginas > 0);
-  if (req.query.v === '2') return res.json({ mensual: est.mensual, puedeDesbloquear: est.puede, ebooks: visibles });
+  if (req.query.v === '2') return res.json({ mensual: est.mensual, enPrueba: !!est.enPrueba, puedeDesbloquear: est.puede, ebooks: visibles });
   res.json(visibles);
 });
 
@@ -847,6 +851,7 @@ router.post('/ebooks/:id/desbloquear', (req, res) => {
   const id = Number(req.params.id);
   if (!productosLegiblesMembresia().some((p) => p.id === id)) return res.status(404).json({ error: 'Ese eBook no está disponible.' });
   if (est.ids.has(id)) return res.json({ ok: true });
+  if (est.enPrueba) return res.status(409).json({ error: 'Tu eBook del mes se abre con tu primer pago, al terminar tus 7 días gratis.' });
   if (!est.puede) return res.status(409).json({ error: 'Ya desbloqueaste tu eBook de este mes. El próximo mes podrás elegir otro.' });
   const lista = Array.isArray(usuario.ebooksDesbloqueados) ? usuario.ebooksDesbloqueados : [];
   store.updateUser(usuario.id, { ebooksDesbloqueados: [...lista, { id, mes: mesCDMX(), fecha: new Date().toISOString() }] });

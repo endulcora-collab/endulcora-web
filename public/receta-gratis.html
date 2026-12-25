@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lee gratis la receta · Endulcora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--vino:#4E1454;--amarillo:#F6C744;--tinta:#2a1a2e;--suave:#F7F2F9;--verde:#128C4B}
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,Arial,sans-serif;color:var(--tinta);background:#fff}
+.w{max-width:520px;margin:0 auto;padding:18px}
+.hero img{width:100%;height:300px;object-fit:cover;display:block}
+@media(min-width:560px){.hero img{height:380px;max-width:520px;margin:0 auto;border-radius:0 0 22px 22px}}
+.tag{display:inline-block;background:var(--amarillo);color:var(--vino);font-weight:800;font-size:12px;padding:4px 10px;border-radius:99px;letter-spacing:.05em}
+h1{font-size:26px;line-height:1.15;margin:10px 0;color:var(--vino)}
+h2{font-size:21px;line-height:1.2;margin:6px 0;color:var(--vino)}
+p{margin:6px 0;line-height:1.5}
+label{display:block;font-size:13px;font-weight:600;margin-top:8px}
+input[type=text],input[type=tel],input[type=email]{width:100%;padding:14px;margin:4px 0;border:1.5px solid #d9c9df;border-radius:12px;font-size:16px;font-family:inherit}
+.check{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:10px 0}
+.check input{width:20px;height:20px;margin-top:2px;flex:none}
+.b{display:block;width:100%;text-align:center;background:var(--vino);color:#fff;font-weight:800;padding:15px;border-radius:99px;text-decoration:none;margin:10px 0;letter-spacing:.04em;border:0;font-size:15px;font-family:inherit;cursor:pointer}
+.b.y{background:var(--amarillo);color:var(--vino)}
+.b.wa{background:#fff;color:var(--verde);border:2px solid #25D366}
+.b:disabled{opacity:.6}
+.s{font-size:12px;color:#6b5b70}
+.err{color:#b3261e;font-size:14px;min-height:1em}
+.ok{background:#EAF7EE;border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.visor{background:#2a1a2e;border-radius:18px;padding:10px;position:relative}
+.hoja{background:#fff;border-radius:10px;overflow:hidden;min-height:200px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.hoja img{width:100%;display:block;pointer-events:none}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;color:#fff;font-size:14px}
+.nav button{background:var(--amarillo);color:var(--vino);border:0;border-radius:99px;padding:12px 18px;font-weight:800;font-family:inherit;font-size:14px}
+.nav button:disabled{opacity:.35}
+.candado{padding:16px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.c{border-radius:14px;overflow:hidden;background:var(--suave)}
+.c img{width:100%;height:120px;object-fit:cover;display:block}
+.t{font-size:13px;font-weight:700;padding:8px 8px 4px;line-height:1.25}
+.tap{padding:0 8px 8px}
+.tap i{display:block;height:7px;border-radius:4px;background:#ddd0e2;margin:5px 0;filter:blur(1px)}
+.tap i:nth-child(2){width:80%}.tap i:nth-child(3){width:60%}
+.lk{font-size:12px;padding:0 8px 8px;color:var(--vino);font-weight:600}
+.mas{display:none}
+.o{border:2px solid var(--vino);border-radius:16px;padding:16px;margin:14px 0;background:#fff}
+.o h3{margin:0 0 4px;color:var(--vino)}
+.pz{font-size:30px;font-weight:800;color:var(--vino)}
+.oculto{display:none}
+</style>
+</head>
+<body>
+<main id="app">
+  <section id="paso1">
+    <div class="hero"><img id="foto" alt=""></div>
+    <div class="w">
+      <span class="tag">RECETA GRATIS</span>
+      <h1 id="titulo">Lee gratis la receta</h1>
+      <p id="subtitulo"></p>
+      <form id="form" novalidate>
+        <label for="nombre">Tu nombre</label>
+        <input id="nombre" type="text" autocomplete="given-name" required>
+        <label for="whatsapp">Tu WhatsApp (10 dígitos)</label>
+        <input id="whatsapp" type="tel" inputmode="numeric" autocomplete="tel" required>
+        <label for="correo">Tu correo (opcional)</label>
+        <input id="correo" type="email" autocomplete="email">
+        <div class="check"><input id="aviso" type="checkbox"><label for="aviso" style="margin:0;font-weight:400">Acepto que Endulcora me escriba por WhatsApp con recetas y promociones (puedo pedir que paren cuando quiera) y el <a href="/aviso-privacidad" target="_blank">aviso de privacidad</a>.</label></div>
+        <p class="err" id="err1"></p>
+        <button class="b" id="enviar" type="submit">LEER MI RECETA GRATIS</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="paso2" class="oculto">
+    <div class="w">
+      <div class="ok">✅ <b>¡Listo, <span id="saludo"></span>!</b> Aquí está tu receta. Pasa la hoja para ver el resto del ebook.</div>
+      <div class="visor">
+        <div class="hoja" id="hoja"></div>
+        <div class="nav"><button id="ant" type="button">‹ Anterior</button><span id="contador"></span><button id="sig" type="button">Siguiente ›</button></div>
+      </div>
+      <a class="b wa" id="waReceta" target="_blank" rel="noopener">MÁNDAMELA A MI WHATSAPP</a>
+      <p class="s" style="text-align:center">Te abre WhatsApp con el mensaje listo: solo dale enviar.</p>
+    </div>
+  </section>
+
+  <section id="paso3" class="oculto">
+    <div class="w">
+      <h2 id="tituloElegir">Elige cómo abrir las demás recetas</h2>
+      <div class="o">
+        <h3>Quiero el ebook</h3>
+        <div class="pz" id="precioEbook"></div>
+        <p id="textoEbook"></p>
+        <label for="correoCompra">Tu correo (ahí te llega el PDF)</label>
+        <input id="correoCompra" type="email" autocomplete="email">
+        <p class="err" id="err3"></p>
+        <button class="b" id="comprar" type="button">PAGAR CON TARJETA</button>
+        <a class="b wa" id="waPago" target="_blank" rel="noopener">PAGAR POR TRANSFERENCIA (WHATSAPP)</a>
+        <p id="textoPaquete" style="margin-top:12px"></p>
+        <a class="b y" id="paquete">ARMAR MI PAQUETE DE 5</a>
+      </div>
+      <div class="o">
+        <h3>Hazme miembro</h3>
+        <div class="pz">7 días gratis</div>
+        <p>Después desde $100 al mes. Con tu primer pago eliges <b id="ebookMiembro"></b> como tu ebook del mes y lo lees en la app. Además: revista mensual, calculadora de costos y clases.</p>
+        <a class="b" id="miembro">EMPEZAR MIS 7 DÍAS GRATIS</a>
+        <a class="b wa" id="waMiembro" target="_blank" rel="noopener">QUIERO SER MIEMBRO (WHATSAPP)</a>
+      </div>
+      <p class="s" style="text-align:center">¿Dudas? Escríbenos al 55 7593 3916</p>
+    </div>
+  </section>
+</main>
+<script>
+(function(){
+  const slug = location.pathname.split('/').filter(Boolean)[1] || '';
+  const q = new URLSearchParams(location.search);
+  const prueba = q.get('prueba') || '';
+  const qp = prueba ? 'prueba=' + encodeURIComponent(prueba) : '';
+  const api = (p, extra) => '/api/receta-gratis/' + encodeURIComponent(slug) + p + '?' + [qp, extra].filter(Boolean).join('&');
+  const $ = (id) => document.getElementById(id);
+  const LS = 'rg_' + slug;
+  let D = null, token = null, nombre = '', hoja = 1;
+
+  const evento = (ev) => fetch(api('/evento'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ evento: ev, t: token }) }).catch(() => {});
+  const precio = (n) => '$' + Number(n).toLocaleString('es-MX');
+  const txt = (el, s) => { el.textContent = s; };
+
+  function pintarCandado() {
+    const div = document.createElement('div');
+    div.className = 'candado';
+    const h = document.createElement('h2'); h.textContent = 'Así sigue el ebook'; div.appendChild(h);
+    const p = document.createElement('p'); p.textContent = (D.totalRecetas - 1) + ' recetas más con costos y cómo venderlas. Se abren al comprar.'; div.appendChild(p);
+    const g = document.createElement('div'); g.className = 'g';
+    D.bloqueadas.forEach((b, i) => {
+      const c = document.createElement('div'); c.className = 'c' + (i >= 8 ? ' mas' : '');
+      const im = document.createElement('img'); im.loading = 'lazy'; im.alt = ''; im.src = b.foto; c.appendChild(im);
+      const t = document.createElement('div'); t.className = 't'; t.textContent = String(b.n).padStart(2, '0') + ' · ' + b.titulo; c.appendChild(t);
+      const tap = document.createElement('div'); tap.className = 'tap'; tap.innerHTML = '<i></i><i></i><i></i>'; c.appendChild(tap);
+      const lk = document.createElement('div'); lk.className = 'lk'; lk.textContent = '🔒 Receta con candado'; c.appendChild(lk);
+      g.appendChild(c);
+    });
+    div.appendChild(g);
+    if (D.bloqueadas.length > 8) {
+      const ver = document.createElement('button'); ver.type = 'button'; ver.className = 'b wa'; ver.textContent = 'VER LAS ' + D.bloqueadas.length + ' RECETAS';
+      ver.onclick = () => { g.querySelectorAll('.mas').forEach((x) => { x.style.display = 'block'; }); ver.remove(); };
+      div.appendChild(ver);
+    }
+    const ir = document.createElement('a'); ir.className = 'b'; ir.href = '#paso3'; ir.textContent = 'QUIERO ABRIR TODAS LAS RECETAS'; div.appendChild(ir);
+    return div;
+  }
+
+  function mostrarHoja() {
+    const total = D.totalPaginas + 1;
+    const cont = $('hoja'); cont.innerHTML = '';
+    if (hoja <= D.totalPaginas) {
+      const im = document.createElement('img'); im.alt = 'Página ' + hoja + ' de la receta';
+      im.src = api('/pagina/' + hoja, 't=' + token);
+      im.addEventListener('contextmenu', (e) => e.preventDefault());
+      cont.appendChild(im);
+      $('paso3').classList.add('oculto');
+    } else {
+      cont.appendChild(pintarCandado());
+      $('paso3').classList.remove('oculto');
+      evento('candado');
+    }
+    if (hoja === 2) evento('pagina_2');
+    txt($('contador'), hoja + ' de ' + total);
+    $('ant').disabled = hoja === 1; $('sig').disabled = hoja === total;
+  }
+
+  function abrirVisor() {
+    $('paso1').classList.add('oculto');
+    $('paso2').classList.remove('oculto');
+    txt($('saludo'), nombre.split(' ')[0]);
+    const t = 't=' + token;
+    $('waReceta').href = api('/whatsapp/receta', t);
+    $('waPago').href = api('/whatsapp/pago', t);
+    $('waMiembro').href = api('/whatsapp/miembro', t);
+    hoja = 1; mostrarHoja();
+    window.scrollTo(0, 0);
+  }
+
+  $('ant').onclick = () => { if (hoja > 1) { hoja--; mostrarHoja(); } };
+  $('sig').onclick = () => { hoja++; mostrarHoja(); };
+
+  $('form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    txt($('err1'), '');
+    const body = { nombre: $('nombre').value, whatsapp: $('whatsapp').value, correo: $('correo').value, aceptaAviso: $('aviso').checked };
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach((k) => { if (q.get(k)) body[k] = q.get(k); });
+    $('enviar').disabled = true;
+    try {
+      const r = await fetch(api('/registro'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error || 'No se pudo. Intenta de nuevo.');
+      token = d.token; nombre = d.nombre;
+      if ($('correo').value) $('correoCompra').value = $('correo').value;
+      try { localStorage.setItem(LS, JSON.stringify({ token, nombre, correo: $('correo').value })); } catch (_) {}
+      if (typeof fbq === 'function') fbq('track', 'Lead', { content_category: 'receta-gratis', content_name: slug });
+      abrirVisor();
+    } catch (err) { txt($('err1'), err.message); }
+    $('enviar').disabled = false;
+  });
+
+  $('comprar').onclick = async () => {
+    txt($('err3'), '');
+    const email = $('correoCompra').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { txt($('err3'), 'Escribe tu correo: ahí te llega tu ebook.'); return; }
+    evento('clic_comprar');
+    $('comprar').disabled = true;
+    try {
+      const r = await fetch('/api/checkout/elige-ebooks', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ids: [D.productoId], email, whatsapp: $('whatsapp').value, campana: 'receta-gratis-' + slug }) });
+      const d = await r.json();
+      if (!r.ok || !d.url) throw new Error(d.error || 'No se pudo abrir el pago.');
+      location.href = d.url;
+    } catch (err) { txt($('err3'), err.message); $('comprar').disabled = false; }
+  };
+  $('paquete').onclick = () => evento('clic_paquete');
+  $('miembro').onclick = () => evento('clic_membresia');
+
+  fetch(api('')).then((r) => r.ok ? r.json() : Promise.reject()).then((d) => {
+    D = d;
+    $('foto').src = d.foto; txt($('titulo'), d.titulo); txt($('subtitulo'), d.subtitulo);
+    document.title = d.titulo + ' · Endulcora';
+    txt($('precioEbook'), precio(d.precioEbook));
+    txt($('textoEbook'), d.ebook + ' completo en PDF: las ' + d.totalRecetas + ' recetas. Pago único, te llega al momento.');
+    txt($('textoPaquete'), 'O llévatelo en un paquete: ' + d.tamanoPaquete + ' ebooks por ' + precio(d.precioPaquete) + '.');
+    txt($('ebookMiembro'), d.ebook);
+    $('paquete').href = '/elige-tus-ebooks?utm_source=receta-gratis&utm_campaign=' + encodeURIComponent(slug);
+    $('miembro').href = '/membresia?utm_source=receta-gratis&utm_campaign=' + encodeURIComponent(slug);
+    evento('visita');
+    try {
+      const g = JSON.parse(localStorage.getItem(LS) || 'null');
+      if (g && g.token) { token = g.token; nombre = g.nombre || ''; $('nombre').value = nombre; if (g.correo) $('correoCompra').value = g.correo; abrirVisor(); }
+    } catch (_) {}
+  }).catch(() => { document.body.innerHTML = '<div class="w"><h1>Esta página no está disponible</h1><p><a href="/">Ir a Endulcora</a></p></div>'; });
+})();
+</script>
+</body>
+</html>
