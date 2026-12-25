@@ -3,21 +3,26 @@
  "paginas": {
   "velas-comestibles": {
    "publicada": false,
-   "productoSlug": "velas-comestibles-paquete", "productoId": 60,
+   "productoSlug": "velas-comestibles-paquete",
+   "productoId": 60,
    "ebook": "Velas Comestibles",
-   "titulo": "Lee gratis la receta de la vela de ajo rostizado y romero",
+   "titulo": "Lee gratis la receta de la vela de chocolate semiamargo con naranja confitada",
    "subtitulo": "La receta completa, con ingredientes, temperatura y pasos, del ebook Velas Comestibles de Chef Luis.",
-   "recetaGratis": "Vela de Mantequilla de Ajo Rostizado y Romero Fresco",
-   "foto": "/img/receta-gratis/velas-comestibles/01.webp",
+   "recetaGratis": "Vela de Chocolate Semiamargo con Naranja Confitada",
+   "foto": "/img/receta-gratis/velas-comestibles/portada-29.webp",
    "paginas": [
-    "01.png",
-    "02.png"
+    "receta.png"
    ],
    "totalRecetas": 50,
    "precioEbook": 150,
    "precioPaquete": 500,
    "tamanoPaquete": 5,
    "bloqueadas": [
+    {
+     "n": 1,
+     "titulo": "Vela de Mantequilla de Ajo Rostizado y Romero Fresco",
+     "foto": "/img/receta-gratis/velas-comestibles/01.webp"
+    },
     {
      "n": 2,
      "titulo": "Vela de Mantequilla a las Finas Hierbas (Tomillo, Orégano, Salvia)",
@@ -152,11 +157,6 @@
      "n": 28,
      "titulo": "Vela de Mantequilla Dulce de Canela y Azúcar Mascabado",
      "foto": "/img/receta-gratis/velas-comestibles/28.webp"
-    },
-    {
-     "n": 29,
-     "titulo": "Vela de Chocolate Semiamargo con Naranja Confitada",
-     "foto": "/img/receta-gratis/velas-comestibles/29.webp"
     },
     {
      "n": 30,
