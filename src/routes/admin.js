@@ -2550,6 +2550,20 @@ router.get('/api/campanas/contactos', requireAdminOLectura, (req, res) => {
 // Agregar un contacto uno por uno a mano (ademas de la importacion masiva
 // por CSV). Reusa importarContactosCampana para que, si el correo ya
 // existia, solo se actualicen sus datos en vez de duplicarlo.
+// Completar teléfonos vacíos de contactos (Clientes 360). JSON: { filas: [{ id, correo, telefono }], probar }.
+// Con probar=true solo dice qué cambiaría. Devuelve respaldoId para deshacer.
+router.post('/api/campanas/contactos/telefonos', requireAdmin, (req, res) => {
+  const filas = req.body && req.body.filas;
+  if (!Array.isArray(filas) || !filas.length || filas.length > 5000) return res.status(400).json({ error: 'Manda entre 1 y 5,000 filas.' });
+  const r = store.importarTelefonosContactos(filas, { probar: !!req.body.probar });
+  res.json({ ...r, cambios: r.cambios.length });
+});
+router.post('/api/campanas/contactos/telefonos/deshacer', requireAdmin, (req, res) => {
+  const r = store.deshacerImportacionTelefonos(String((req.body && req.body.respaldoId) || ''));
+  if (!r) return res.status(404).json({ error: 'No encontré ese respaldo o ya se deshizo.' });
+  res.json(r);
+});
+
 router.post('/api/campanas/contactos', requireAdmin, (req, res) => {
   const { email, nombre, telefono } = req.body || {};
   if (!email || !EMAIL_RE_ADMIN.test(String(email).trim())) {

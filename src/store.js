@@ -2702,6 +2702,50 @@ module.exports = {
     save(data);
     return item;
   },
+  // Completa teléfonos de contactos que no tienen (Clientes 360). Solo llena
+  // vacíos, nunca sobrescribe, salta bajas (activo === false) y guarda un
+  // respaldo con lo que cambió para poder deshacerlo.
+  importarTelefonosContactos(filas, { probar = false } = {}) {
+    const data = load();
+    const lista = data.contactosCampana || [];
+    const porId = new Map(lista.map((c) => [Number(c.id), c]));
+    const res = { llenados: 0, yaTenian: 0, bajas: 0, noEncontrados: 0, invalidos: 0, cambios: [] };
+    (Array.isArray(filas) ? filas : []).forEach((f) => {
+      const tel = String((f && f.telefono) || '').replace(/\D/g, '');
+      if (tel.length < 10 || tel.length > 13) { res.invalidos++; return; }
+      const correo = String((f && f.correo) || '').trim().toLowerCase();
+      const c = porId.get(Number(f && f.id));
+      if (!c || (correo && c.email !== correo)) { res.noEncontrados++; return; }
+      if (c.activo === false) { res.bajas++; return; }
+      if (String(c.telefono || '').replace(/\D/g, '')) { res.yaTenian++; return; }
+      res.cambios.push({ id: c.id, email: c.email, telefono: tel });
+      if (!probar) c.telefono = tel;
+      res.llenados++;
+    });
+    if (!probar && res.cambios.length) {
+      if (!Array.isArray(data.respaldosTelefonos)) data.respaldosTelefonos = [];
+      const respaldo = { id: crypto.randomUUID(), fecha: new Date().toISOString(), cambios: res.cambios };
+      data.respaldosTelefonos.push(respaldo);
+      res.respaldoId = respaldo.id;
+      save(data);
+    }
+    return res;
+  },
+  // Deshace una importación: vuelve a dejar vacío el teléfono solo si sigue
+  // siendo el que puso esa importación.
+  deshacerImportacionTelefonos(respaldoId) {
+    const data = load();
+    const respaldo = (data.respaldosTelefonos || []).find((r) => r.id === respaldoId);
+    if (!respaldo || respaldo.deshecho) return null;
+    let regresados = 0;
+    respaldo.cambios.forEach((ch) => {
+      const c = (data.contactosCampana || []).find((k) => Number(k.id) === Number(ch.id));
+      if (c && c.telefono === ch.telefono) { c.telefono = ''; regresados++; }
+    });
+    respaldo.deshecho = new Date().toISOString();
+    save(data);
+    return { regresados };
+  },
   deleteAnnouncement(id) {
     const data = load();
     data.announcements = data.announcements.filter((a) => a.id !== Number(id));
