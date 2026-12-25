@@ -227,7 +227,7 @@ input[type=text],input[type=tel],input[type=email]{width:100%;padding:14px;margi
     txt($('textoEbook'), d.ebook + ' completo en PDF: las ' + d.totalRecetas + ' recetas. Pago único, te llega al momento.');
     txt($('textoPaquete'), 'O llévatelo en un paquete: ' + d.tamanoPaquete + ' ebooks por ' + precio(d.precioPaquete) + '.');
     txt($('ebookMiembro'), d.ebook);
-    $('paquete').href = '/elige-tus-ebooks?utm_source=receta-gratis&utm_campaign=' + encodeURIComponent(slug);
+    $('paquete').href = '/elige-tus-ebooks?eb=' + (D.productoId || '') + '&utm_source=receta-gratis&utm_campaign=' + encodeURIComponent(slug);
     $('miembro').href = '/membresia?utm_source=receta-gratis&utm_campaign=' + encodeURIComponent(slug);
     evento('visita');
     try {

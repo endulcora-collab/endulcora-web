@@ -209,6 +209,9 @@ router.post('/suscribirse-regalo', requireCliente, async (req, res) => {
       regaloPreapprovalId: creado.id,
       regaloSolicitadoEn: new Date().toISOString(),
       membresiaOrigen: origen,
+      // Pruebas pedidas desde que se publicó esta regla: el eBook se abre con
+      // el primer pago. A quien ya estaba en prueba no se le quita nada.
+      ebookAlPrimerPago: true,
     };
     if (origen === 'regalo_live') {
       patch.regaloRecetarioUrl = contenido.clase_recetario_url || '';
@@ -809,9 +812,12 @@ const INICIO_EBOOK_MENSUAL = Date.parse('2027-01-01T06:00:00Z');
 function mesCDMX(t = Date.now()) { return new Date(t - 6 * 3600 * 1000).toISOString().slice(0, 7); }
 // Durante los 7 días gratis no se abre ningún eBook: se abre con el primer
 // pago, para que nadie lea el eBook y cancele (25 dic 2026, página «Lee
-// gratis la receta»). En la prueba sí usa la app, la calculadora y clases.
+// gratis la receta»). Solo para pruebas pedidas desde entonces
+// (ebookAlPrimerPago); quien ya estaba en prueba o con mes de regalo
+// conserva lo que se le ofreció. En la prueba sí usa la app, la
+// calculadora y las clases.
 function estadoDesbloqueo(usuario, ahora = Date.now()) {
-  if (usuario && regalo.regaloActivo(usuario, new Date(ahora))) return { mensual: true, ids: new Set(), puede: false, enPrueba: true };
+  if (usuario && usuario.ebookAlPrimerPago && regalo.regaloActivo(usuario, new Date(ahora))) return { mensual: true, ids: new Set(), puede: false, enPrueba: true };
   if (ahora < INICIO_EBOOK_MENSUAL || !usuario) return { mensual: false, ids: null, puede: false };
   const lista = Array.isArray(usuario.ebooksDesbloqueados) ? usuario.ebooksDesbloqueados : [];
   return { mensual: true, ids: new Set(lista.map((x) => Number(x.id))), puede: !lista.some((x) => x.mes === mesCDMX(ahora)) };
