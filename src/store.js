@@ -1270,6 +1270,20 @@ async function init() {
     // 23 dic 2026: PDF de eBooks corregidos (crédito solo del Chef Luis y
     // WhatsApp 55 7593 3916). Se sobrescribe una vez el archivo que sirve la
     // web, emparejado por nombre de archivo (solo si el nombre es único).
+    // 25 dic 2026: tres eBooks sin las notas internas de diseño («Llamada
+    // visual», «Fotografía pendiente», «Espacio para fotografía»).
+    if (!data._migEbooksNotas25dic) {
+      const NUEVOS = ['reposteria-para-diabeticos/Endulcora_Reposteria_Diabeticos_eBook.pdf', 'galletas-tipo-new-york/Endulcora_Galletas_NY_eBook.pdf', 'roles-gourmet/Endulcora_Roles_Gourmet_eBook.pdf'];
+      for (const rel of NUEVOS) {
+        const origen = path.join(__dirname, '..', 'seed-archivos', rel);
+        const prod = (data.products || []).filter((p) => p.archivoNombre === path.basename(rel) && String(p.archivo || '').startsWith('/uploads/'));
+        if (fs.existsSync(origen) && prod.length === 1) {
+          try { fs.copyFileSync(origen, path.join(UPLOAD_DIR, path.basename(prod[0].archivo))); } catch (err) { console.error('[migración] notas 25 dic', rel, err.message); }
+        }
+      }
+      data._migEbooksNotas25dic = true;
+      changed = true;
+    }
     if (!data._migVelasCorregido23dic) {
       const origen = path.join(__dirname, '..', 'seed-archivos', 'velas-comestibles', 'Velas_Comestibles_Endulcora.pdf');
       const prod = (data.products || []).filter((p) => p.archivoNombre === 'Velas_Comestibles_Endulcora.pdf' && String(p.archivo || '').startsWith('/uploads/'));
