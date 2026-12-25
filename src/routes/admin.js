@@ -1033,6 +1033,7 @@ router.get('/api/membresia/suspensiones', requireAdminOLectura, async (req, res)
     let situacion;
     if (u.membresiaSuspensionErronea) situacion = 'Suspendida por error, acceso regresado';
     else if (cobros === null) situacion = 'Suspendida (no se pudo consultar Mercado Pago)';
+    else if (ultimo && require('../membresiaMorosos').cobroQueCubria(u, cobros)) situacion = 'Suspendida por error: tenía un cobro vigente (pendiente de reparar)';
     else if (ultimo) situacion = 'Suspendida; su último cobro tiene más de 30 días';
     else situacion = 'Suspendida; nunca le entró un cobro';
     filas.push({
