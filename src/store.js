@@ -1284,6 +1284,26 @@ async function init() {
       data._migEbooksNotas25dic = true;
       changed = true;
     }
+    // 25 dic 2026: Velas Comestibles versión 2027 (mezcla nueva). Se
+    // sobrescribe el PDF que sirve la web, la ficha dice «Versión 2027» y se
+    // pone la portada nueva.
+    if (!data._migVelas2027) {
+      const DIR = path.join(__dirname, '..', 'seed-archivos', 'velas-comestibles');
+      const prod = (data.products || []).filter((p) => p.archivoNombre === 'Velas_Comestibles_Endulcora.pdf' && String(p.archivo || '').startsWith('/uploads/'));
+      if (prod.length === 1) {
+        try {
+          fs.copyFileSync(path.join(DIR, 'Velas_Comestibles_Endulcora.pdf'), path.join(UPLOAD_DIR, path.basename(prod[0].archivo)));
+          prod[0].etiqueta = 'VERSIÓN 2027';
+          if (fs.existsSync(path.join(DIR, 'portada_2027.jpg'))) {
+            const img = `${crypto.randomUUID()}.jpg`;
+            fs.copyFileSync(path.join(DIR, 'portada_2027.jpg'), path.join(UPLOAD_DIR, img));
+            prod[0].imagen = `/uploads/${img}`;
+          }
+        } catch (err) { console.error('[migración] Velas 2027', err.message); }
+      }
+      data._migVelas2027 = true;
+      changed = true;
+    }
     if (!data._migVelasCorregido23dic) {
       const origen = path.join(__dirname, '..', 'seed-archivos', 'velas-comestibles', 'Velas_Comestibles_Endulcora.pdf');
       const prod = (data.products || []).filter((p) => p.archivoNombre === 'Velas_Comestibles_Endulcora.pdf' && String(p.archivo || '').startsWith('/uploads/'));
