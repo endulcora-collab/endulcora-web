@@ -6,10 +6,10 @@
    "productoSlug": "velas-comestibles-paquete",
    "productoId": 60,
    "ebook": "Velas Comestibles",
-   "titulo": "Lee gratis la receta de la vela de chocolate semiamargo con naranja confitada",
+   "titulo": "Lee gratis la receta de la vela de mantequilla dulce de canela y azúcar mascabado",
    "subtitulo": "La receta completa, con ingredientes, temperatura y pasos, del ebook Velas Comestibles de Chef Luis.",
-   "recetaGratis": "Vela de Chocolate Semiamargo con Naranja Confitada",
-   "foto": "/img/receta-gratis/velas-comestibles/portada-29.webp",
+   "recetaGratis": "Vela de Mantequilla Dulce de Canela y Azúcar Mascabado",
+   "foto": "/img/receta-gratis/velas-comestibles/portada-28.webp",
    "paginas": [
     "receta.png"
    ],
@@ -154,9 +154,9 @@
      "foto": "/img/receta-gratis/velas-comestibles/27.webp"
     },
     {
-     "n": 28,
-     "titulo": "Vela de Mantequilla Dulce de Canela y Azúcar Mascabado",
-     "foto": "/img/receta-gratis/velas-comestibles/28.webp"
+     "n": 29,
+     "titulo": "Vela de Chocolate Semiamargo con Naranja Confitada",
+     "foto": "/img/receta-gratis/velas-comestibles/29.webp"
     },
     {
      "n": 30,
