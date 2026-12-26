@@ -66,7 +66,7 @@ input[type=text],input[type=tel],input[type=email]{width:100%;padding:14px;margi
         <input id="whatsapp" type="tel" inputmode="numeric" autocomplete="tel" required>
         <label for="correo">Tu correo (opcional)</label>
         <input id="correo" type="email" autocomplete="email">
-        <div class="check"><input id="aviso" type="checkbox"><label for="aviso" style="margin:0;font-weight:400">Acepto que Endulcora me escriba por WhatsApp con recetas y promociones (puedo pedir que paren cuando quiera) y el <a href="/aviso-privacidad" target="_blank">aviso de privacidad</a>.</label></div>
+        <div class="check"><input id="aviso" type="checkbox"><label for="aviso" style="margin:0;font-weight:400">Acepto que Endulcora me escriba por WhatsApp con recetas y promociones (puedo pedir que paren cuando quiera) y el <a href="#" id="linkAviso">aviso de privacidad</a>.</label></div>
         <p class="err" id="err1"></p>
         <button class="b" id="enviar" type="submit">LEER MI RECETA GRATIS</button>
       </form>
@@ -236,6 +236,12 @@ input[type=text],input[type=tel],input[type=email]{width:100%;padding:14px;margi
     } catch (_) {}
   }).catch(() => { document.body.innerHTML = '<div class="w"><h1>Esta página no está disponible</h1><p><a href="/">Ir a Endulcora</a></p></div>'; });
 })();
+</script>
+<div id="modalAviso" style="display:none;position:fixed;inset:0;background:rgba(27,7,32,.6);z-index:50;align-items:center;justify-content:center;padding:16px"><div style="background:#fff;border-radius:18px;max-width:560px;width:100%;max-height:80vh;overflow:auto;padding:22px;font-size:14px;line-height:1.55;color:#2a1a2e"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><b style="color:#4E1454;font-size:18px">Aviso de privacidad</b><button type="button" id="cerrarAviso" style="border:0;background:#F4F0FA;border-radius:99px;padding:6px 12px;cursor:pointer">Cerrar</button></div><div id="textoAviso" style="margin-top:10px">Cargando…</div></div></div>
+<script>
+(function(){var m=document.getElementById('modalAviso'),l=document.getElementById('linkAviso');if(!l)return;
+l.addEventListener('click',function(e){e.preventDefault();m.style.display='flex';fetch('/api/content').then(function(r){return r.json()}).then(function(c){var t=document.getElementById('textoAviso');t.textContent='';String(c.legal_privacidad||'').split('\n\n').forEach(function(p){var e=document.createElement('p');e.textContent=p;t.appendChild(e);});}).catch(function(){document.getElementById('textoAviso').textContent='No se pudo cargar el aviso de privacidad.';});});
+document.getElementById('cerrarAviso').addEventListener('click',function(){m.style.display='none';});m.addEventListener('click',function(e){if(e.target===m)m.style.display='none';});})();
 </script>
 </body>
 </html>
