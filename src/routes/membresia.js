@@ -589,10 +589,12 @@ router.get('/contenido', (req, res) => {
   const claseRecetario = store.getContent().clase_recetario_url || '';
   const usuario = req.session && req.session.userId ? store.getUserById(req.session.userId) : null;
   const yaEnSuRegalo = !!(usuario && regalo.regaloActivo(usuario) && usuario.regaloRecetarioUrl === claseRecetario);
+  const vigente = require('../revistaVigente').revistaVigente();
   res.json({
     ...resto,
+    ...(vigente ? { revistaNumero: vigente.numero, revistaNombre: vigente.nombre } : {}),
     recetarioDisponible: !!recetarioUrl,
-    revistaDisponible: !!revistaUrl,
+    revistaDisponible: !!revistaUrl || !!vigente,
     recetarioLiveDisponible: !!claseRecetario && !yaEnSuRegalo,
     recetarioMasterclass: (() => {
       const r = registroMasterclassConRecetario(usuario) || registroVistaPrevia(req);
@@ -763,6 +765,11 @@ router.get('/revista', (req, res) => {
     if (!usuario || usuario.membresiaEstado !== 'activa') {
       return res.status(403).send('Necesitas una membresía activa para leer la revista.');
     }
+  }
+  const vigente = require('../revistaVigente').revistaVigente();
+  if (vigente && fs.existsSync(vigente.ruta)) {
+    res.setHeader('Content-Disposition', `inline; filename="${vigente.nombre}"`);
+    return res.sendFile(vigente.ruta);
   }
   const contenido = store.getContenidoMembresia();
   if (!contenido.revistaUrl) return res.status(404).send('Todavía no hay revista publicada este mes.');
