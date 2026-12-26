@@ -680,7 +680,9 @@ c.textContent=n>1?'Recetario solo para ver en línea mientras tu membresía est�
 }
 async function enviarArchivoSubido(req, res, url, nombre, textoNoEncontrado) {
   const filename = path.basename(url);
-  const rutaCompleta = path.join(UPLOAD_DIR, filename);
+  // Una ruta absoluta del repo (p. ej. la revista vigente en seed-archivos)
+  // se usa tal cual; lo demás vive en UPLOAD_DIR.
+  const rutaCompleta = path.isAbsolute(url) && url.startsWith(path.join(__dirname, '..', 'seed-archivos')) ? url : path.join(UPLOAD_DIR, filename);
   if (!fs.existsSync(rutaCompleta)) return res.status(404).send(textoNoEncontrado);
   res.set('Cache-Control', 'private, no-store');
   const esPdf = path.extname(filename).toLowerCase() === '.pdf';
@@ -766,18 +768,16 @@ router.get('/revista', (req, res) => {
       return res.status(403).send('Necesitas una membresía activa para leer la revista.');
     }
   }
+  // 26 dic 2026: la revista se abría como PDF dentro de un iframe y en el
+  // celular no se veía nada. Ahora usa el mismo visor por páginas (imagen
+  // con marca de agua) que los recetarios.
   const vigente = require('../revistaVigente').revistaVigente();
   if (vigente && fs.existsSync(vigente.ruta)) {
-    res.setHeader('Content-Disposition', `inline; filename="${vigente.nombre}"`);
-    return res.sendFile(vigente.ruta);
+    return enviarArchivoSubido(req, res, vigente.ruta, vigente.nombre, 'No pudimos encontrar la revista en este momento.');
   }
   const contenido = store.getContenidoMembresia();
   if (!contenido.revistaUrl) return res.status(404).send('Todavía no hay revista publicada este mes.');
-  const filename = path.basename(contenido.revistaUrl);
-  const rutaCompleta = path.join(UPLOAD_DIR, filename);
-  if (!fs.existsSync(rutaCompleta)) return res.status(404).send('No pudimos encontrar la revista en este momento.');
-  res.setHeader('Content-Disposition', `inline; filename="${(contenido.revistaNombre || `Revista${path.extname(filename)}`).replace(/"/g, '')}"`);
-  res.sendFile(rutaCompleta);
+  return enviarArchivoSubido(req, res, contenido.revistaUrl, contenido.revistaNombre || 'Revista', 'No pudimos encontrar la revista en este momento.');
 });
 
 // ---- Biblioteca de lectura de eBooks (exclusiva para miembros) ----
