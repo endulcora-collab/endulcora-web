@@ -168,6 +168,12 @@ router.delete('/api/media/:id', requireAdmin, (req, res) => {
 const push = require('../push');
 // Solo lectura (23 dic 2026): tamaño y huella SHA-256 del archivo que sirve
 // cada eBook, para comprobar reemplazos sin bajar el PDF. No da links.
+router.get('/api/opinion', requireAdminOLectura, (req, res) => {
+  const o = require('../opinionTaller');
+  if (req.query.formato === 'csv') { res.type('text/csv'); res.set('Content-Disposition', 'attachment; filename="encuesta_talleres.csv"'); return res.send('\ufeff' + o.csv()); }
+  res.json(o.resumen({ desde: req.query.desde, hasta: req.query.hasta, taller: req.query.taller, sede: req.query.sede }));
+});
+router.delete('/api/opinion/:id', requireAdmin, (req, res) => res.json({ ok: store.deleteOpinionTaller(req.params.id) }));
 router.get('/api/receta-gratis', requireAdminOLectura, (req, res) => res.json(require('../recetaGratis').resumen()));
 router.delete('/api/receta-gratis/leads/:id', requireAdmin, (req, res) => res.json({ ok: store.deleteLeadRecetaGratis(req.params.id) }));
 
