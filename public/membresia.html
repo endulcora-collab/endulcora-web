@@ -386,6 +386,7 @@ body { background: #FBF4E9; }
 
     <div id="bloqueRecetarioLive" class="mt-6 hidden rounded-3xl bg-white p-6 ring-1 ring-vino/10">
       <p class="font-ui text-[11px] font-700 uppercase tracking-widest text-morado">Recetario de la clase en vivo</p>
+      <a href="/api/membresia/recetario-live" class="mt-4 block w-32 overflow-hidden rounded-xl bg-crema ring-1 ring-vino/10 sm:w-40"><img data-vista="/api/membresia/recetario-live?pagina=1" alt="Vista previa" class="aspect-[3/4] w-full object-cover object-top" loading="lazy"></a>
       <a href="/api/membresia/recetario-live" class="mt-4 inline-flex items-center gap-2 rounded-full boton-vivo bg-vino px-6 py-3 font-ui text-[13px] font-700 uppercase tracking-wider text-crema hover:bg-morado transition">
         Ver recetario del live
       </a>
@@ -401,6 +402,7 @@ body { background: #FBF4E9; }
 
     <div id="bloqueRecetarioMes" class="mt-6 hidden rounded-3xl bg-white p-6 ring-1 ring-vino/10">
       <p class="font-ui text-[11px] font-700 uppercase tracking-widest text-morado">Recetario de <span id="recetarioMesEtiqueta"></span></p>
+      <a href="/api/membresia/recetario" class="mt-4 block w-32 overflow-hidden rounded-xl bg-crema ring-1 ring-vino/10 sm:w-40"><img data-vista="/api/membresia/recetario?pagina=1" alt="Vista previa" class="aspect-[3/4] w-full object-cover object-top" loading="lazy"></a>
       <a id="linkRecetarioMes" href="/api/membresia/recetario" class="mt-4 inline-flex items-center gap-2 rounded-full boton-vivo bg-vino px-6 py-3 font-ui text-[13px] font-700 uppercase tracking-wider text-crema hover:bg-morado transition">
         Ver recetario
       </a>
@@ -408,6 +410,7 @@ body { background: #FBF4E9; }
 
     <div id="bloqueRevistaMes" class="mt-6 hidden rounded-3xl bg-white p-6 ring-1 ring-vino/10">
       <p class="font-ui text-[11px] font-700 uppercase tracking-widest text-morado">Revista <span id="revistaNumeroEtiqueta"></span></p>
+      <a href="/api/membresia/revista" class="mt-4 block w-32 overflow-hidden rounded-xl bg-crema ring-1 ring-vino/10 sm:w-40"><img data-vista="/api/membresia/revista?pagina=1" alt="Vista previa" class="aspect-[3/4] w-full object-cover object-top" loading="lazy"></a>
       <button type="button" id="btnLeerRevista" class="mt-4 inline-flex items-center gap-2 rounded-full boton-vivo bg-vino px-6 py-3 font-ui text-[13px] font-700 uppercase tracking-wider text-crema hover:bg-morado transition">
         Leer revista
       </button>
@@ -1067,7 +1070,8 @@ document.getElementById('btnPlayPauseVideo').addEventListener('click', () => {
   }
 });
 
-document.getElementById('btnLeerRevista').addEventListener('click', () => {
+document.getElementById('btnLeerRevista').addEventListener('click', () => { location.href = '/api/membresia/revista'; });
+document.getElementById('btnLeerRevistaViejo')?.addEventListener('click', () => {
   const visor = document.getElementById('visorRevista');
   const respaldo = document.getElementById('linkRevistaRespaldo');
   const abierto = !visor.classList.contains('hidden');
@@ -1449,6 +1453,10 @@ cargarSesion();
 fetch('/api/clase-gratis').then(r => r.json()).then(info => {
   if (!info.activo) document.querySelectorAll('a[href="/clase-gratis"]').forEach(a => a.remove());
 }).catch(() => {});
+</script>
+<script>
+// Vistas previas (portada = página 1 del visor) de recetarios y revista.
+(function(){const cargar=()=>document.querySelectorAll('img[data-vista]').forEach(i=>{if(!i.src&&i.offsetParent!==null)i.src=i.dataset.vista;});setInterval(cargar,1500);document.addEventListener('DOMContentLoaded',cargar);})();
 </script>
 </body>
 </html>
