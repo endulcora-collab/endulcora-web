@@ -72,4 +72,44 @@ async function enviarPurchaseCAPI({ order, siteUrl, eventId, sourceUrl }) {
   }
 }
 
-module.exports = { enviarPurchaseCAPI, esCompraReal };
+// Apartado de taller registrado en /inscripcion-taller (26 dic 2026): la
+// persona ya transfirio su anticipo y anota el folio. Se manda Purchase por
+// servidor con el MISMO event_id que el navegador (apartado-<id>) para que
+// Meta lo cuente una sola vez. Valor = el anticipo que reporto, nunca el
+// precio completo del taller (el folio no prueba el pago).
+async function enviarApartadoCAPI({ id, valor, correo, whatsapp, fbp, fbc, ip, userAgent, sesionTallerId, personas, sourceUrl }) {
+  if (!(Number(valor) > 0)) return;
+  if (!META_PIXEL_ID || !META_CAPI_TOKEN) {
+    console.log('[meta-capi] META_PIXEL_ID o META_CAPI_TOKEN no configurados; se omite el apartado por servidor.');
+    return;
+  }
+  try {
+    const userData = {};
+    if (correo) userData.em = [sha256(correo)];
+    const tel = String(whatsapp || '').replace(/\D/g, '');
+    if (tel) userData.ph = [sha256(tel.length === 10 ? '52' + tel : tel)];
+    if (fbp) userData.fbp = fbp;
+    if (fbc) userData.fbc = fbc;
+    if (ip) userData.client_ip_address = ip;
+    if (userAgent) userData.client_user_agent = userAgent;
+    const body = { data: [{
+      event_name: 'Purchase',
+      event_time: Math.floor(Date.now() / 1000),
+      event_id: `apartado-${id}`,
+      action_source: 'website',
+      event_source_url: sourceUrl,
+      user_data: userData,
+      custom_data: { value: Number(valor), currency: 'MXN', content_ids: [String(sesionTallerId)], content_type: 'product', content_category: 'taller', num_items: personas || 1 },
+    }] };
+    if (META_CAPI_TEST_CODE) body.test_event_code = META_CAPI_TEST_CODE;
+    const url = `https://graph.facebook.com/${GRAPH_API_VERSION}/${META_PIXEL_ID}/events?access_token=${encodeURIComponent(META_CAPI_TOKEN)}`;
+    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) { console.error(`[meta-capi] Meta rechazo el apartado ${id}:`, JSON.stringify(data.error || data)); return; }
+    console.log(`[meta-capi] Apartado ${id} enviado (event_id=apartado-${id}).`, JSON.stringify(data));
+  } catch (err) {
+    console.error(`[meta-capi] No se pudo enviar el apartado ${id}:`, err.message);
+  }
+}
+
+module.exports = { enviarPurchaseCAPI, esCompraReal, enviarApartadoCAPI };

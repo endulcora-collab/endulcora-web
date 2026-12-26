@@ -554,6 +554,13 @@ form.addEventListener('submit', async (e) => {
     });
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error || 'No se pudo enviar tu inscripción. Intenta de nuevo.');
+    // Apartado pagado por transferencia: Purchase con el mismo event_id que
+    // manda el servidor (Meta lo cuenta una vez). Valor = el anticipo.
+    try{
+      if (typeof fbq === 'function' && data.evento && data.evento.valor > 0) {
+        fbq('track', 'Purchase', { value: data.evento.valor, currency: 'MXN', content_ids: [String(data.evento.sesionTallerId)], content_type: 'product', content_category: 'taller', num_items: data.evento.personas }, { eventID: data.evento.eventId });
+      }
+    }catch(_){}
 
     const mensaje = `Hola, acabo de inscribirme al taller: ${textoSesion}. Mi nombre es ${cuerpo.nombre}.`;
     document.getElementById('linkWhatsappExito').href = `https://wa.me/52${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
