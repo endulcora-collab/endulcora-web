@@ -655,7 +655,16 @@ router.post('/inscripcion-taller', async (req, res) => {
     tipoPago: 'anticipo', estadoPago: 'pagado', montoPagado: montoPorPersona, formaPago: 'Transferencia',
   }));
 
-  res.status(201).json({ ok: true, id: items[0].id, ids: items.map((i) => i.id) });
+  // Medicion del apartado (Purchase con el mismo event_id en navegador y
+  // servidor). El folio no se puede repetir, asi que reenviar el formulario
+  // no cuenta doble; quien paga con Mercado Pago no pasa por aqui.
+  const eventoApartado = { eventId: `apartado-${items[0].id}`, valor: montoTotal, personas: numPersonas, sesionTallerId: sesion.id };
+  res.status(201).json({ ok: true, id: items[0].id, ids: items.map((i) => i.id), evento: eventoApartado });
+  require('../metaConversions').enviarApartadoCAPI({
+    id: items[0].id, valor: montoTotal, correo, whatsapp, fbp: items[0].fbp, fbc: items[0].fbc,
+    ip: req.ip, userAgent: req.get('user-agent'), sesionTallerId: sesion.id, personas: numPersonas,
+    sourceUrl: `${SITE_URL}/inscripcion-taller`,
+  });
 
   const contenido = store.getContent();
   for (const item of items) {
