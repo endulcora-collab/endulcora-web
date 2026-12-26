@@ -62,7 +62,7 @@ router.post('/', express.json({ limit: '4kb' }), (req, res) => {
   const nps = Number(b.nps);
   if (!(estrellas >= 1 && estrellas <= 5)) return res.status(400).json({ error: 'Falta la calificación con estrellas.' });
   if (!(Number.isInteger(nps) && nps >= 0 && nps <= 10)) return res.status(400).json({ error: 'Falta qué tan probable es que nos recomiendes.' });
-  const r = { sesionId: sesion.id, slug: sesion.slug, taller: sesion.titulo, fecha: String(sesion.fecha).slice(0, 10), sede: sedeNombre(sesion.sedeId), estrellas, nps };
+  const r = { sesionId: sesion.id, slug: sesion.slug, taller: sesion.titulo, fecha: String(sesion.fecha).slice(0, 10), sedeTaller: sedeNombre(sesion.sedeId), estrellas, nps };
   for (const [k, ops] of Object.entries(PREGUNTAS)) {
     const v = String(b[k] || '');
     if (!ops.includes(v)) return res.status(400).json({ error: 'Contesta todas las preguntas, por favor.' });
@@ -85,7 +85,7 @@ function resumen({ desde, hasta, taller, sede } = {}) {
   if (desde) L = L.filter((o) => o.fecha >= desde);
   if (hasta) L = L.filter((o) => o.fecha <= hasta);
   if (taller) L = L.filter((o) => o.taller === taller);
-  if (sede) L = L.filter((o) => o.sede === sede);
+  if (sede) L = L.filter((o) => (o.sedeTaller || '') === sede);
   const n = L.length;
   const prom = (k) => (n ? Math.round((L.reduce((a, o) => a + Number(o[k]), 0) / n) * 10) / 10 : null);
   const pct = (f) => (n ? Math.round((L.filter(f).length / n) * 100) : 0);
@@ -107,12 +107,12 @@ function resumen({ desde, hasta, taller, sede } = {}) {
     reparto,
     porTaller: Object.values(porTaller).map((t) => ({ taller: t.taller, respuestas: t.n, estrellas: Math.round((t.est / t.n) * 10) / 10, chef: Math.round((t.chef / t.n) * 10) / 10, volveria: Math.round((t.vuelve / t.n) * 100) })),
     talleres: [...new Set(store.getOpinionesTaller().map((o) => o.taller))].sort(),
-    sedes: [...new Set(store.getOpinionesTaller().map((o) => o.sede))].sort(),
+    sedes: [...new Set(store.getOpinionesTaller().map((o) => o.sedeTaller).filter(Boolean))].sort(),
   };
 }
 
 function csv() {
-  const cols = ['id', 'creadoEn', 'taller', 'fecha', 'sede', 'estrellas', ...Object.keys(PREGUNTAS), 'nps', 'prueba'];
+  const cols = ['id', 'creadoEn', 'taller', 'fecha', 'sedeTaller', 'estrellas', ...Object.keys(PREGUNTAS), 'nps', 'prueba'];
   const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
   return [cols.join(','), ...store.getOpinionesTaller().map((o) => cols.map((c) => q(o[c])).join(','))].join('\n');
 }
