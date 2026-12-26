@@ -682,7 +682,7 @@ async function enviarArchivoSubido(req, res, url, nombre, textoNoEncontrado) {
   const filename = path.basename(url);
   // Una ruta absoluta del repo (p. ej. la revista vigente en seed-archivos)
   // se usa tal cual; lo demás vive en UPLOAD_DIR.
-  const rutaCompleta = path.isAbsolute(url) && url.startsWith(path.join(__dirname, '..', 'seed-archivos')) ? url : path.join(UPLOAD_DIR, filename);
+  const rutaCompleta = path.isAbsolute(url) && url.startsWith(path.join(__dirname, '..', '..', 'seed-archivos')) ? url : path.join(UPLOAD_DIR, filename);
   if (!fs.existsSync(rutaCompleta)) return res.status(404).send(textoNoEncontrado);
   res.set('Cache-Control', 'private, no-store');
   const esPdf = path.extname(filename).toLowerCase() === '.pdf';
