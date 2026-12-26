@@ -2626,6 +2626,19 @@ function slugUnicoSesionTaller(data, base, idAIgnorar) {
 // configuro cupoMaximo (null, talleres de antes de este campo), regresa
 // null = "sin limite todavia", para no bloquear nada hasta que el admin lo
 // configure.
+// Temario por título: si una fecha no trae temario, se toma de config/temarios-talleres.json
+let _temarios = null;
+function normTitulo(t) { return String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ').trim(); }
+function conTemario(s) {
+  if (!s || (String(s.queAprendes || '').trim() && String(s.descripcion || '').trim())) return s;
+  if (_temarios === null) {
+    try { _temarios = require('../config/temarios-talleres.json'); } catch (e) { _temarios = {}; }
+  }
+  const t = _temarios[normTitulo(s.titulo)];
+  if (!t) return s;
+  return { ...s, queAprendes: String(s.queAprendes || '').trim() ? s.queAprendes : t.queAprendes, descripcion: String(s.descripcion || '').trim() ? s.descripcion : (t.descripcion || s.descripcion) };
+}
+
 function cupoRestanteTaller(data, sesionTallerId) {
   const sesion = data.sesionesTaller.find((s) => s.id === Number(sesionTallerId));
   if (!sesion || sesion.cupoMaximo === null || sesion.cupoMaximo === undefined) return null;
@@ -3555,13 +3568,13 @@ module.exports = {
     if (sedeId) items = items.filter((s) => s.sedeId === Number(sedeId));
     return items
       .sort((a, b) => a.fecha.localeCompare(b.fecha) || (a.orden ?? 0) - (b.orden ?? 0))
-      .map((s) => ({ ...s, cupoRestante: cupoRestanteTaller(data, s.id) }));
+      .map((s) => conTemario({ ...s, cupoRestante: cupoRestanteTaller(data, s.id) }));
   },
   getSesionTallerPorSlug(slug) {
     const data = load();
     const item = data.sesionesTaller.find((s) => s.slug === slug);
     if (!item) return null;
-    return { ...item, cupoRestante: cupoRestanteTaller(data, item.id) };
+    return conTemario({ ...item, cupoRestante: cupoRestanteTaller(data, item.id) });
   },
   addSesionTaller({ sedeId, fecha, titulo, estado, horario, descripcion, queAprendes, fotoUrl, precioTotal, anticipo, cupoMaximo, hojaSheets }) {
     const data = load();
@@ -4922,6 +4935,27 @@ module.exports = {
     Object.assign(item, patch);
     save(data);
     return item;
+  },
+  // Encuesta de satisfacción de talleres (src/opinionTaller.js, 26 dic 2026).
+  addOpinionTaller(r) {
+    const data = load();
+    if (!Array.isArray(data.opinionesTaller)) data.opinionesTaller = [];
+    const id = data.opinionesTaller.reduce((m, l) => Math.max(m, l.id || 0), 0) + 1;
+    const item = { id, ...r, creadoEn: new Date().toISOString() };
+    data.opinionesTaller.push(item);
+    save();
+    return item;
+  },
+  getOpinionesTaller() {
+    return load().opinionesTaller || [];
+  },
+  deleteOpinionTaller(id) {
+    const data = load();
+    const antes = (data.opinionesTaller || []).length;
+    data.opinionesTaller = (data.opinionesTaller || []).filter((l) => l.id !== Number(id));
+    if (data.opinionesTaller.length === antes) return false;
+    save();
+    return true;
   },
   // Página «Lee gratis la receta» (src/recetaGratis.js, 25 dic 2026).
   addLeadRecetaGratis(lead) {
