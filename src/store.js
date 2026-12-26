@@ -1240,6 +1240,14 @@ async function init() {
         descripcionLarga: 'Parte de la ganache, el boleado y la cobertura del taller de Trufas Navideñas de Endulcora. Cada fórmula trae ingredientes en gramos, procedimiento paso a paso, tip del chef, vida útil y su costo con precio sugerido de venta.\n\nIncluye un capítulo de negocio: cómo vender 40 cajas de regalo, la mezcla de sabores clásicos y de tendencia que más deja, calendario de venta de todo el año, empaque y etiqueta.\n\nSolo PDF con fotos a color. Se descarga al confirmar el pago.',
         bullets: ['55 fórmulas con foto', 'Costo y precio sugerido de cada trufa', 'Capítulo de modelo de negocio: 40 cajas de regalo', 'Calendario de venta, empaque y etiqueta', 'Solo PDF'],
       },
+      {
+        flag: '_migEbookPostresSaludables', titulo: 'Postres Saludables', carpetaSeed: 'postres-saludables', apartado: 'especiales',
+        pdf: 'Postres_Saludables_Endulcora.pdf', portada: 'Portada_Foto.jpg',
+        subtitulo: '51 recetas + guía técnica + modelo de negocio',
+        descripcionCorta: '51 recetas con menos azúcar refinada y harinas integrales + guía técnica + modelo de negocio.',
+        descripcionLarga: '51 postres con menos azúcar refinada y harinas integrales, con guía técnica para sustituir ingredientes sin perder sabor ni textura, y un capítulo de modelo de negocio para venderlos.\n\nSolo PDF de 71 páginas con fotos a color. Se descarga al confirmar el pago: descárgalo y guárdalo.',
+        bullets: ['51 recetas con foto', 'Menos azúcar refinada y harinas integrales', 'Guía técnica de sustitutos', 'Capítulo de modelo de negocio', 'Solo PDF (71 páginas)'],
+      },
     ];
     for (const e of EBOOKS_SOLO_PDF) {
       if (data[e.flag]) continue;
