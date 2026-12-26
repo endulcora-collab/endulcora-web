@@ -419,6 +419,25 @@ router.get('/sedes', (req, res) => {
   res.json(store.getSedes());
 });
 
+// Inicio nuevo (26 dic 2026): proximos talleres con sede y horario para el
+// carrusel. Solo fechas futuras con lugar, no canceladas, en los proximos 14
+// dias. El apartado por WhatsApp es de $200 (los $400 son en la web).
+router.get('/inicio/talleres', (req, res) => {
+  const ahora = new Date(Date.now() - 6 * 3600 * 1000).toISOString().slice(0, 10);
+  const limite = new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10);
+  const sedes = {};
+  store.getSedes().forEach((x) => { sedes[x.id] = x.nombre; });
+  const lista = store.getSesionesTaller()
+    .filter((s) => !s.cancelado && s.fecha >= ahora && s.fecha <= limite && s.estado !== 'agotado' && s.cupoRestante !== 0)
+    .map((s) => {
+      const d = store.getSesionTallerPorSlug(s.slug) || s;
+      return { slug: s.slug, titulo: s.titulo, fecha: s.fecha, horario: d.horario || '', sede: sedes[s.sedeId] || '', precio: s.precioTotal || d.precioTotal || 0, fotoUrl: d.fotoUrl || '' };
+    })
+    .sort((a, b) => (a.fecha + a.horario).localeCompare(b.fecha + b.horario))
+    .slice(0, 24);
+  res.json(lista);
+});
+
 router.get('/sesiones-taller', (req, res) => {
   res.json(store.getSesionesTaller(req.query.sedeId).filter((s) => !s.cancelado));
 });
