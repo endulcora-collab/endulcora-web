@@ -49,6 +49,11 @@
   "queAprendes": "Preparas mojito de frutos de temporada, submarinos de ron (4 versiones), michelada clásica y cubana, azulito, pulque de sabores, aguas locas \"finas\", veneno (petróleo) desde cero, clamatos preparados y bloody mary, y cocteles sorpresa. Además aprendes técnicas básicas de coctelería, combinación de sabores y manejo de hielo y mezclas.",
   "descripcion": "Los clásicos de la fiesta, desde cero. Taller vespertino de 4 horas. Solo mayores de 18 años."
  },
+ "cocteleria para principiantes": {
+  "titulo": "Coctelería para Principiantes",
+  "queAprendes": "Lo que aprenderás: Piña colada y pantera rosa; Cuba libre y charro negro; Tequila sunrise; Margarita líquida y margarita frozen; Mojito clásico y mojito de frutos rojos; Astronauta; Gin tónico clásico y gin tónico de frutos rojos.",
+  "descripcion": "Taller presencial de 3 horas, de 8 a 11 PM. Incluye: recetario digital paso a paso, todos los ingredientes y préstamo de utensilios."
+ },
  "crepas gourmet": {
   "titulo": "Crepas Gourmet",
   "queAprendes": "Aprendes masa dulce y salada, y preparas crepa de Nutella con fresa, rosa de tiramisú, crepa de pollo con champiñones gratinada y pastel de crepas.",
@@ -223,6 +228,11 @@
   "titulo": "Tablas de Charcutería",
   "queAprendes": "Armas tu propia tabla de 15x25 cm con rosas de charcutería, plisados en abanico, geometría en quesos y zonificación estética. Además aprendes maridaje de texturas, elección de quesos y carnes frías, corte de quesos según su textura, y conservación y empaque para llevar.",
   "descripcion": "La tabla que se roba la reunión. Aprende a elegir, cortar y acomodar quesos, carnes frías, fruta y crujientes para armar tablas abundantes y bien equilibradas. Taller vespertino de 4 horas, para principiantes."
+ },
+ "tamales clasicos y gourmet": {
+  "titulo": "Tamales Clásicos y Gourmet",
+  "queAprendes": "Lo que aprenderás: Masa maestra esponjosa, con la prueba del agua; Rajas con queso; Salsa verde con cerdo; Suadero con salsa morita; Hongos con queso (vegetariano); Armado y cocción en vaporera.",
+  "descripcion": "Taller presencial de 4 horas. Incluye: te llevas tus tamales, recetario digital paso a paso, todos los ingredientes y préstamo de utensilios."
  },
  "tamales dulces gourmet": {
   "titulo": "Tamales Dulces Gourmet",
