@@ -368,6 +368,7 @@ form.addEventListener('submit', async (e) => {
     const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.error || 'No se pudo enviar tu registro. Intenta de nuevo.');
 
+    (function(c,w){try{if(typeof fbq!=='function')return;var p=String(w||'').replace(/\D/g,'');if(p.length===10)p='52'+p;var d={};if(c&&/@/.test(c))d.em=String(c).trim().toLowerCase();if(p.length>=12)d.ph=p;if(d.em||d.ph)fbq('init','1302735011542499',d);}catch(e){}})(cuerpo.correo, cuerpo.whatsapp);
     if (typeof fbq === 'function') fbq('track', 'CompleteRegistration');
 
     // Si el acceso anticipado ya esta abierto, pasa directo a su pagina
