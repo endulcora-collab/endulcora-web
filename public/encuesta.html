@@ -94,7 +94,8 @@ button:disabled{opacity:.6}.err{color:#b3261e;font-weight:600;min-height:1.2em}
     var correo=$('correo').value.trim();$('err').textContent='';
     if(!/^\S+@\S+\.\S+$/.test(correo)){$('err').textContent='Escribe tu correo: ahí te mandamos tu revista.';$('correo').focus();return}
         var origen=null;try{origen=JSON.parse(localStorage.getItem('endulcora_origen')||'null')}catch(e){}
-    var body={correo:correo,nombre:$('nombre').value,whatsapp:$('whatsapp').value,aceptaPromociones:$('promos').checked,ebookId:elegido,origen:origen,
+    var qs=new URLSearchParams(location.search);var utm={source:qs.get('utm_source')||'',medium:qs.get('utm_medium')||'',campaign:qs.get('utm_campaign')||''};
+    var body={utm:utm,correo:correo,nombre:$('nombre').value,whatsapp:$('whatsapp').value,aceptaPromociones:$('promos').checked,ebookId:elegido,origen:origen,
       perfil:{alcaldia:$('alcaldia').value,cumpleDia:$('cumpleDia').value,cumpleMes:$('cumpleMes').value},
       encuesta:{negocio:uno('negocio'),tipoNegocio:$('tipoNegocio').value,comoCalcula:uno('comoCalcula'),dificultades:varios('dificultades'),pagaria:uno('pagaria'),talleres:varios('talleres'),tallerOtro:$('tallerOtro').value,horarios:varios('horarios'),edad:uno('edad'),comoNosConocio:uno('comoNosConocio'),recetaDeseada:$('recetaDeseada').value,frenos:varios('frenos'),frenoOtro:$('frenoOtro').value}};
     var b=$('enviar');b.disabled=true;b.textContent='Enviando…';
