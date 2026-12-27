@@ -29,9 +29,9 @@ function cargar(){
     t('mv',d.meta.ventas);t('mo',d.meta.objetivo);
     $('barra').style.width=Math.min(100,d.meta.ventas*100/d.meta.objetivo)+'%';
     var pe=Math.min(98,d.equilibrio.objetivo*100/d.meta.objetivo);$('rEq').style.left=pe+'%';$('lEq').style.left=pe+'%';t('lEq','equilibrio '+d.equilibrio.objetivo);
-    t('kn',d.nuevas.pagina+d.nuevas.excel);t('knd','WhatsApp '+d.nuevas.excel+' · página '+d.nuevas.pagina);
-    t('ka',d.acompanantes.pagina+d.acompanantes.excel);t('kad','WhatsApp '+d.acompanantes.excel+' · página '+d.acompanantes.pagina);
-    t('kr',d.recompras.pagina+d.recompras.excel);
+    t('kn',d.nuevas.excel);t('knd','del Excel · pagos en línea en la página: '+d.nuevas.pagina);
+    t('ka',d.acompanantes.excel);t('kad','del Excel');
+    t('kr',d.recompras.excel);
     t('eq','Equilibrio (todo, recompras incluidas): '+d.equilibrio.ventas+' de '+d.equilibrio.objetivo+(d.equilibrio.ventas>=d.equilibrio.objetivo?' ✓':''));
     t('dc',money(d.dinero.cobradoTalleres+d.dinero.cobradoEbooks));t('dcd','talleres '+money(d.dinero.cobradoTalleres)+' · eBooks y otros '+money(d.dinero.cobradoEbooks));t('dp',money(d.dinero.porCobrar));
     var av=$('avisos');av.textContent='';(d.avisos||[]).forEach(function(a){av.appendChild(el('div','al '+a.nivel,a.texto))});$('bAvisos').hidden=!(d.avisos||[]).length;
