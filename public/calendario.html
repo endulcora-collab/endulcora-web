@@ -132,10 +132,9 @@ body { background: #FBF4E9; }
     <div>
       <p class="inline-flex items-center gap-2 rounded-full border border-crema/20 bg-white/10 px-4 py-1.5 font-ui text-[11px] font-700 uppercase tracking-[.22em] text-crema"><span class="h-1.5 w-1.5 rounded-full bg-flama"></span> Talleres presenciales · CDMX</p>
       <h1 class="mt-5 font-display text-5xl leading-[1] text-crema sm:text-6xl lg:text-7xl">Calendario<br><span class="texto-fuego-cal">de talleres</span></h1>
-      <p class="mt-5 max-w-lg text-[17px] leading-relaxed text-crema/75">Elige tu sede y tu taller, y aparta tu lugar en línea con $400. El resto ($649) lo liquidas el día del taller.</p>
+      <p class="mt-5 max-w-lg text-[17px] leading-relaxed text-crema/75">Elige tu sede y tu taller, y aparta tu lugar en línea con $400. El resto lo liquidas el día del taller.</p>
       <div class="mt-8 flex flex-wrap gap-3">
         <a href="#calendarioTarjeta" class="rounded-full bg-flama px-7 py-4 font-ui text-sm font-700 uppercase tracking-wider text-carbon">Ver fechas</a>
-        <a href="/membresia" class="rounded-full border border-crema/30 bg-white/5 px-7 py-4 font-ui text-sm font-700 uppercase tracking-wider text-crema">💜 Miembros: $600</a>
       </div>
     </div>
     <div class="grid gap-4">
@@ -382,5 +381,6 @@ fetch('/api/clase-gratis').then(r => r.json()).then(info => {
   if (!info.activo) document.querySelectorAll('a[href="/clase-gratis"]').forEach(a => a.remove());
 }).catch(() => {});
 </script>
+<script src="/js/sitio-endulcora.js"></script>
 </body>
 </html>
