@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-YZNFKC6PS8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-YZNFKC6PS8');
+  gtag('config', 'G-R0X7WJWFW6', { page_location: location.origin + location.pathname });
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tu carrito · Endulcora</title>
+
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.endulcora.com/">
+<meta name="theme-color" content="#1B0720">
+
+<!-- Verificacion del dominio en el Business Manager de Meta. Tiene que
+     vivir en el <head> de la pagina de inicio y quedarse aqui: si se
+     quita, Meta puede revocar la verificacion del dominio y con ella la
+     configuracion de prioridad de eventos. -->
+<meta name="facebook-domain-verification" content="nu3oyopwsq1ka4p2di7ow51v0s4tfo" />
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1302735011542499');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1302735011542499&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+<!-- Etiqueta de Google (Google Ads) -->
+<script>
+// 1) Guarda por 90 dias el identificador del clic en un anuncio de Google que
+//    venga en la URL (gclid en buscador/display, gbraid o wbraid cuando el
+//    clic viene de una app o de iOS). Se necesita al terminar la compra:
+//    el pago pasa por Mercado Pago y el comprador regresa despues, asi que
+//    sin esta cookie Google no sabria que la venta vino de un anuncio.
+(function(){
+  try{
+    var p = new URLSearchParams(location.search);
+    ['gclid','gbraid','wbraid'].forEach(function(k){
+      var v = p.get(k);
+      if(v) document.cookie = k + '=' + encodeURIComponent(v) + '; max-age=' + (90*24*60*60) + '; path=/; SameSite=Lax';
+    });
+  }catch(e){}
+})();
+// 2) Carga la etiqueta de Google. El ID (AW-...) vive en las variables del
+//    servidor, no en este archivo, para poder cambiarlo sin volver a
+//    desplegar el sitio. Si no hay ID configurado, no se carga nada.
+window.dataLayer = window.dataLayer || [];
+function gtag(){ dataLayer.push(arguments); }
+window.MEDICION = fetch('/api/medicion')
+  .then(function(r){ return r.json(); })
+  .then(function(cfg){
+    if(!cfg || !cfg.googleAdsId) return cfg || {};
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(cfg.googleAdsId);
+    document.head.appendChild(s);
+    gtag('js', new Date());
+    gtag('config', cfg.googleAdsId);
+    return cfg;
+  })
+  .catch(function(){ return {}; });
+</script>
+<!-- Fin etiqueta de Google -->
+
+<!-- Open Graph / Facebook / WhatsApp -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.endulcora.com/">
+<meta property="og:site_name" content="Endulcora · Estudio Gastronómico">
+<meta property="og:title" content="Endulcora · Estudio Gastronómico">
+<meta property="og:description" content="eBooks, hojas de costeo, apps y talleres en vivo para reposteros, banqueteros y emprendedores gastronómicos.">
+<meta property="og:image" content="https://www.endulcora.com/og-image.png">
+<meta property="og:locale" content="es_MX">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Endulcora · Estudio Gastronómico">
+<meta name="twitter:description" content="eBooks, hojas de costeo, apps y talleres en vivo para reposteros, banqueteros y emprendedores gastronómicos.">
+<meta name="twitter:image" content="https://www.endulcora.com/og-image.png">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/app/apple-touch-icon.png?v=2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Endulcora">
+<link rel="alternate icon" href="/favicon.svg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="/app-shell.js"></script>
+<script src="/js/ga-eventos.js" defer></script>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Poppins,sans-serif;background:#FBF4E9;color:#2a1a2e}a{color:inherit}
+.w{max-width:1160px;margin:0 auto;padding:0 20px}
+header{position:absolute;inset:0 0 auto 0;z-index:5}header .w{display:flex;align-items:center;justify-content:space-between;height:78px}header img{height:42px}
+nav{display:flex;gap:26px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#fff}nav a{text-decoration:none;opacity:.9}
+.hb{display:none;width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.15);color:#fff;font-size:22px;align-items:center;justify-content:center}
+.hero{position:relative;min-height:560px;display:flex;align-items:flex-end;background:url(img/Rosca1.jpg) center/cover;color:#fff}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,8,46,.55) 0%,rgba(40,8,46,.25) 35%,rgba(40,8,46,.92) 100%)}
+.hero .w{position:relative;padding-bottom:56px;width:100%}.k{color:#F6C744;font-weight:700;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+.hero h1{font-size:52px;line-height:1.05;margin:10px 0 14px;max-width:720px;font-weight:800}.hero p{font-size:17px;max-width:560px;opacity:.92;margin:0 0 24px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}.b{display:inline-block;padding:14px 24px;border-radius:99px;font-weight:700;text-decoration:none;font-size:14px}.by{background:#F6C744;color:#4E1454}.bg{background:#25D366;color:#fff}.bo{border:2px solid rgba(255,255,255,.7);color:#fff}
+section{padding:56px 0 0}h2{color:#4E1454;font-size:32px;margin:0;font-weight:800;line-height:1.15}.sub{color:#6b5b70;margin:6px 0 20px}
+.hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;margin-bottom:18px}.hd a{color:#7A2E7E;font-weight:700;font-size:14px;white-space:nowrap}
+.car{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 48px)/4);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.t{scroll-snap-align:start;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 8px 24px rgba(78,20,84,.08);display:flex;flex-direction:column}
+.t img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}.p{padding:14px 16px 16px;display:flex;flex-direction:column;flex:1}
+.meta{display:flex;gap:6px;flex-wrap:wrap}.f{background:#F6C744;color:#4E1454;font-weight:800;font-size:12px;padding:3px 10px;border-radius:99px}.s{background:#F4F0FA;color:#7A2E7E;font-weight:700;font-size:12px;padding:3px 10px;border-radius:99px}
+.t h3{margin:10px 0 2px;font-size:17px;color:#4E1454;line-height:1.25}.hr{margin:0;font-size:13px;color:#6b5b70}.pr{margin:6px 0 12px;font-size:14px;color:#2a1a2e}
+.wa{margin-top:auto;display:block;text-align:center;background:#25D366;color:#fff;font-weight:700;padding:12px;border-radius:99px;text-decoration:none;font-size:14px}
+.dip{display:grid;grid-template-columns:1.2fr 1fr 1fr;border-radius:24px;overflow:hidden;background:#4E1454;color:#fff;min-height:230px}.dip .tx{padding:30px}.dip h2{color:#F6C744}.dip img{width:100%;height:100%;object-fit:cover}.dip p{opacity:.9;margin:10px 0 18px}
+.rs{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}.r{background:#fff;border-radius:20px;padding:22px}.st{color:#F6C744;letter-spacing:2px}.r p{margin:8px 0 12px;line-height:1.55}.r b{color:#4E1454}
+.r.cta{background:#F4F0FA;display:flex;flex-direction:column;justify-content:center}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px}.box{background:#fff;border-radius:24px;padding:26px;display:flex;flex-direction:column}
+.eb{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}.eb img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px}
+.mem{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center;margin:16px 0}.mem img{width:150px;border-radius:10px;box-shadow:0 10px 24px rgba(0,0,0,.18);transform:rotate(-3deg)}
+.mem ul{margin:0;padding-left:18px;line-height:1.8}.box .b{align-self:flex-start;margin-top:auto}
+.renta{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;background:#fff;border-radius:24px;padding:26px 30px}.renta h2{font-size:24px}.renta p{margin:6px 0 0;color:#6b5b70}
+footer{margin-top:64px;background:#2a0d30;color:#e9dcec;padding:40px 0 30px;font-size:14px}footer .w{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:24px}footer img{height:46px}footer h4{color:#F6C744;margin:0 0 10px;font-size:13px;letter-spacing:.1em;text-transform:uppercase}footer a{display:block;text-decoration:none;margin:5px 0;opacity:.85}
+@media(max-width:760px){nav{display:none}.hb{display:flex}header img{height:34px}.hero{min-height:520px}.hero h1{font-size:34px}.hero p{font-size:15px}
+h2{font-size:25px}section{padding-top:40px}.car{grid-auto-columns:78%}.dip{grid-template-columns:1fr 1fr}.dip .tx{grid-column:1/-1;padding:24px}.dip img{height:150px}
+.rs{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:85%;overflow-x:auto}.dos{grid-template-columns:1fr}.mem{grid-template-columns:110px 1fr}.mem img{width:110px}.renta{grid-template-columns:1fr}footer .w{grid-template-columns:1fr 1fr}footer .w>div:first-child{grid-column:1/-1}
+.tt{text-decoration:none}.sinfoto{aspect-ratio:4/3;background:linear-gradient(135deg,#7A2E7E,#4E1454);color:#F6C744;font-weight:800;font-size:20px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}.hb{border:0;cursor:pointer}@media(max-width:760px){header nav.abierto{display:flex;flex-direction:column;position:absolute;top:70px;right:16px;background:#4E1454;padding:18px 22px;border-radius:16px;gap:14px;box-shadow:0 12px 30px rgba(0,0,0,.3)}</style>
+<meta name="robots" content="noindex">
+<style>
+body{margin:0;font-family:Poppins,system-ui,sans-serif;background:#F4F0FA;color:#2a1a2e}
+.top{background:#4E1454;padding:14px 18px;display:flex;align-items:center;justify-content:space-between}
+.top img{height:42px}.top a{color:#fff;font-size:13px;text-decoration:none}
+.caja{max-width:560px;margin:22px auto;background:#fff;border-radius:20px;padding:22px 18px}
+h1{color:#4E1454;font-size:24px;margin:0 0 12px}
+.fila{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #eee3f0;padding:12px 0}
+.fila p{margin:0}.t{font-weight:600;font-size:15px}.s{font-size:12px;color:#7b6b80}
+.ctl{display:flex;align-items:center;gap:6px;flex:none}
+.ctl button{width:32px;height:32px;border-radius:50%;border:1px solid #d9cde0;background:#fff;color:#4E1454;font-size:16px;cursor:pointer}
+.ctl .x{border:0;color:#c0262d}
+.tot{display:flex;justify-content:space-between;font-weight:800;color:#4E1454;margin:16px 0;font-size:17px}
+label span{font-size:12px;font-weight:600;color:#6b5b70;text-transform:uppercase;letter-spacing:.08em}
+input{width:100%;box-sizing:border-box;margin-top:6px;border:1px solid #d9cde0;border-radius:12px;padding:13px;font:inherit;font-size:16px}
+.btn{display:block;width:100%;margin-top:14px;border:0;border-radius:99px;background:#4E1454;color:#fff;font:inherit;font-weight:700;font-size:15px;padding:15px;cursor:pointer}
+.btn[disabled]{opacity:.6}
+.err{background:#fdecec;color:#a11;border-radius:12px;padding:12px;font-size:14px;margin-top:12px}
+.aviso{background:#fff6dc;border-radius:12px;padding:12px;font-size:14px;margin-bottom:12px}
+.vacio{color:#6b5b70}.vacio a{color:#4E1454;font-weight:700}
+.pie{font-size:13px;color:#6b5b70;margin-top:16px}.pie a{color:#1a8f4c;font-weight:700}
+[hidden]{display:none!important}
+</style>
+</head><body>
+<div class="top"><a href="/"><img src="/img/inicio/logo-blanco.png" alt="Endulcora"></a><a href="/ebooks">Seguir comprando</a></div>
+<div class="caja">
+<h1>Tu carrito</h1>
+<div id="aviso" class="aviso" hidden></div>
+<div id="lista"></div>
+<div id="pago" hidden>
+<div class="tot"><span>Total</span><span id="total"></span></div>
+<form id="form">
+<label><span>Correo para la entrega</span><input id="email" type="email" required placeholder="tu@correo.com" autocomplete="email"></label>
+<button class="btn" id="btn" type="submit">Ir a pagar con Mercado Pago</button>
+<div class="err" id="err" hidden></div>
+</form>
+</div>
+<p class="pie">¿Prefieres pedirlo por WhatsApp? <a href="https://wa.me/5215575933916?text=Hola%2C%20quiero%20comprar%20un%20eBook" target="_blank" rel="noopener">Escríbenos al 55 7593 3916</a>.</p>
+</div>
+<script>
+(function(){
+var C=[];try{C=JSON.parse(localStorage.getItem('endulcora_carrito')||'[]')}catch(e){C=[]}
+function guardar(){localStorage.setItem('endulcora_carrito',JSON.stringify(C))}
+function monto(n){return Number(n||0).toLocaleString('es-MX',{maximumFractionDigits:2})}
+function total(){return C.reduce(function(a,i){return a+i.precio*i.cantidad},0)}
+function cookie(n){var m=document.cookie.match(new RegExp('(?:^|; )'+n+'=([^;]*)'));return m?decodeURIComponent(m[1]):null}
+function pintar(){
+  var L=document.getElementById('lista');L.textContent='';
+  if(!C.length){L.innerHTML='<p class="vacio">Tu carrito está vacío. <a href="/ebooks">Ver eBooks</a></p>';document.getElementById('pago').hidden=true;return}
+  C.forEach(function(i){
+    var f=document.createElement('div');f.className='fila';
+    var a=document.createElement('div');var t=document.createElement('p');t.className='t';t.textContent=i.titulo;var s=document.createElement('p');s.className='s';s.textContent='$'+monto(i.precio)+' c/u';a.appendChild(t);a.appendChild(s);
+    var c=document.createElement('div');c.className='ctl';
+    [['−',-1],[String(i.cantidad),0],['+',1],['✕','x']].forEach(function(b){
+      if(b[1]===0){var sp=document.createElement('span');sp.textContent=b[0];c.appendChild(sp);return}
+      var bt=document.createElement('button');bt.type='button';bt.textContent=b[0];if(b[1]==='x'){bt.className='x';bt.setAttribute('aria-label','Quitar')}
+      bt.addEventListener('click',function(){if(b[1]==='x'){C=C.filter(function(x){return x!==i})}else{i.cantidad+=b[1];if(i.cantidad<=0)C=C.filter(function(x){return x!==i})}guardar();pintar()});
+      c.appendChild(bt)});
+    f.appendChild(a);f.appendChild(c);L.appendChild(f)});
+  document.getElementById('total').textContent='$'+monto(total())+' MXN';document.getElementById('pago').hidden=false;
+}
+var q=new URLSearchParams(location.search);
+if(q.get('pago')==='error'){var av=document.getElementById('aviso');av.textContent='El pago no se pudo completar. Tu carrito sigue guardado; puedes intentarlo otra vez.';av.hidden=false}
+pintar();
+fetch('/api/auth/session').then(function(r){return r.json()}).then(function(d){var e=document.getElementById('email');if(d&&d.user&&d.user.email&&!e.value)e.value=d.user.email}).catch(function(){});
+document.getElementById('form').addEventListener('submit',function(ev){
+  ev.preventDefault();var btn=document.getElementById('btn'),err=document.getElementById('err');err.hidden=true;btn.disabled=true;btn.textContent='Abriendo Mercado Pago…';
+  if(typeof fbq==='function')fbq('track','InitiateCheckout',{value:total(),currency:'MXN',num_items:C.reduce(function(a,i){return a+i.cantidad},0),content_ids:C.map(function(i){return String(i.id)}),content_type:'product'});
+  fetch('/api/checkout/preference',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items:C.map(function(i){return{tipo:i.tipo,id:i.id,titulo:i.titulo,cantidad:i.cantidad}}),email:document.getElementById('email').value.trim(),fbp:cookie('_fbp'),fbc:cookie('_fbc'),gclid:cookie('gclid'),gbraid:cookie('gbraid'),wbraid:cookie('wbraid')})})
+  .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'No se pudo iniciar el pago');location.href=d.url})})
+  .catch(function(e){err.textContent=e.message;err.hidden=false;btn.disabled=false;btn.textContent='Ir a pagar con Mercado Pago'});
+});
+})();
+</script>
+</body></html>

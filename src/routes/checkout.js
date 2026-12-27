@@ -239,7 +239,7 @@ router.post('/preference', async (req, res) => {
         external_reference: String(order.id),
         back_urls: {
           success: `${SITE_URL}/gracias?orden=${order.id}&token=${viewToken}`,
-          failure: `${SITE_URL}/?pago=error`,
+          failure: `${SITE_URL}/carrito?pago=error`,
           pending: `${SITE_URL}/gracias?orden=${order.id}&token=${viewToken}`,
         },
         auto_return: 'approved',
