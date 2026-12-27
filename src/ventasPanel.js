@@ -99,9 +99,8 @@ function resumen(rango) {
   // Atender hoy: máximo 3 avisos, solo si hay algo.
   const avisos = [];
   const en3 = hoyCdmx(3);
-  for (const p of proximos.filter((p) => p.fecha <= en3 && p.inscritos < MINIMO).sort((a, b) => a.fecha.localeCompare(b.fecha))) {
-    avisos.push({ nivel: 'rojo', texto: `${p.titulo} · ${p.fecha === hoy ? 'hoy' : p.fecha === hoyCdmx(1) ? 'mañana' : p.fecha} · ${p.sede}: ${p.inscritos} de ${MINIMO}. Decidir si se abre.` });
-  }
+  // Aviso de taller con menos de 3: apagado hasta tener los inscritos del Excel
+  // (con solo la página casi todos salen en 0 y engaña).
   const pend = store.getInscripcionesTaller().filter((i) => i.estadoPago === 'pendiente').length;
   if (pend) avisos.push({ nivel: 'amarillo', texto: `${pend} ${pend === 1 ? 'inscripción' : 'inscripciones'} con pago sin confirmar` });
   const ultimoExcel = store.getVentasExcelMeta();

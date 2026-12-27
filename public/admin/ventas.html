@@ -8,9 +8,9 @@
 <div class=bar><div id=barra style="width:0"></div><i id=rEq></i><i style="left:calc(100% - 2px)"></i></div><div class=lb><span id=lEq></span><span style="left:calc(100% - 24px)">meta</span></div>
 <div class=mini><div>Nuevas<b id=kn>–</b><em id=knd></em></div><div>Acompañantes<b id=ka>–</b><em id=kad></em></div><div>Recompras<b id=kr>–</b><em id=krd>no cuentan en la meta</em></div></div>
 <div style="font-size:11px;margin-top:8px;opacity:.95" id=eq></div></div>
-<div class=din><div><span>Cobrado en la página</span><b id=dc>–</b><span id=dcd></span></div><div><span>Por cobrar (saldos de talleres que vienen)</span><b id=dp>–</b></div></div>
+<div class=din><div><span>Cobrado en la página (solo página)</span><b id=dc>–</b><span id=dcd></span></div><div><span>Por cobrar (solo página; saldos de WhatsApp en el Excel)</span><b id=dp>–</b></div></div>
 <div class=c id=bAvisos hidden><h3>Atender hoy</h3><div id=avisos></div></div>
-<div class=c><h3>Próximos 7 días</h3><div id=prox></div></div>
+<div class=c><h3>Próximos 7 días <span style="font-weight:400;font-size:11px;color:#6b5b70">· solo inscritos por la página; los de WhatsApp están en el Excel</span></h3><div id=prox></div></div>
 <details><summary>Ventas de la página en este periodo</summary><div id=lista></div></details>
 <details><summary>Origen de las ventas nuevas de la página</summary><div id=orig></div></details>
 <details><summary>Cargar ventas del Excel (WhatsApp)</summary><p class=vac>Pega el CSV con encabezado <code>fecha_venta,ventas_nuevas,recompras,acompanantes</code> (como inscritos/Ventas_por_dia.csv). Solo conteos por día, sin nombres ni teléfonos. Una carga reemplaza los días que trae.</p><textarea id=csv placeholder="fecha_venta,ventas_nuevas,recompras,acompanantes&#10;2026-12-26,5,1,1"></textarea><button class=btn id=cargar type=button>Cargar</button> <span id=cmsg class=vac></span></details>
@@ -38,7 +38,7 @@ function cargar(){
     var px=$('prox');px.textContent='';
     if(!d.proximos.length)px.appendChild(el('p','vac','No hay talleres en los próximos 7 días.'));
     d.proximos.forEach(function(p){var row=el('div','tl');var a=el('div');a.appendChild(document.createTextNode(p.titulo));a.appendChild(el('small',null,fd(p.fecha)+' · '+p.sede+(p.horario?' · '+p.horario:'')));var cu=el('div','cup');var cb=el('div');cb.style.width=(p.cupo?Math.min(100,p.inscritos*100/p.cupo):0)+'%';cu.appendChild(cb);a.appendChild(cu);
-      var lleno=p.cupo&&p.inscritos>=p.cupo;var pill=el('span','pill '+(lleno?'g':p.inscritos<3?'r':'v'),lleno?'Lleno':p.inscritos<3?p.inscritos+' de 3':p.inscritos+' de '+p.cupo);row.appendChild(a);row.appendChild(pill);px.appendChild(row)});
+      var lleno=p.cupo&&p.inscritos>=p.cupo;var pill=el('span','pill g',lleno?'Lleno':p.inscritos+' por página');row.appendChild(a);row.appendChild(pill);px.appendChild(row)});
     var li=$('lista');li.textContent='';
     if(!d.ventasPagina.length)li.appendChild(el('p','vac','Sin ventas de la página en este periodo.'));else{var tb=el('table');var h=el('tr');['Día','Taller','Lugares','Tipo','Pago'].forEach(function(x){h.appendChild(el('th',null,x))});tb.appendChild(h);d.ventasPagina.forEach(function(v){var r=el('tr');[fd(v.dia)+' '+v.hora,v.taller+(v.fecha?' · '+fd(v.fecha):''),String(v.lugares),v.recompras?'Recompra':(v.acompanantes?'Nueva + '+v.acompanantes+' acomp.':'Nueva'),v.forma||'—'].forEach(function(x){r.appendChild(el('td',null,x))});tb.appendChild(r)});li.appendChild(tb)}
     var or=$('orig');or.textContent='';var ks=Object.keys(d.origen||{});if(!ks.length)or.appendChild(el('p','vac','Sin datos en este periodo.'));else{var t2=el('table');ks.sort(function(a,b){return d.origen[b]-d.origen[a]}).forEach(function(k){var r=el('tr');r.appendChild(el('td',null,k));r.appendChild(el('td',null,String(d.origen[k])));t2.appendChild(r)});or.appendChild(t2)}
