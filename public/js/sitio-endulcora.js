@@ -15,6 +15,10 @@
     '.se-h #carritoBadge{position:absolute;right:-4px;top:-4px;min-width:18px;height:18px;border-radius:9px;background:#F6C744;color:#2a0d30;font-size:10px;font-weight:700;display:none;place-items:center;padding:0 4px}' +
     '.se-h #carritoBadge:not(.hidden){display:grid}.se-h #carritoBadge.grid,.se-h #carritoBadge[style*=grid]{display:grid}' +
     '@media(max-width:900px){.se-h nav{display:none}.se-h .se-hb{display:flex}.se-h nav.abierto{display:flex;flex-direction:column;position:absolute;top:64px;right:16px;background:#4E1454;padding:18px 22px;border-radius:16px;gap:14px;box-shadow:0 12px 30px rgba(0,0,0,.3)}}' +
+    // Mismas letras y botones que el inicio.
+    'h1,h2,h3,.font-display,.font-titulo{font-family:Poppins,sans-serif!important;font-weight:800!important;letter-spacing:normal!important}' +
+    '.rounded-full.font-ui.uppercase[class*="px-"]{font-family:Poppins,sans-serif!important;text-transform:none!important;letter-spacing:normal!important;font-weight:700!important;font-size:15px!important}' +
+    '.rounded-full.bg-flama[class*="px-"],.rounded-full[class*="bg-[#F5A623]"]{background:#F6C744!important;color:#4E1454!important}' +
     '.se-f{background:#2a0d30;color:#e9dcec;padding:40px 0 30px;font-size:14px;font-family:Poppins,sans-serif;margin-top:48px}' +
     '.se-f .se-w{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:24px}' +
     '.se-f img{height:46px}.se-f h4{color:#F6C744;margin:0 0 10px;font-size:13px;letter-spacing:.1em;text-transform:uppercase}' +
@@ -22,6 +26,7 @@
     '@media(max-width:700px){.se-f .se-w{grid-template-columns:1fr 1fr}.se-f .se-w>div:first-child{grid-column:1/-1}}';
   function el(h) { var d = document.createElement('div'); d.innerHTML = h; return d.firstChild; }
   function iniciar() {
+    var fl = document.createElement('link'); fl.rel = 'stylesheet'; fl.href = 'https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&display=swap'; document.head.appendChild(fl);
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     var viejo = document.querySelector('body > header');
     if (viejo) {
