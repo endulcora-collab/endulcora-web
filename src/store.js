@@ -378,6 +378,29 @@ async function init() {
   if (res.rows.length) {
     data = res.rows[0].data;
     let changed = false;
+    // 27 dic 2026: el Paquete completo de Velas (producto 4) entregaba el
+    // eBook viejo. Se cambia SOLO el PDF de dentro del zip por la Versión 2027
+    // (la misma del eBook suelto, producto 60); lo demás del zip se queda.
+    if (!data._migPaqueteVelas2027) {
+      try {
+        const prod = (data.products || []).find((p) => p.id === 4);
+        const nuevoPdf = path.join(__dirname, '..', 'seed-archivos', 'velas-comestibles', 'Velas_Comestibles_Endulcora.pdf');
+        const actual = prod && prod.archivo ? path.join(UPLOAD_DIR, path.basename(prod.archivo)) : null;
+        if (actual && fs.existsSync(actual) && fs.existsSync(nuevoPdf)) {
+          const JSZip = require('jszip');
+          const zip = await JSZip.loadAsync(fs.readFileSync(actual));
+          Object.keys(zip.files).filter((n) => /\.pdf$/i.test(n)).forEach((n) => zip.remove(n));
+          zip.file('Velas_Comestibles_Endulcora_Version_2027.pdf', fs.readFileSync(nuevoPdf));
+          const destino = `${crypto.randomUUID()}.zip`;
+          fs.writeFileSync(path.join(UPLOAD_DIR, destino), await zip.generateAsync({ type: 'nodebuffer', compression: 'DEFLATE' }));
+          prod.archivoAnterior = prod.archivo;
+          prod.archivo = `/uploads/${destino}`;
+          console.log('[store] Paquete de Velas actualizado a la Versión 2027.');
+        }
+      } catch (e) { console.error('[store] No se pudo actualizar el paquete de Velas:', e.message); }
+      data._migPaqueteVelas2027 = true;
+      changed = true;
+    }
     // Historial de masterclasses (Manuel, 13 nov 2026): cada masterclass
     // queda dada de alta con su fecha, horarios, etiqueta y recetario, para
     // que una nueva solo sea "alta + activar" desde /admin. Siembra las dos
