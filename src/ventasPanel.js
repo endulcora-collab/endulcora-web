@@ -26,10 +26,11 @@ function rangoFechas(rango) {
   return { desde: hoy, hasta: hoy, dias: 1 };
 }
 
-// Las capturadas a mano en el admin (o marcadas como del Excel) ya vienen en
-// el Excel: se cuentan una sola vez, del lado del Excel.
+// Solo el pago en línea es venta propia de la página. Los registros de
+// /inscripcion-taller (transferencia) y las capturas manuales también los
+// anota el equipo en el Excel: se cuentan una vez, del lado del Excel.
 function esDelExcel(i) {
-  return /excel/i.test(String(i.formaPago || '')) || /registro manual/i.test(String(i.comoSeEntero || ''));
+  return !/pago en l[ií]nea|mercado ?pago/i.test(String(i.comoSeEntero || '') + ' ' + String(i.formaPago || ''));
 }
 function esRecompra(i) {
   return /saldo|a favor|ver /i.test(String(i.formaPago || '')) || (num(i.montoAnticipo) === 0 && num(i.montoPagado) === 0);
