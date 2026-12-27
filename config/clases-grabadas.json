@@ -61,6 +61,35 @@
       "youtube": "WXq_AyE1kP4",
       "grabada": "2023-09-11",
       "recetario": "tiramisu.pdf"
+    },
+    {
+      "slug": "arepas",
+      "tipo": "gratis",
+      "titulo": "Arepas",
+      "subtitulo": "Clase de colaboradores",
+      "youtube": "6MbyJWwf92E",
+      "grabada": "2022-10-08",
+      "duracion": "1 h",
+      "chef": "Chef Luis",
+      "recetario": "arepas.pdf",
+      "ebook": {
+        "titulo": "Cocina Argentina",
+        "precio": 150,
+        "url": "/ebooks/cocina-argentina"
+      },
+      "publicada": "2026-12-29"
+    },
+    {
+      "slug": "mueganos",
+      "tipo": "gratis",
+      "titulo": "Muéganos",
+      "subtitulo": "Clase de colaboradores",
+      "youtube": "D_6j7WUI-4U",
+      "grabada": "2022-10-11",
+      "duracion": "1 h",
+      "chef": "Chef Luis",
+      "recetario": "mueganos.pdf",
+      "publicada": "2027-01-05"
     }
   ]
 }
