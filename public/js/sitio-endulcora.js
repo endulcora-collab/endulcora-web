@@ -2,7 +2,7 @@
 // tenían el diseño anterior: calendario, eBooks/tienda y membresía (27 dic 2026).
 (function () {
   var WA = 'https://wa.me/5215575933916';
-  var MENU = [['Talleres', '/#talleres'], ['Calendario', '/calendario'], ['Diplomados', WA], ['eBooks', '/ebooks'], ['Membresía', '/membresia'], ['Reseñas', '/resenas'], ['Receta gratis', '/receta-gratis/velas-comestibles']];
+  var MENU = [['Talleres', '/#talleres'], ['WhatsApp', WA], ['Calendario', '/calendario'], ['Diplomados', WA], ['eBooks', '/ebooks'], ['Membresía', '/membresia'], ['Reseñas', '/resenas'], ['Receta gratis', '/receta-gratis/velas-comestibles']];
   var css = '' +
     '.se-h{position:sticky;top:0;z-index:60;background:#4E1454;font-family:Poppins,sans-serif}' +
     '.se-h .se-w{max-width:1120px;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;height:68px;gap:12px}' +
@@ -19,6 +19,8 @@
     'h1,h2,h3,.font-display,.font-titulo{font-family:Poppins,sans-serif!important;font-weight:800!important;letter-spacing:normal!important}' +
     '.rounded-full.font-ui.uppercase[class*="px-"]{font-family:Poppins,sans-serif!important;text-transform:none!important;letter-spacing:normal!important;font-weight:700!important;font-size:15px!important}' +
     '.rounded-full.bg-flama[class*="px-"],.rounded-full[class*="bg-[#F5A623]"]{background:#F6C744!important;color:#4E1454!important}' +
+    // Sin botón flotante de WhatsApp (el inicio no lo tiene y tapaba texto y botones): WhatsApp va en el menú y el pie.
+    '#whatsappFlotante,.whatsapp-flotante,a.fixed[class*="bg-[#25D366]"]{display:none!important}' +
     '.se-f{background:#2a0d30;color:#e9dcec;padding:40px 0 30px;font-size:14px;font-family:Poppins,sans-serif;margin-top:48px}' +
     '.se-f .se-w{max-width:1120px;margin:0 auto;padding:0 20px;display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:24px}' +
     '.se-f img{height:46px}.se-f h4{color:#F6C744;margin:0 0 10px;font-size:13px;letter-spacing:.1em;text-transform:uppercase}' +
