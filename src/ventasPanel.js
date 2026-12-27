@@ -67,8 +67,10 @@ function resumen(rango) {
   const nuevas = { pagina: s(pag, 'nuevas'), excel: s(exc, 'nuevas') };
   const acomp = { pagina: s(pag, 'acompanantes'), excel: s(exc, 'acompanantes') };
   const recomp = { pagina: s(pag, 'recompras'), excel: s(exc, 'recompras') };
-  const metaVentas = nuevas.pagina + nuevas.excel + acomp.pagina + acomp.excel;
-  const total = metaVentas + recomp.pagina + recomp.excel;
+  // Manda el Excel: el equipo también anota ahí los pagos en línea, así que
+  // la página solo se muestra como dato («de esas, N por la página»).
+  const metaVentas = nuevas.excel + acomp.excel;
+  const total = metaVentas + recomp.excel;
 
   // Dinero de la página (el Excel no trae montos por día).
   let cobradoEbooks = 0;
