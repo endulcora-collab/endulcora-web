@@ -78,6 +78,23 @@
         "precio": 150,
         "url": "/ebooks/dulces-mexicanos-tradicionales"
       }
+    },
+    {
+      "slug": "sangria",
+      "tipo": "gratis",
+      "titulo": "Sangría",
+      "subtitulo": "Clase de colaboradores",
+      "youtube": "PVLxe9hve_Q",
+      "grabada": "2022-07-16",
+      "duracion": "30 min",
+      "chef": "Chef Luis",
+      "recetario": "sangria.pdf",
+      "ebook": {
+        "titulo": "Coctelería de Barrio",
+        "precio": 150,
+        "url": "/ebooks/cocteleria-de-barrio"
+      },
+      "publicada": "2027-01-05T18:00"
     }
   ]
 }
