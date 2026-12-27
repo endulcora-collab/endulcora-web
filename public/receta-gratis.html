@@ -197,6 +197,7 @@ input[type=text],input[type=tel],input[type=email]{width:100%;padding:14px;margi
       token = d.token; nombre = d.nombre;
       if ($('correo').value) $('correoCompra').value = $('correo').value;
       try { localStorage.setItem(LS, JSON.stringify({ token, nombre, correo: $('correo').value })); } catch (_) {}
+      (function(c,w){try{if(typeof fbq!=='function')return;var p=String(w||'').replace(/\D/g,'');if(p.length===10)p='52'+p;var d={};if(c&&/@/.test(c))d.em=String(c).trim().toLowerCase();if(p.length>=12)d.ph=p;if(d.em||d.ph)fbq('init','1302735011542499',d);}catch(e){}})($('correo').value, $('whatsapp').value);
       if (typeof fbq === 'function') fbq('track', 'Lead', { content_category: 'receta-gratis', content_name: slug });
       abrirVisor();
     } catch (err) { txt($('err1'), err.message); }

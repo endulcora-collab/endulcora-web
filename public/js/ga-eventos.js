@@ -10,9 +10,15 @@
   }
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
-    if (!a || typeof window.gtag !== 'function') return;
+    if (!a) return;
     var t = tipo(a.href);
     if (!t) return;
+    // Píxel de Meta: «Contact» en cada clic a WhatsApp (no en los links de
+    // comunidades). Sin datos personales.
+    if (t === 'clic_whatsapp' && typeof window.fbq === 'function' && !/chat\.whatsapp\.com/.test(a.href)) {
+      try { window.fbq('track', 'Contact', { content_category: location.pathname.split('/')[1] || 'inicio' }); } catch (_) {}
+    }
+    if (typeof window.gtag !== 'function') return;
     var u;
     try { u = new URL(a.href, location.href); } catch (_) { return; }
     window.gtag('event', t, {
