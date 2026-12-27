@@ -25,7 +25,9 @@ const hoyCdmx = () => new Date(Date.now() - 6 * 3600 * 1000).toISOString().slice
 function todas() {
   try { return JSON.parse(fs.readFileSync(ARCHIVO, 'utf8')).clases || []; } catch (_) { return []; }
 }
-const publicadas = () => todas().filter((c) => (c.publicada || '') <= hoyCdmx());
+// «publicada» puede llevar hora de CDMX («2026-12-29T18:00»): sale a esa hora, no a medianoche.
+const ahoraCdmx = () => new Date(Date.now() - 6 * 3600 * 1000).toISOString().slice(0, 16);
+const publicadas = () => todas().filter((c) => (c.publicada || '') <= ahoraCdmx());
 const usuarioDe = (req) => (req.session && req.session.userId ? store.getUserById(req.session.userId) : null);
 const esAdmin = (req) => !!(req.session && req.session.isAdmin);
 const esMiembro = (u) => !!(u && u.membresiaEstado === 'activa');
