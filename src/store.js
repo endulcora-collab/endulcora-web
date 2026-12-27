@@ -2248,6 +2248,20 @@ async function init() {
       data._migMover23a26dic = true;
       changed = true;
     }
+    // 27 dic 2026: fechas a las que les cambiaron el nombre y se quedaron con
+    // el link viejo (Coctelería, Repostería Canábica). El link nuevo sale del
+    // nombre; el viejo queda en slugsAnteriores y redirige (301).
+    if (!data._migSlugsConNombre) {
+      for (const id of [571, 629, 579, 635, 587, 595, 666, 670]) {
+        const ses = (data.sesionesTaller || []).find((x) => x.id === id);
+        if (!ses || !ses.titulo) continue;
+        const viejo = ses.slug;
+        const nuevo = slugUnicoSesionTaller(data, ses.titulo, ses.id);
+        if (nuevo && nuevo !== viejo) { ses.slugsAnteriores = [...(ses.slugsAnteriores || []), viejo]; ses.slug = nuevo; }
+      }
+      data._migSlugsConNombre = true;
+      changed = true;
+    }
     if (!data._migCambioFechaInscripcion254) {
       const ins = (data.inscripcionesTaller || []).find((i) => i.id === 254 && i.sesionTallerId === 540);
       const destino = data.sesionesTaller.find((s) => s.id === 534);
@@ -3580,7 +3594,8 @@ module.exports = {
   },
   getSesionTallerPorSlug(slug) {
     const data = load();
-    const item = data.sesionesTaller.find((s) => s.slug === slug);
+    const item = data.sesionesTaller.find((s) => s.slug === slug)
+      || data.sesionesTaller.find((s) => Array.isArray(s.slugsAnteriores) && s.slugsAnteriores.includes(slug));
     if (!item) return null;
     return conTemario({ ...item, cupoRestante: cupoRestanteTaller(data, item.id) });
   },
@@ -3627,7 +3642,9 @@ module.exports = {
       // links ya compartidos) — solo si lo piden explicitamente.
     }
     if (typeof patch.slug === 'string' && patch.slug.trim()) {
+      const anterior = item.slug;
       item.slug = slugUnicoSesionTaller(data, patch.slug, item.id);
+      if (anterior && anterior !== item.slug) item.slugsAnteriores = [...(item.slugsAnteriores || []), anterior];
     }
     if (typeof patch.estado === 'string') item.estado = patch.estado;
     if (typeof patch.fecha === 'string') item.fecha = patch.fecha;

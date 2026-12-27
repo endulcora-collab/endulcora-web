@@ -502,6 +502,11 @@ app.get('/talleres/:slug', (req, res) => {
   if (!sesion || sesion.cancelado) {
     return res.status(404).sendFile(path.join(__dirname, 'public', '404.html'));
   }
+  // Link viejo de una fecha que cambió de nombre: manda al link nuevo.
+  if (sesion.slug !== req.params.slug) {
+    const q = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : '';
+    return res.redirect(301, `/talleres/${sesion.slug}${q}`);
+  }
   let html;
   try {
     html = fs.readFileSync(path.join(__dirname, 'public', 'taller.html'), 'utf8');

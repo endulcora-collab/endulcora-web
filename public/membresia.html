@@ -1494,6 +1494,7 @@ fetch('/api/clase-gratis').then(r => r.json()).then(info => {
 // Vistas previas (portada = página 1 del visor) de recetarios y revista.
 (function(){const cargar=()=>document.querySelectorAll('img[data-vista]').forEach(i=>{if(!i.src&&i.offsetParent!==null)i.src=i.dataset.vista;});setInterval(cargar,1500);document.addEventListener('DOMContentLoaded',cargar);})();
 </script>
+<script src="/js/wa-flotante.js" defer></script>
 <script src="/js/sitio-endulcora.js"></script>
 </body>
 </html>
