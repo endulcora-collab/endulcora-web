@@ -90,6 +90,20 @@ function resumen(rango) {
       const inscritos = cupo && x.cupoRestante != null ? Math.max(0, cupo - Number(x.cupoRestante)) : 0;
       return { titulo: x.titulo, fecha: String(x.fecha).slice(0, 10), horario: x.horario || '', sede: sedes[x.sedeId] || '', inscritos, cupo };
     });
+  // Inscritos del Excel por taller (inscritos/Inscritos_por_taller.csv): ya
+  // incluye a quien se registró en la página, así que no se suma la página.
+  const norm = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z ]/g, ' ').split(/\s+/).filter((w) => w.length > 3);
+  const ipt = store.getInscritosPorTaller();
+  let proximosExcel = null;
+  let excelCobrar = null;
+  if (ipt.filas.length) {
+    proximosExcel = ipt.filas.filter((f) => f.fecha >= hoy && f.fecha <= en7).map((f) => {
+      const w = norm(f.taller);
+      const ses = proximos.find((x) => x.fecha === f.fecha && (x.sede || '').slice(0, 4) === String(f.sede).slice(0, 4) && norm(x.titulo).some((y) => w.includes(y)));
+      return { titulo: f.taller, fecha: f.fecha, horario: ses ? ses.horario : '', sede: f.sede, inscritos: f.inscritos, cupo: ses ? ses.cupo : 0, porCobrar: f.por_cobrar };
+    });
+    excelCobrar = ipt.filas.filter((f) => f.fecha >= hoy).reduce((a, f) => a + f.por_cobrar, 0);
+  }
   let porCobrar = 0;
   for (const i of store.getInscripcionesTaller()) {
     if (i.estadoPago === 'cancelado') continue;
@@ -101,6 +115,11 @@ function resumen(rango) {
   const en3 = hoyCdmx(3);
   // Aviso de taller con menos de 3: apagado hasta tener los inscritos del Excel
   // (con solo la página casi todos salen en 0 y engaña).
+  if (proximosExcel) {
+    for (const p of proximosExcel.filter((p) => p.fecha <= en3 && p.inscritos < MINIMO).sort((a, b) => a.fecha.localeCompare(b.fecha))) {
+      avisos.push({ nivel: 'rojo', texto: `${p.titulo} · ${p.fecha === hoy ? 'hoy' : p.fecha === hoyCdmx(1) ? 'mañana' : p.fecha} · ${p.sede}: ${p.inscritos} de ${MINIMO}. Decidir si se abre.` });
+    }
+  }
   const pend = store.getInscripcionesTaller().filter((i) => i.estadoPago === 'pendiente').length;
   if (pend) avisos.push({ nivel: 'amarillo', texto: `${pend} ${pend === 1 ? 'inscripción' : 'inscripciones'} con pago sin confirmar` });
   const ultimoExcel = store.getVentasExcelMeta();
@@ -117,9 +136,11 @@ function resumen(rango) {
     meta: { objetivo: META_DIA * dias, ventas: metaVentas },
     equilibrio: { objetivo: EQUILIBRIO_DIA * dias, ventas: total },
     nuevas, acompanantes: acomp, recompras: recomp,
-    dinero: { cobradoTalleres, cobradoEbooks, porCobrar },
+    dinero: { cobradoTalleres, cobradoEbooks, porCobrar: excelCobrar != null ? excelCobrar : porCobrar, porCobrarFuente: excelCobrar != null ? 'excel' : 'pagina' },
+    proximosFuente: proximosExcel ? 'excel' : 'pagina',
+    talleresExcel: ipt.meta,
     avisos: avisos.slice(0, 3),
-    proximos: proximos.sort((a, b) => a.fecha.localeCompare(b.fecha) || a.horario.localeCompare(b.horario)),
+    proximos: (proximosExcel || proximos).sort((a, b) => a.fecha.localeCompare(b.fecha) || a.horario.localeCompare(b.horario)),
     ventasPagina: pag.sort((a, b) => (b.dia + b.hora).localeCompare(a.dia + a.hora)).map(({ pendiente, ...x }) => x),
     ventasExcel: exc,
     origen,
@@ -152,4 +173,20 @@ function cargarExcel(entrada) {
   return { filas: limpias.length };
 }
 
-module.exports = { resumen, cargarExcel };
+function cargarTalleres(texto) {
+  const lineas = String(texto || '').trim().split(/\r?\n/);
+  const enc = lineas.shift().split(',').map((x) => x.trim().toLowerCase());
+  const c = (n) => enc.indexOf(n);
+  const filas = [];
+  for (const l of lineas) {
+    const v = l.split(',');
+    const fecha = (v[c('fecha')] || '').trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) continue;
+    filas.push({ fecha, taller: (v[c('taller')] || '').trim().slice(0, 80), sede: (v[c('sede')] || '').trim().slice(0, 40), inscritos: Math.max(0, parseInt(v[c('inscritos')], 10) || 0), cobrado: num(v[c('cobrado')]), por_cobrar: num(v[c('por_cobrar')]) });
+  }
+  if (!filas.length) throw new Error('No encontré filas con fecha (AAAA-MM-DD).');
+  store.setInscritosPorTaller(filas);
+  return { filas: filas.length };
+}
+
+module.exports = { resumen, cargarExcel, cargarTalleres };
