@@ -368,6 +368,8 @@ async function persistirAhora() {
 
 const TEXTO_VELAS_MEMBRESIA = '**¿Quieres calcular el costo y el precio de tus velas?** La calculadora de costos y las herramientas para emprender están en la **membresía Endulcora**: Básica $100 al mes (calculadora de costos básica) o Plus $199 al mes (calculadora completa, cotizador por WhatsApp y hoja de producción e insumos). Empiezas con 7 días gratis en www.endulcora.com/membresia.';
 
+const TEXTO_EBOOK_MEMBRESIA = '**¿Quieres calcular el costo y el precio de lo que vendes?** La calculadora de costos y las herramientas para emprender están en la **membresía Endulcora**: Básica $100 al mes (calculadora de costos básica) o Plus $199 al mes (calculadora completa, cotizador por WhatsApp y hoja de producción e insumos). Empiezas con 7 días gratis en www.endulcora.com/membresia.';
+
 async function init() {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS app_data (
@@ -380,6 +382,33 @@ async function init() {
   if (res.rows.length) {
     data = res.rows[0].data;
     let changed = false;
+    // 27 dic 2026 (la persona: «a partir de ya no se entrega ni la
+    // calculadora ni la aplicación»): todos los eBooks quedan solo en PDF.
+    // Su app deja de ir incluida, y su Excel, app y Paquete completo salen
+    // de la venta (el link manda al eBook). Quien ya compró conserva lo que
+    // tenía. Reversible: incluyeAnterior y retiradoA.
+    if (!data._migEbooksSoloPdf) {
+      try {
+        const prods = data.products || [];
+        const norm = (t) => (t || '').trim().toLowerCase();
+        prods.filter((e) => e.categoria === 'ebook' && !e.ocultoEnCatalogo && !e.esPaquete && Array.isArray(e.incluye) && e.incluye.length).forEach((ebook) => {
+          ebook.incluyeAnterior = ebook.incluye;
+          ebook.incluye = [];
+          ebook.productosRelacionados = [];
+          if (!/membres/i.test(ebook.descripcionLarga || '')) ebook.descripcionLarga = (ebook.descripcionLarga || '') + '\n\n' + TEXTO_EBOOK_MEMBRESIA;
+          const t = norm(ebook.titulo);
+          prods.forEach((x) => {
+            const tx = norm(x.titulo);
+            if (x.id !== ebook.id && (tx === `anexo excel · ${t}` || tx === `app · ${t}` || tx === `${t} · paquete completo`)) {
+              x.ocultoEnCatalogo = true;
+              x.retiradoA = ebook.id;
+            }
+          });
+        });
+      } catch (e) { console.error('[store] No se pudieron dejar los eBooks solo en PDF:', e.message); }
+      data._migEbooksSoloPdf = true;
+      changed = true;
+    }
     // 27 dic 2026 (la persona): Velas ya no entrega Excel ni app, solo el
     // PDF Versión 2027. El Paquete completo (producto 4) sale de la venta y
     // su página manda al eBook suelto (60); quien ya lo compró descarga la
