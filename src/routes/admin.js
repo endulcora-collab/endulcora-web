@@ -168,6 +168,10 @@ router.delete('/api/media/:id', requireAdmin, (req, res) => {
 const push = require('../push');
 // Solo lectura (23 dic 2026): tamaño y huella SHA-256 del archivo que sirve
 // cada eBook, para comprobar reemplazos sin bajar el PDF. No da links.
+router.get('/api/ventas-panel', requireAdmin, (req, res) => res.json(require('../ventasPanel').resumen(String(req.query.rango || 'hoy'))));
+router.post('/api/ventas-panel/excel', requireAdmin, express.text({ type: ['text/*', 'application/csv'], limit: '200kb' }), (req, res) => {
+  try { res.json(require('../ventasPanel').cargarExcel(typeof req.body === 'string' ? req.body : (req.body && req.body.filas))); } catch (e) { res.status(400).json({ error: e.message }); }
+});
 router.get('/api/opinion', requireAdminOLectura, (req, res) => {
   const o = require('../opinionTaller');
   if (req.query.formato === 'csv') { res.type('text/csv'); res.set('Content-Disposition', 'attachment; filename="encuesta_talleres.csv"'); return res.send('\ufeff' + o.csv()); }

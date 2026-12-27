@@ -4944,6 +4944,18 @@ module.exports = {
     save(data);
     return item;
   },
+  // Ventas del Excel (WhatsApp) por día para /admin/ventas.html (26 dic 2026).
+  // Solo conteos, sin datos de clientes. Una carga reemplaza los días que trae.
+  setVentasExcelPorDia(filas) {
+    const data = load();
+    const porDia = Object.fromEntries((data.ventasExcelPorDia || []).map((f) => [f.fecha, f]));
+    for (const f of filas) porDia[f.fecha] = f;
+    data.ventasExcelPorDia = Object.values(porDia).sort((a, b) => a.fecha.localeCompare(b.fecha));
+    data.ventasExcelMeta = { cargadoEn: new Date().toISOString(), filas: filas.length };
+    save();
+  },
+  getVentasExcelPorDia() { return load().ventasExcelPorDia || []; },
+  getVentasExcelMeta() { return load().ventasExcelMeta || null; },
   // Encuesta de satisfacción de talleres (src/opinionTaller.js, 26 dic 2026).
   addOpinionTaller(r) {
     const data = load();

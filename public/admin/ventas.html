@@ -1,0 +1,51 @@
+<!doctype html><html lang=es><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content=noindex><title>Ventas · Endulcora</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel=stylesheet>
+<style>body{margin:0;font-family:Poppins,sans-serif;background:#F4F0FA;color:#2a1a2e;padding:14px;max-width:620px;margin:0 auto}h1{color:#4E1454;font-size:19px;margin:0}.s{font-size:11px;color:#6b5b70;margin:2px 0 10px}.f{display:flex;gap:6px;margin-bottom:10px;overflow:auto}.f button{background:#fff;border:1px solid #d9cde0;border-radius:99px;padding:6px 12px;font:inherit;font-size:12px;color:#4E1454;white-space:nowrap;cursor:pointer}.f .on{background:#4E1454;color:#fff}.c{background:#fff;border-radius:16px;padding:14px;margin-bottom:10px}.big{background:linear-gradient(135deg,#4E1454,#7A2E7E);color:#fff}.big b.n{font-size:40px;display:block;line-height:1.1}.big small{font-size:12px;opacity:.9}.bar{position:relative;height:12px;background:rgba(255,255,255,.25);border-radius:6px;margin:12px 0 4px}.bar div{height:12px;background:#F6C744;border-radius:6px;max-width:100%}.bar i{position:absolute;top:-4px;width:2px;height:20px;background:#fff}.lb{position:relative;height:14px;font-size:10px;opacity:.85}.lb span{position:absolute;transform:translateX(-50%);white-space:nowrap}.mini{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:12px}.mini div{background:rgba(255,255,255,.12);border-radius:10px;padding:8px;font-size:11px}.mini b{font-size:18px;display:block}.mini em{font-style:normal;font-size:10px;opacity:.85}.din{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}.din div{background:#fff;border-radius:14px;padding:12px}.din b{display:block;font-size:20px;color:#4E1454}.din span{font-size:11px;color:#6b5b70}h3{margin:0 0 8px;font-size:14px;color:#4E1454}.al{border-left:4px solid #d33;background:#faf7fc;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:6px}.al.amarillo{border-color:#F6C744}.tl{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #f0e8f3;font-size:13px}.tl small{display:block;color:#6b5b70;font-size:11px}.pill{border-radius:99px;padding:3px 9px;font-size:11px;font-weight:700;white-space:nowrap}.r{background:#fdecec;color:#b11}.v{background:#e7f7ee;color:#1a8f4c}.g{background:#eee;color:#555}.cup{height:6px;background:#eee;border-radius:3px;margin-top:4px;width:120px}.cup div{height:6px;border-radius:3px;background:#7A2E7E}details{background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:10px}summary{font-weight:700;color:#4E1454;font-size:13px;cursor:pointer}table{width:100%;font-size:12px;border-collapse:collapse;margin-top:8px}td,th{padding:5px 4px;border-bottom:1px solid #f0e8f3;text-align:left}th{color:#6b5b70;font-weight:600}#msg{color:#c0262d;font-size:13px}textarea{width:100%;box-sizing:border-box;min-height:90px;border:1px solid #d9cde0;border-radius:10px;padding:8px;font:12px monospace}.btn{border:0;border-radius:99px;background:#4E1454;color:#fff;font:inherit;font-weight:700;padding:9px 16px;margin-top:8px;cursor:pointer}.vac{font-size:13px;color:#6b5b70}</style></head><body>
+<h1>Ventas</h1><div class=s id=sub>WhatsApp (Excel) + página</div>
+<div class=f id=rangos><button data-r=hoy class=on>Hoy</button><button data-r=ayer>Ayer</button><button data-r=7d>7 días</button><button data-r=mes>Mes</button></div>
+<p id=msg></p>
+<div class="c big"><small>Ventas nuevas por redes (acompañantes incluidos)</small><b class=n><span id=mv>–</span> <span style="font-size:20px">/ <span id=mo>10</span></span></b>
+<div class=bar><div id=barra style="width:0"></div><i id=rEq></i><i style="left:calc(100% - 2px)"></i></div><div class=lb><span id=lEq></span><span style="left:calc(100% - 24px)">meta</span></div>
+<div class=mini><div>Nuevas<b id=kn>–</b><em id=knd></em></div><div>Acompañantes<b id=ka>–</b><em id=kad></em></div><div>Recompras<b id=kr>–</b><em id=krd>no cuentan en la meta</em></div></div>
+<div style="font-size:11px;margin-top:8px;opacity:.95" id=eq></div></div>
+<div class=din><div><span>Cobrado en la página</span><b id=dc>–</b><span id=dcd></span></div><div><span>Por cobrar (saldos de talleres que vienen)</span><b id=dp>–</b></div></div>
+<div class=c id=bAvisos hidden><h3>Atender hoy</h3><div id=avisos></div></div>
+<div class=c><h3>Próximos 7 días</h3><div id=prox></div></div>
+<details><summary>Ventas de la página en este periodo</summary><div id=lista></div></details>
+<details><summary>Origen de las ventas nuevas de la página</summary><div id=orig></div></details>
+<details><summary>Cargar ventas del Excel (WhatsApp)</summary><p class=vac>Pega el CSV con encabezado <code>fecha_venta,ventas_nuevas,recompras,acompanantes</code> (como inscritos/Ventas_por_dia.csv). Solo conteos por día, sin nombres ni teléfonos. Una carga reemplaza los días que trae.</p><textarea id=csv placeholder="fecha_venta,ventas_nuevas,recompras,acompanantes&#10;2026-12-26,5,1,1"></textarea><button class=btn id=cargar type=button>Cargar</button> <span id=cmsg class=vac></span></details>
+<script>
+(function(){
+var R='hoy';
+function $(i){return document.getElementById(i)}
+function t(i,v){$(i).textContent=v}
+function money(n){return '$'+Math.round(n||0).toLocaleString('es-MX')}
+function fd(s){var p=s.split('-');return ['dom','lun','mar','mié','jue','vie','sáb'][new Date(+p[0],p[1]-1,+p[2]).getDay()]+' '+(+p[2])+' '+['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][p[1]-1]}
+function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function cargar(){
+  fetch('/admin/api/ventas-panel?rango='+R,{credentials:'same-origin'}).then(function(r){if(r.status===401||r.status===403)throw new Error('Entra primero al panel en /admin.');return r.json()}).then(function(d){
+    t('msg','');
+    t('sub','WhatsApp (Excel) + página · '+(d.desde===d.hasta?fd(d.desde):fd(d.desde)+' a '+fd(d.hasta))+(d.excel&&d.excel.cargadoEn?' · Excel cargado '+new Date(d.excel.cargadoEn).toLocaleString('es-MX',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'}):' · Excel sin cargar'));
+    t('mv',d.meta.ventas);t('mo',d.meta.objetivo);
+    $('barra').style.width=Math.min(100,d.meta.ventas*100/d.meta.objetivo)+'%';
+    var pe=Math.min(98,d.equilibrio.objetivo*100/d.meta.objetivo);$('rEq').style.left=pe+'%';$('lEq').style.left=pe+'%';t('lEq','equilibrio '+d.equilibrio.objetivo);
+    t('kn',d.nuevas.pagina+d.nuevas.excel);t('knd','WhatsApp '+d.nuevas.excel+' · página '+d.nuevas.pagina);
+    t('ka',d.acompanantes.pagina+d.acompanantes.excel);t('kad','WhatsApp '+d.acompanantes.excel+' · página '+d.acompanantes.pagina);
+    t('kr',d.recompras.pagina+d.recompras.excel);
+    t('eq','Equilibrio (todo, recompras incluidas): '+d.equilibrio.ventas+' de '+d.equilibrio.objetivo+(d.equilibrio.ventas>=d.equilibrio.objetivo?' ✓':''));
+    t('dc',money(d.dinero.cobradoTalleres+d.dinero.cobradoEbooks));t('dcd','talleres '+money(d.dinero.cobradoTalleres)+' · eBooks y otros '+money(d.dinero.cobradoEbooks));t('dp',money(d.dinero.porCobrar));
+    var av=$('avisos');av.textContent='';(d.avisos||[]).forEach(function(a){av.appendChild(el('div','al '+a.nivel,a.texto))});$('bAvisos').hidden=!(d.avisos||[]).length;
+    var px=$('prox');px.textContent='';
+    if(!d.proximos.length)px.appendChild(el('p','vac','No hay talleres en los próximos 7 días.'));
+    d.proximos.forEach(function(p){var row=el('div','tl');var a=el('div');a.appendChild(document.createTextNode(p.titulo));a.appendChild(el('small',null,fd(p.fecha)+' · '+p.sede+(p.horario?' · '+p.horario:'')));var cu=el('div','cup');var cb=el('div');cb.style.width=(p.cupo?Math.min(100,p.inscritos*100/p.cupo):0)+'%';cu.appendChild(cb);a.appendChild(cu);
+      var lleno=p.cupo&&p.inscritos>=p.cupo;var pill=el('span','pill '+(lleno?'g':p.inscritos<3?'r':'v'),lleno?'Lleno':p.inscritos<3?p.inscritos+' de 3':p.inscritos+' de '+p.cupo);row.appendChild(a);row.appendChild(pill);px.appendChild(row)});
+    var li=$('lista');li.textContent='';
+    if(!d.ventasPagina.length)li.appendChild(el('p','vac','Sin ventas de la página en este periodo.'));else{var tb=el('table');var h=el('tr');['Día','Taller','Lugares','Tipo','Pago'].forEach(function(x){h.appendChild(el('th',null,x))});tb.appendChild(h);d.ventasPagina.forEach(function(v){var r=el('tr');[fd(v.dia)+' '+v.hora,v.taller+(v.fecha?' · '+fd(v.fecha):''),String(v.lugares),v.recompras?'Recompra':(v.acompanantes?'Nueva + '+v.acompanantes+' acomp.':'Nueva'),v.forma||'—'].forEach(function(x){r.appendChild(el('td',null,x))});tb.appendChild(r)});li.appendChild(tb)}
+    var or=$('orig');or.textContent='';var ks=Object.keys(d.origen||{});if(!ks.length)or.appendChild(el('p','vac','Sin datos en este periodo.'));else{var t2=el('table');ks.sort(function(a,b){return d.origen[b]-d.origen[a]}).forEach(function(k){var r=el('tr');r.appendChild(el('td',null,k));r.appendChild(el('td',null,String(d.origen[k])));t2.appendChild(r)});or.appendChild(t2)}
+  }).catch(function(e){t('msg',e.message)});
+}
+document.querySelectorAll('#rangos button').forEach(function(b){b.addEventListener('click',function(){R=b.getAttribute('data-r');document.querySelectorAll('#rangos button').forEach(function(x){x.classList.toggle('on',x===b)});cargar()})});
+$('cargar').addEventListener('click',function(){fetch('/admin/api/ventas-panel/excel',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'text/csv'},body:$('csv').value}).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'No se pudo cargar.');t('cmsg','Listo: '+d.filas+' días cargados.');$('csv').value='';cargar()})}).catch(function(e){t('cmsg',e.message)})});
+cargar();setInterval(cargar,60000);
+})();
+</script></body></html>
