@@ -366,6 +366,8 @@ async function persistirAhora() {
   await pool.query('UPDATE app_data SET data = $1, updated_at = now() WHERE id = 1', [JSON.stringify(data)]);
 }
 
+const TEXTO_VELAS_MEMBRESIA = '**¿Quieres calcular el costo y el precio de tus velas?** La calculadora de costos y las herramientas para emprender están en la **membresía Endulcora**: Básica $100 al mes (calculadora de costos básica) o Plus $199 al mes (calculadora completa, cotizador por WhatsApp y hoja de producción e insumos). Empiezas con 7 días gratis en www.endulcora.com/membresia.';
+
 async function init() {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS app_data (
@@ -378,6 +380,36 @@ async function init() {
   if (res.rows.length) {
     data = res.rows[0].data;
     let changed = false;
+    // 27 dic 2026 (la persona): Velas ya no entrega Excel ni app, solo el
+    // PDF Versión 2027. El Paquete completo (producto 4) sale de la venta y
+    // su página manda al eBook suelto (60); quien ya lo compró descarga la
+    // Versión 2027. Reversible: los valores anteriores quedan en *Anterior.
+    if (!data._migVelasSolo2027) {
+      try {
+        const prods = data.products || [];
+        const ebook = prods.find((p) => p.categoria === 'ebook' && /^velas comestibles$/i.test((p.titulo || '').trim()));
+        const paquete = prods.find((p) => /^velas comestibles · paquete completo$/i.test((p.titulo || '').trim()));
+        if (ebook) {
+          ebook.incluyeAnterior = ebook.incluye || [];
+          ebook.incluye = [];
+          ebook.productosRelacionados = [];
+          if (!/membres/i.test(ebook.descripcionLarga || '')) {
+            ebook.descripcionLarga = (ebook.descripcionLarga || '') + '\n\n' + TEXTO_VELAS_MEMBRESIA;
+          }
+        }
+        if (paquete && ebook && ebook.archivo) {
+          paquete.archivoAnterior = paquete.archivo;
+          paquete.archivoNombreAnterior = paquete.archivoNombre;
+          paquete.archivo = ebook.archivo;
+          paquete.archivoNombre = ebook.archivoNombre;
+          paquete.ocultoEnCatalogo = true;
+          paquete.retiradoA = ebook.id;
+        }
+        if (ebook) prods.filter((x) => /^(anexo excel|app) · velas comestibles$/i.test((x.titulo || '').trim())).forEach((p) => { p.ocultoEnCatalogo = true; p.retiradoA = ebook.id; });
+      } catch (e) { console.error('[store] No se pudo dejar Velas solo con la Versión 2027:', e.message); }
+      data._migVelasSolo2027 = true;
+      changed = true;
+    }
     // Historial de masterclasses (Manuel, 13 nov 2026): cada masterclass
     // queda dada de alta con su fecha, horarios, etiqueta y recetario, para
     // que una nueva solo sea "alta + activar" desde /admin. Siembra las dos

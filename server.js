@@ -292,6 +292,11 @@ function servirPaginaProducto(prefijo) {
     if (!producto || producto.categoria !== CATEGORIA_POR_PREFIJO[prefijo]) {
       return res.status(404).sendFile(path.join(__dirname, 'public', '404.html'));
     }
+    // Producto retirado de la venta: su link manda al que lo reemplaza.
+    if (producto.retiradoA) {
+      const nuevo = store.getProduct(producto.retiradoA);
+      if (nuevo && nuevo.slug) return res.redirect(301, `/ebooks/${nuevo.slug}`);
+    }
     let html;
     try {
       html = fs.readFileSync(path.join(__dirname, 'public', 'producto.html'), 'utf8');
