@@ -63,23 +63,6 @@
       "recetario": "tiramisu.pdf"
     },
     {
-      "slug": "arepas",
-      "tipo": "gratis",
-      "titulo": "Arepas",
-      "subtitulo": "Clase de colaboradores",
-      "youtube": "6MbyJWwf92E",
-      "grabada": "2022-10-08",
-      "duracion": "1 h",
-      "chef": "Chef Luis",
-      "recetario": "arepas.pdf",
-      "ebook": {
-        "titulo": "Cocina Argentina",
-        "precio": 150,
-        "url": "/ebooks/cocina-argentina"
-      },
-      "publicada": "2026-12-29"
-    },
-    {
       "slug": "mueganos",
       "tipo": "gratis",
       "titulo": "Muéganos",
@@ -89,7 +72,12 @@
       "duracion": "1 h",
       "chef": "Chef Luis",
       "recetario": "mueganos.pdf",
-      "publicada": "2027-01-05"
+      "publicada": "2026-12-29T18:00",
+      "ebook": {
+        "titulo": "Dulces Mexicanos Tradicionales",
+        "precio": 150,
+        "url": "/ebooks/dulces-mexicanos-tradicionales"
+      }
     }
   ]
 }
