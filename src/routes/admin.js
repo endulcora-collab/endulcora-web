@@ -2519,6 +2519,18 @@ router.get('/api/campanas/medicion', requireAdmin, async (req, res) => {
 // Encuesta del emprendedor: lista y conteos (?formato=csv).
 router.get('/api/links-clics', requireAdminOLectura, (req, res) => res.json(store.getClicsLinks()));
 
+// Registros de la encuesta por día y por origen del link (CDMX).
+router.get('/api/encuesta-emprendedor/origenes', requireAdminOLectura, (req, res) => {
+  const filas = store.getEncuestasEmprendedor();
+  const m = {};
+  for (const f of filas) {
+    const dia = new Date(new Date(f.fecha).getTime() - 6 * 3600 * 1000).toISOString().slice(0, 10);
+    const u = f.utm || {};
+    const k = `${dia}|${u.source || 'sin_dato'}|${u.medium || ''}|${u.campaign || ''}`;
+    m[k] = (m[k] || 0) + 1;
+  }
+  res.json(Object.entries(m).map(([k, n]) => { const [dia, source, medium, campaign] = k.split('|'); return { dia, source, medium, campaign, registros: n }; }).sort((a, b) => b.dia.localeCompare(a.dia) || b.registros - a.registros));
+});
 router.get('/api/encuesta-emprendedor', requireAdminOLectura, (req, res) => {
   const filas = store.getEncuestasEmprendedor();
   if (req.query.formato === 'csv') {

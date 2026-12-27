@@ -4697,7 +4697,7 @@ module.exports = {
   // Valida la herramienta de costos (membresia plus), pregunta que talleres
   // buscan y completa la ficha 360. Regalo: 1 eBook por correo, como pedido
   // de $0 aprobado (regaloEncuesta) que se descarga en /api/pedidos/:id/ebooks.
-  guardarEncuestaEmprendedor({ correo, nombre, whatsapp, encuesta, perfil, aceptaPromociones, ebookId, origen }) {
+  guardarEncuestaEmprendedor({ correo, nombre, whatsapp, encuesta, perfil, aceptaPromociones, ebookId, origen, utm }) {
     const email = String(correo || '').trim().toLowerCase();
     if (!email || !email.includes('@')) return { error: 'Escribe tu correo: ahí te mandamos tu eBook.' };
     const txt = (v, n) => String(v || '').trim().slice(0, n);
@@ -4710,6 +4710,10 @@ module.exports = {
       recetaDeseada: txt(e.recetaDeseada, 160), frenos: lista(e.frenos, 5), frenoOtro: txt(e.frenoOtro, 120),
       fecha: new Date().toISOString(),
     };
+    // Origen del link (utm_source/medium/campaign) para medir qué mensaje trae registros.
+    const u = utm && typeof utm === 'object' ? utm : {};
+    const limpia = (v) => String(v || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40);
+    if (u.source || u.medium || u.campaign) respuesta.utm = { source: limpia(u.source), medium: limpia(u.medium), campaign: limpia(u.campaign) };
     const pf = perfil || {};
     const motivo = respuesta.negocio === 'tengo' ? 'negocio' : respuesta.negocio === 'quiero' ? 'vender' : respuesta.negocio === 'gusto' ? 'gusto' : '';
     this.guardarPerfilCliente({ correo: email, alcaldia: pf.alcaldia, motivo, cumpleDia: pf.cumpleDia, cumpleMes: pf.cumpleMes, origen, formulario: 'encuesta-emprendedor' });
