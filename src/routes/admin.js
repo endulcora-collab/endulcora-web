@@ -172,6 +172,9 @@ router.get('/api/ventas-panel', requireAdmin, (req, res) => res.json(require('..
 router.post('/api/ventas-panel/excel', requireAdmin, express.text({ type: ['text/*', 'application/csv'], limit: '200kb' }), (req, res) => {
   try { res.json(require('../ventasPanel').cargarExcel(typeof req.body === 'string' ? req.body : (req.body && req.body.filas))); } catch (e) { res.status(400).json({ error: e.message }); }
 });
+router.post('/api/ventas-panel/talleres', requireAdmin, express.text({ type: ['text/*', 'application/csv'], limit: '200kb' }), (req, res) => {
+  try { res.json(require('../ventasPanel').cargarTalleres(req.body)); } catch (e) { res.status(400).json({ error: e.message }); }
+});
 router.get('/api/opinion', requireAdminOLectura, (req, res) => {
   const o = require('../opinionTaller');
   if (req.query.formato === 'csv') { res.type('text/csv'); res.set('Content-Disposition', 'attachment; filename="encuesta_talleres.csv"'); return res.send('\ufeff' + o.csv()); }

@@ -4955,6 +4955,13 @@ module.exports = {
     save();
   },
   getVentasExcelPorDia() { return load().ventasExcelPorDia || []; },
+  setInscritosPorTaller(filas) {
+    const data = load();
+    data.inscritosPorTaller = filas;
+    data.inscritosPorTallerMeta = { cargadoEn: new Date().toISOString(), filas: filas.length };
+    save();
+  },
+  getInscritosPorTaller() { return { filas: load().inscritosPorTaller || [], meta: load().inscritosPorTallerMeta || null }; },
   getVentasExcelMeta() { return load().ventasExcelMeta || null; },
   // Encuesta de satisfacción de talleres (src/opinionTaller.js, 26 dic 2026).
   addOpinionTaller(r) {
