@@ -236,6 +236,7 @@ app.get('/clases-grabadas/:slug', (req, res) => res.sendFile(path.join(__dirname
 app.use('/api/membresia', membresiaRoutes);
 // Encuesta de satisfacción de talleres (src/opinionTaller.js).
 app.use('/api/opinion', rateLimit({ windowMs: 10 * 60 * 1000, max: 60, standardHeaders: true, legacyHeaders: false }), require('./src/opinionTaller').router);
+app.get('/carrito', (req, res) => { res.set('X-Robots-Tag', 'noindex'); res.sendFile(path.join(__dirname, 'public', 'carrito.html')); });
 app.get('/opinion', (req, res) => { res.set('X-Robots-Tag', 'noindex'); res.sendFile(path.join(__dirname, 'public', 'opinion.html')); });
 // Página «Lee gratis la receta» (src/recetaGratis.js). Sin publicar solo se
 // ve con ?prueba=<RECETA_GRATIS_PRUEBA>.
