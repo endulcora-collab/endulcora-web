@@ -87,8 +87,19 @@ router.post('/galeria/:id/comentarios', requireCliente, (req, res) => {
   res.status(201).json(comentario);
 });
 
+// 27 dic 2026 (la persona): en la página pública la sede Nativitas sale sin
+// calle ni número, solo «Nativitas, CDMX». La dirección completa sigue en
+// los avisos privados a quien ya apartó (correos y página de gracias).
+const NATIVITAS_PUBLICA = 'Nativitas, CDMX';
+const esNativitas = (t) => /nativitas/i.test(String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, ''));
+function sedePublica(s) {
+  if (!s || !esNativitas(s.nombre)) return s;
+  return { ...s, direccion: NATIVITAS_PUBLICA, mapaLink: '' };
+}
+
 router.get('/content', (req, res) => {
-  const contenido = store.getContent();
+  const contenido = { ...store.getContent() };
+  if (/antonio rodr/i.test(contenido.clasegratis_ubicacion || '')) contenido.clasegratis_ubicacion = `Endulcora ${NATIVITAS_PUBLICA}`;
   // El link para entrar a la clase en vivo y el recetario de regalo solo se
   // mandan tal cual cuando NO hay cobro activo (clases gratis, como hasta
   // ahora). Con el cobro encendido se quitan de aqui — se revelan solo a
@@ -416,7 +427,7 @@ router.get('/hero-carrusel', (req, res) => {
 });
 
 router.get('/sedes', (req, res) => {
-  res.json(store.getSedes());
+  res.json(store.getSedes().map(sedePublica));
 });
 
 // Inicio nuevo (26 dic 2026): proximos talleres con sede y horario para el
@@ -484,7 +495,7 @@ router.get('/talleres/:slug', (req, res) => {
 
   res.json({
     ...sesion,
-    sede: sede ? { id: sede.id, nombre: sede.nombre, direccion: sede.direccion, mapaLink: sede.mapaLink } : null,
+    sede: sede ? (({ id, nombre, direccion, mapaLink }) => ({ id, nombre, direccion, mapaLink }))(sedePublica(sede)) : null,
     miembro,
     precioMiembroAnuncio: precioMiembro > 0 && limiteMes > 0 ? precioMiembro : null,
     otrasFechas,
