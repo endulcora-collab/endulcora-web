@@ -366,6 +366,7 @@ function enviarPaginaRevista(res, archivo) {
     .replace(/\/blog\/2026-12\/CakeRoll_foto41_v1\.webp/g, '/blog/2027-01/RevEne27_Rosca_12.webp')
     .replace(/\/blog\/2026-12\/PavosNavidenos_foto23_v1\.webp/g, '/blog/2027-01/ENE27_TamalesDulces.webp')
     .replace(/\/blog\/2026-12\/F1_casa_terminada\.webp/g, '/blog/2027-01/ENE27_Keto.webp')
+    .replace(/\/img\/og-revista-diciembre\.jpg/g, '/blog/2027-01/RevistaEne27_Portada_v1.webp')
     .replace(/En este número:[^<]*/, 'En este número: la Rosca de Reyes (historia, receta casera y 5 variantes para vender), tamales y atole de la Candelaria, cómo vender en la cuesta de enero, ensaladas y aderezos, repostería keto, coctelería, el Reto de Velas, tendencias 2027 y la agenda de talleres de enero y febrero.');
   res.type('html').send(html);
 }
