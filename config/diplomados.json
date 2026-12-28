@@ -2,15 +2,87 @@
   "borrador": false,
   "apartado": 1000,
   "precios": [
-    { "hasta": "2027-01-31", "precio": 14500, "mes": "enero" },
-    { "hasta": "2027-02-28", "precio": 15500, "mes": "febrero" },
-    { "hasta": "2027-03-31", "precio": 16500, "mes": "marzo" }
+    {
+      "hasta": "2027-01-31",
+      "precio": 14500,
+      "mes": "enero"
+    },
+    {
+      "hasta": "2027-02-28",
+      "precio": 15500,
+      "mes": "febrero"
+    },
+    {
+      "hasta": "2027-03-31",
+      "precio": 16500,
+      "mes": "marzo"
+    }
   ],
   "cupo": 10,
   "grupos": [
-    { "id": "pan-mie", "diplomado": "Panadería", "dia": "Miércoles", "turno": "mañana", "inicio": "2027-03-03", "liquidar": "2027-02-24" },
-    { "id": "pan-sab", "diplomado": "Panadería", "dia": "Sábado", "turno": "mañana", "inicio": "2027-03-06", "liquidar": "2027-02-27" },
-    { "id": "pas-mie", "diplomado": "Pastelería", "dia": "Miércoles", "turno": "tarde", "inicio": "2027-03-03", "liquidar": "2027-02-24" },
-    { "id": "pas-sab", "diplomado": "Pastelería", "dia": "Sábado", "turno": "tarde", "inicio": "2027-03-06", "liquidar": "2027-02-27" }
+    {
+      "id": "pan-vie-m",
+      "diplomado": "Panadería",
+      "dia": "Viernes",
+      "turno": "mañana (10 AM a 2 PM)",
+      "inicio": "2027-03-05",
+      "liquidar": "2027-02-26"
+    },
+    {
+      "id": "pas-vie-m",
+      "diplomado": "Pastelería",
+      "dia": "Viernes",
+      "turno": "mañana (10 AM a 2 PM)",
+      "inicio": "2027-03-05",
+      "liquidar": "2027-02-26"
+    },
+    {
+      "id": "pan-vie-t",
+      "diplomado": "Panadería",
+      "dia": "Viernes",
+      "turno": "tarde (4 a 8 PM)",
+      "inicio": "2027-03-05",
+      "liquidar": "2027-02-26"
+    },
+    {
+      "id": "pas-vie-t",
+      "diplomado": "Pastelería",
+      "dia": "Viernes",
+      "turno": "tarde (4 a 8 PM)",
+      "inicio": "2027-03-05",
+      "liquidar": "2027-02-26"
+    },
+    {
+      "id": "pan-sab",
+      "diplomado": "Panadería",
+      "dia": "Sábado",
+      "turno": "mañana (10 AM a 2 PM)",
+      "inicio": "2027-03-06",
+      "liquidar": "2027-02-27"
+    },
+    {
+      "id": "pas-sab",
+      "diplomado": "Pastelería",
+      "dia": "Sábado",
+      "turno": "tarde (4 a 8 PM)",
+      "inicio": "2027-03-06",
+      "liquidar": "2027-02-27"
+    },
+    {
+      "id": "pas-dom",
+      "diplomado": "Pastelería",
+      "dia": "Domingo",
+      "turno": "mañana (10 AM a 2 PM)",
+      "inicio": "2027-03-07",
+      "liquidar": "2027-02-28"
+    },
+    {
+      "id": "pan-dom",
+      "diplomado": "Panadería",
+      "dia": "Domingo",
+      "turno": "tarde (4 a 8 PM)",
+      "inicio": "2027-03-07",
+      "liquidar": "2027-02-28"
+    }
   ]
 }
