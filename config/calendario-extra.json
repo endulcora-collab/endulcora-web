@@ -1,653 +1,599 @@
 {
- "nota": "Calendario oficial de enero 2027 (generador/enero_2027.py). Se importa solo al arrancar; las que ya existen se saltan.",
- "filas": [
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-02",
-   "titulo": "Banderillas Coreanas",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-02",
-   "titulo": "Bubble Tea para Venta",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-02",
-   "titulo": "Galletas NY Gourmet",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-02",
-   "titulo": "Postres Japoneses",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-03",
-   "titulo": "Carnitas",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-03",
-   "titulo": "Empanadas Argentinas para Venta",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-03",
-   "titulo": "Frappés y Smoothies para Emprender",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-03",
-   "titulo": "Tamales Dulces Gourmet",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-07",
-   "titulo": "Banderillas Coreanas",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-07",
-   "titulo": "Bubble Tea para Venta",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-07",
-   "titulo": "Galletas NY Gourmet",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-07",
-   "titulo": "Postres Japoneses",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-08",
-   "titulo": "Carnitas",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-08",
-   "titulo": "Empanadas Argentinas para Venta",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-08",
-   "titulo": "Frappés y Smoothies para Emprender",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-08",
-   "titulo": "Tamales Dulces Gourmet",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-09",
-   "titulo": "Banderillas Coreanas",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-09",
-   "titulo": "Bubble Tea para Venta",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-09",
-   "titulo": "Galletas NY Gourmet",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-09",
-   "titulo": "Postres Japoneses",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-10",
-   "titulo": "Carnitas",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-10",
-   "titulo": "Empanadas Argentinas para Venta",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-10",
-   "titulo": "Frappés y Smoothies para Emprender",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-10",
-   "titulo": "Tamales Dulces Gourmet",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-14",
-   "titulo": "Ensaladas y Aderezos",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-14",
-   "titulo": "Mermeladas Gourmet",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-14",
-   "titulo": "Postres en Vaso para Venta",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-14",
-   "titulo": "Repostería Keto",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-15",
-   "titulo": "Coctelería para Principiantes",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-15",
-   "titulo": "Palomitas Gourmet",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-15",
-   "titulo": "Repostería Canábica",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-15",
-   "titulo": "Roles Gourmet",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-16",
-   "titulo": "Ensaladas y Aderezos",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-16",
-   "titulo": "Mermeladas Gourmet",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-16",
-   "titulo": "Postres en Vaso para Venta",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-16",
-   "titulo": "Repostería Keto",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-17",
-   "titulo": "Galletas Finas para Venta",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-17",
-   "titulo": "Palomitas Gourmet",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-17",
-   "titulo": "Repostería Canábica",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-17",
-   "titulo": "Roles Gourmet",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-21",
-   "titulo": "Ensaladas y Aderezos",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-21",
-   "titulo": "Mermeladas Gourmet",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-21",
-   "titulo": "Postres en Vaso para Venta",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-21",
-   "titulo": "Repostería Keto",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-22",
-   "titulo": "Galletas Finas para Venta",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-22",
-   "titulo": "Palomitas Gourmet",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-22",
-   "titulo": "Repostería Canábica",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-22",
-   "titulo": "Roles Gourmet",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-23",
-   "titulo": "Coctelería para Principiantes",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-23",
-   "titulo": "Ensaladas y Aderezos",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-23",
-   "titulo": "Mermeladas Gourmet",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-23",
-   "titulo": "Postres en Vaso para Venta",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-24",
-   "titulo": "Galletas Finas para Venta",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-24",
-   "titulo": "Palomitas Gourmet",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-24",
-   "titulo": "Repostería Canábica",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-24",
-   "titulo": "Roles Gourmet",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-28",
-   "titulo": "Galleta Decorada de San Valentín",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-28",
-   "titulo": "Postres Saludables",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-28",
-   "titulo": "Sushi",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-28",
-   "titulo": "Tamales Clásicos y Gourmet",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-29",
-   "titulo": "Bombonería para Principiantes",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-29",
-   "titulo": "Chocolatería para Principiantes",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-29",
-   "titulo": "Panqués Gourmet",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-29",
-   "titulo": "Tamales Oaxaqueños",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-30",
-   "titulo": "Galleta Decorada de San Valentín",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-30",
-   "titulo": "Postres Saludables",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-30",
-   "titulo": "Sushi",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-30",
-   "titulo": "Tamales Clásicos y Gourmet",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-31",
-   "titulo": "Bombonería para Principiantes",
-   "horario": "manana"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-31",
-   "titulo": "Chocolatería para Principiantes",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-31",
-   "titulo": "Panqués Gourmet",
-   "horario": "tarde"
-  },
-  {
-   "sede": "Nativitas",
-   "fecha": "2027-01-31",
-   "titulo": "Tamales Oaxaqueños",
-   "horario": "manana"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-02",
-   "titulo": "Pays y Tartas para Venta",
-   "horario": "manana"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-02",
-   "titulo": "Tablas de Charcutería",
-   "horario": "tarde"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-03",
-   "titulo": "Galletas NY Gourmet",
-   "horario": "manana"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-03",
-   "titulo": "Palomitas Gourmet",
-   "horario": "tarde"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-07",
-   "titulo": "Chocolatería para Principiantes",
-   "horario": "manana"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-07",
-   "titulo": "Fresas Cubiertas para Venta",
-   "horario": "tarde"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-08",
-   "titulo": "Pays y Tartas para Venta",
-   "horario": "tarde"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-08",
-   "titulo": "Tablas de Charcutería",
-   "horario": "manana"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-09",
-   "titulo": "Chocolatería para Principiantes",
-   "horario": "manana"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-09",
-   "titulo": "Fresas Cubiertas para Venta",
-   "horario": "tarde"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-10",
-   "titulo": "Cheesecakes Horneados para Venta",
-   "horario": "tarde"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-10",
-   "titulo": "Velas Comestibles para Emprender",
-   "horario": "manana"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-14",
-   "titulo": "Palomitas Gourmet",
-   "horario": "manana"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-14",
-   "titulo": "Velas Comestibles para Emprender",
-   "horario": "tarde"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-15",
-   "titulo": "Ensaladas y Aderezos",
-   "horario": "manana"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-15",
-   "titulo": "Tablas de Charcutería",
-   "horario": "tarde"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-16",
-   "titulo": "Coctelería para Principiantes",
-   "horario": "tarde"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-16",
-   "titulo": "Palomitas Gourmet",
-   "horario": "manana"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-17",
-   "titulo": "Ensaladas y Aderezos",
-   "horario": "manana"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-17",
-   "titulo": "Tablas de Charcutería",
-   "horario": "tarde"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-21",
-   "titulo": "Palomitas Gourmet",
-   "horario": "tarde"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-21",
-   "titulo": "Velas Comestibles para Emprender",
-   "horario": "manana"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-22",
-   "titulo": "Coctelería para Principiantes",
-   "horario": "tarde"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-22",
-   "titulo": "Galletas Tipo Palacio",
-   "horario": "manana"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-23",
-   "titulo": "Palomitas Gourmet",
-   "horario": "tarde"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-23",
-   "titulo": "Velas Comestibles para Emprender",
-   "horario": "manana"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-24",
-   "titulo": "Ensaladas y Aderezos",
-   "horario": "tarde"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-24",
-   "titulo": "Galletas Tipo Palacio",
-   "horario": "manana"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-28",
-   "titulo": "Bombonería para Principiantes",
-   "horario": "tarde"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-28",
-   "titulo": "Chocolatería para Principiantes",
-   "horario": "manana"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-29",
-   "titulo": "Fresas Cubiertas para Venta",
-   "horario": "tarde"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-29",
-   "titulo": "Galleta Decorada de San Valentín",
-   "horario": "manana"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-30",
-   "titulo": "Bombonería para Principiantes",
-   "horario": "tarde"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-30",
-   "titulo": "Chocolatería para Principiantes",
-   "horario": "manana"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-31",
-   "titulo": "Fresas Cubiertas para Venta",
-   "horario": "tarde"
-  },
-  {
-   "sede": "División del Norte",
-   "fecha": "2027-01-31",
-   "titulo": "Galleta Decorada de San Valentín",
-   "horario": "manana"
-  }
- ]
+  "nota": "Calendario oficial de enero 2027 (generador/enero_2027.py). Se importa solo al arrancar; las que ya existen se saltan.",
+  "filas": [
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-02",
+      "titulo": "Banderillas Coreanas",
+      "horario": "tarde"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-02",
+      "titulo": "Bubble Tea para Venta",
+      "horario": "tarde"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-02",
+      "titulo": "Galletas NY Gourmet",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-02",
+      "titulo": "Postres Japoneses",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-03",
+      "titulo": "Carnitas",
+      "horario": "tarde"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-03",
+      "titulo": "Empanadas Argentinas para Venta",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-03",
+      "titulo": "Frappés y Smoothies para Emprender",
+      "horario": "tarde"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-03",
+      "titulo": "Tamales Dulces Gourmet",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-07",
+      "titulo": "Banderillas Coreanas",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-07",
+      "titulo": "Bubble Tea para Venta",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-07",
+      "titulo": "Galletas NY Gourmet",
+      "horario": "tarde"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-07",
+      "titulo": "Postres Japoneses",
+      "horario": "tarde"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-08",
+      "titulo": "Carnitas",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-08",
+      "titulo": "Empanadas Argentinas para Venta",
+      "horario": "tarde"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-08",
+      "titulo": "Frappés y Smoothies para Emprender",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-08",
+      "titulo": "Tamales Dulces Gourmet",
+      "horario": "tarde"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-09",
+      "titulo": "Banderillas Coreanas",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-09",
+      "titulo": "Bubble Tea para Venta",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-09",
+      "titulo": "Galletas NY Gourmet",
+      "horario": "tarde"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-09",
+      "titulo": "Postres Japoneses",
+      "horario": "tarde"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-10",
+      "titulo": "Carnitas",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-10",
+      "titulo": "Empanadas Argentinas para Venta",
+      "horario": "tarde"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-10",
+      "titulo": "Frappés y Smoothies para Emprender",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-10",
+      "titulo": "Tamales Dulces Gourmet",
+      "horario": "tarde"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-14",
+      "titulo": "Ensaladas y Aderezos",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-14",
+      "titulo": "Mermeladas Gourmet",
+      "horario": "tarde"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-14",
+      "titulo": "Postres en Vaso para Venta",
+      "horario": "tarde"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-14",
+      "titulo": "Repostería Keto",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-15",
+      "titulo": "Palomitas Gourmet",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-15",
+      "titulo": "Roles Gourmet",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-16",
+      "titulo": "Ensaladas y Aderezos",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-16",
+      "titulo": "Mermeladas Gourmet",
+      "horario": "tarde"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-16",
+      "titulo": "Postres en Vaso para Venta",
+      "horario": "tarde"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-16",
+      "titulo": "Repostería Keto",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-17",
+      "titulo": "Galletas Finas para Venta",
+      "horario": "tarde"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-17",
+      "titulo": "Palomitas Gourmet",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-17",
+      "titulo": "Roles Gourmet",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-21",
+      "titulo": "Ensaladas y Aderezos",
+      "horario": "tarde"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-21",
+      "titulo": "Mermeladas Gourmet",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-21",
+      "titulo": "Postres en Vaso para Venta",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-21",
+      "titulo": "Repostería Keto",
+      "horario": "tarde"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-22",
+      "titulo": "Galletas Finas para Venta",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-22",
+      "titulo": "Palomitas Gourmet",
+      "horario": "tarde"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-22",
+      "titulo": "Roles Gourmet",
+      "horario": "tarde"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-23",
+      "titulo": "Coctelería para Principiantes",
+      "horario": "tarde"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-23",
+      "titulo": "Ensaladas y Aderezos",
+      "horario": "tarde"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-23",
+      "titulo": "Mermeladas Gourmet",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-23",
+      "titulo": "Postres en Vaso para Venta",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-24",
+      "titulo": "Galletas Finas para Venta",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-24",
+      "titulo": "Palomitas Gourmet",
+      "horario": "tarde"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-24",
+      "titulo": "Roles Gourmet",
+      "horario": "tarde"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-28",
+      "titulo": "Galleta Decorada de San Valentín",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-28",
+      "titulo": "Sushi",
+      "horario": "tarde"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-28",
+      "titulo": "Tamales Clásicos y Gourmet",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-29",
+      "titulo": "Bombonería para Principiantes",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-29",
+      "titulo": "Chocolatería para Principiantes",
+      "horario": "tarde"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-29",
+      "titulo": "Panqués Gourmet",
+      "horario": "tarde"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-29",
+      "titulo": "Tamales Oaxaqueños",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-30",
+      "titulo": "Galleta Decorada de San Valentín",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-30",
+      "titulo": "Sushi",
+      "horario": "tarde"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-30",
+      "titulo": "Tamales Clásicos y Gourmet",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-31",
+      "titulo": "Bombonería para Principiantes",
+      "horario": "manana"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-31",
+      "titulo": "Chocolatería para Principiantes",
+      "horario": "tarde"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-31",
+      "titulo": "Panqués Gourmet",
+      "horario": "tarde"
+    },
+    {
+      "sede": "Nativitas",
+      "fecha": "2027-01-31",
+      "titulo": "Tamales Oaxaqueños",
+      "horario": "manana"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-02",
+      "titulo": "Pays y Tartas para Venta",
+      "horario": "manana"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-02",
+      "titulo": "Tablas de Charcutería",
+      "horario": "tarde"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-03",
+      "titulo": "Galletas NY Gourmet",
+      "horario": "manana"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-03",
+      "titulo": "Palomitas Gourmet",
+      "horario": "tarde"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-07",
+      "titulo": "Chocolatería para Principiantes",
+      "horario": "manana"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-07",
+      "titulo": "Fresas Cubiertas para Venta",
+      "horario": "tarde"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-08",
+      "titulo": "Pays y Tartas para Venta",
+      "horario": "tarde"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-08",
+      "titulo": "Tablas de Charcutería",
+      "horario": "manana"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-09",
+      "titulo": "Chocolatería para Principiantes",
+      "horario": "manana"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-09",
+      "titulo": "Fresas Cubiertas para Venta",
+      "horario": "tarde"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-10",
+      "titulo": "Cheesecakes Horneados para Venta",
+      "horario": "tarde"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-10",
+      "titulo": "Velas Comestibles para Emprender",
+      "horario": "manana"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-14",
+      "titulo": "Palomitas Gourmet",
+      "horario": "manana"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-14",
+      "titulo": "Velas Comestibles para Emprender",
+      "horario": "tarde"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-15",
+      "titulo": "Ensaladas y Aderezos",
+      "horario": "manana"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-15",
+      "titulo": "Tablas de Charcutería",
+      "horario": "tarde"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-16",
+      "titulo": "Palomitas Gourmet",
+      "horario": "manana"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-17",
+      "titulo": "Ensaladas y Aderezos",
+      "horario": "manana"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-17",
+      "titulo": "Tablas de Charcutería",
+      "horario": "tarde"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-21",
+      "titulo": "Palomitas Gourmet",
+      "horario": "tarde"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-21",
+      "titulo": "Velas Comestibles para Emprender",
+      "horario": "manana"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-22",
+      "titulo": "Galletas Tipo Palacio",
+      "horario": "manana"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-23",
+      "titulo": "Palomitas Gourmet",
+      "horario": "tarde"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-23",
+      "titulo": "Velas Comestibles para Emprender",
+      "horario": "manana"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-24",
+      "titulo": "Ensaladas y Aderezos",
+      "horario": "tarde"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-24",
+      "titulo": "Galletas Tipo Palacio",
+      "horario": "manana"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-28",
+      "titulo": "Bombonería para Principiantes",
+      "horario": "tarde"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-28",
+      "titulo": "Chocolatería para Principiantes",
+      "horario": "manana"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-29",
+      "titulo": "Fresas Cubiertas para Venta",
+      "horario": "tarde"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-29",
+      "titulo": "Galleta Decorada de San Valentín",
+      "horario": "manana"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-30",
+      "titulo": "Bombonería para Principiantes",
+      "horario": "tarde"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-30",
+      "titulo": "Chocolatería para Principiantes",
+      "horario": "manana"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-31",
+      "titulo": "Fresas Cubiertas para Venta",
+      "horario": "tarde"
+    },
+    {
+      "sede": "División del Norte",
+      "fecha": "2027-01-31",
+      "titulo": "Galleta Decorada de San Valentín",
+      "horario": "manana"
+    }
+  ]
 }
