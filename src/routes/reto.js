@@ -38,6 +38,7 @@ function eventosDe(u, cfg) {
 }
 const total = (evs) => evs.reduce((s, e) => s + (e.pts || 0), 0);
 function enCurso(cfg) {
+  if (cfg.pausado) return false;
   const d = hoyCdmx();
   return d >= cfg.inicio && d <= cfg.fin;
 }
@@ -64,6 +65,7 @@ router.get('/', (req, res) => {
   const cfg = config();
   const u = miembro(req);
   if (!u && !esAdmin(req)) return res.status(403).json({ error: 'El reto es para miembros.' });
+  if (cfg.pausado) return res.status(404).json({ error: 'No hay reto en curso.' });
   const t = tabla(cfg);
   const mio = u ? eventosDe(u, cfg) : [];
   const dia = hoyCdmx();

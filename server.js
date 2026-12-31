@@ -341,7 +341,11 @@ app.get('/blog/:slug', (req, res) => {
     ? (post.imagen.startsWith('http') ? post.imagen : `${SITE_URL}${post.imagen}`)
     : `${SITE_URL}/og-image.png`;
   const url = `${SITE_URL}/blog/${post.slug}`;
-  store.contarBlog(post.slug, 'vista');
+  // Origen de la visita: utm_source del link (historias, comunidad, etc.).
+  // Los robots de vista previa (WhatsApp, Facebook) no cuentan como visita.
+  if (!/bot|crawler|spider|facebookexternalhit|whatsapp|telegram|preview/i.test(req.get('user-agent') || '')) {
+    store.contarBlog(post.slug, 'vista', String(req.query.utm_source || '') || (req.get('referer') ? 'referido' : 'directo'));
+  }
   html = html
     .replace(/__TITULO__/g, escaparHtml(titulo))
     .replace(/__DESCRIPCION__/g, escaparHtml(descripcion))

@@ -663,6 +663,27 @@ router.get('/api/blog', requireAdmin, (req, res) => {
   res.json(store.getBlogPosts());
 });
 
+// Qué artículos gustan: reacciones, vistas y clics por entrada.
+// También con la clave de solo lectura (X-Lectura-Key) para el medidor diario.
+// porDia: { 'AAAA-MM-DD': { vistas: {vista, taller…}, origen: {historias…}, reacciones: {encanta…} } }
+router.get('/api/blog/reacciones', requireAdminOLectura, (req, res) => {
+  const desde = /^\d{4}-\d{2}-\d{2}$/.test(req.query.desde || '') ? req.query.desde : '';
+  const filas = store.getBlogPosts().map((p) => {
+    const r = p.reacciones || {};
+    const total = Object.values(r).reduce((a, n) => a + n, 0);
+    const porDia = {};
+    for (const [campo, nombre] of [['statsDia', 'vistas'], ['origenDia', 'origen'], ['reaccionesDia', 'reacciones']]) {
+      for (const [fecha, v] of Object.entries(p[campo] || {})) {
+        if (desde && fecha < desde) continue;
+        (porDia[fecha] = porDia[fecha] || {})[nombre] = v;
+      }
+    }
+    return { slug: p.slug, titulo: p.titulo, publicado: !!p.publicado, publicarEn: p.publicarEn || null,
+      reacciones: r, total, stats: p.stats || {}, porDia };
+  }).sort((a, b) => b.total - a.total);
+  res.json(filas);
+});
+
 router.post('/api/blog', requireAdmin, (req, res) => {
   const { titulo, resumen, contenido, slug, productoRelacionadoId, publicado } = req.body || {};
   if (!titulo || !String(titulo).trim()) return res.status(400).json({ error: 'Ponle un título a la entrada.' });
