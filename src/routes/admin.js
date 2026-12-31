@@ -663,6 +663,16 @@ router.get('/api/blog', requireAdmin, (req, res) => {
   res.json(store.getBlogPosts());
 });
 
+// Qué artículos gustan: reacciones, vistas y clics por entrada.
+router.get('/api/blog/reacciones', requireAdmin, (req, res) => {
+  const filas = store.getBlogPosts().map((p) => {
+    const r = p.reacciones || {};
+    const total = Object.values(r).reduce((a, n) => a + n, 0);
+    return { slug: p.slug, titulo: p.titulo, publicado: !!p.publicado, reacciones: r, total, stats: p.stats || {} };
+  }).sort((a, b) => b.total - a.total);
+  res.json(filas);
+});
+
 router.post('/api/blog', requireAdmin, (req, res) => {
   const { titulo, resumen, contenido, slug, productoRelacionadoId, publicado } = req.body || {};
   if (!titulo || !String(titulo).trim()) return res.status(400).json({ error: 'Ponle un título a la entrada.' });

@@ -2784,6 +2784,8 @@ function claveSesionClaseEnVivo(youtubeId, fecha) {
 }
 
 // Clics de la página /links (reemplaza al Linktree de las bios). 19 dic 2026.
+const REACCIONES_BLOG = ['encanta', 'hare', 'vender', 'mas'];
+
 function registrarClicLink(clave) {
   const d = load();
   if (!d.clicsLinks) d.clicsLinks = {};
@@ -4854,6 +4856,17 @@ module.exports = {
     if (!k) return;
     post.stats[k] = (post.stats[k] || 0) + 1;
     save(data);
+  },
+  // Reacciones de lectores (sin cuenta). delta = 1 suma, -1 quita.
+  reaccionarBlog(slug, r, delta) {
+    if (!REACCIONES_BLOG.includes(r)) return null;
+    const data = load();
+    const post = data.blogPosts.find((x) => x.slug === slug);
+    if (!post) return null;
+    post.reacciones = post.reacciones || {};
+    post.reacciones[r] = Math.max(0, (post.reacciones[r] || 0) + (delta < 0 ? -1 : 1));
+    save(data);
+    return post.reacciones;
   },
   marcarEncuestaCorreo(correo) {
     const data = load();

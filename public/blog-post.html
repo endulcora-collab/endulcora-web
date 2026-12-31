@@ -218,6 +218,32 @@ function tarjetaVieja(p){
   return recuadroVenta({ tipo: 'ebook', etiqueta: '¿Quieres la receta completa?', titulo: p.productoRelacionado.titulo, texto: '', boton: 'Ver producto', link: `/${p.productoRelacionado.prefijo}/${p.productoRelacionado.slug}` });
 }
 
+const REACCIONES = [['encanta','😍','Me encantó'],['hare','👩‍🍳','Lo voy a hacer'],['vender','💰','Lo quiero vender'],['mas','🙌','Quiero más así']];
+function misReacciones(){ try{ return JSON.parse(localStorage.getItem('reac_'+SLUG) || '[]'); }catch(e){ return []; } }
+function bloqueReacciones(p){
+  const mias = misReacciones(), cuenta = p.reacciones || {};
+  return `<section id="reacciones" class="my-8 rounded-3xl bg-white p-5 text-center sm:p-6">
+    <p class="font-display text-xl text-vino">¿Qué te pareció?</p>
+    <div class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">${REACCIONES.map(([k,e,t]) => `
+      <button type="button" data-r="${k}" aria-pressed="${mias.includes(k)}" onclick="reaccionar('${k}', this)"
+        class="reac rounded-2xl border-2 px-2 py-3 font-ui text-[13px] font-600 transition ${mias.includes(k) ? 'border-morado bg-morado/10' : 'border-crema bg-crema/40'}">
+        <span class="block text-2xl">${e}</span>${t}<span class="mt-1 block text-[12px] text-carbon/50" data-n>${cuenta[k] || ''}</span></button>`).join('')}</div>
+  </section>`;
+}
+async function reaccionar(k, btn){
+  const mias = misReacciones(), quitar = mias.includes(k);
+  const nuevas = quitar ? mias.filter(x => x !== k) : [...mias, k];
+  localStorage.setItem('reac_'+SLUG, JSON.stringify(nuevas));
+  btn.setAttribute('aria-pressed', String(!quitar));
+  btn.classList.toggle('border-morado', !quitar); btn.classList.toggle('bg-morado/10', !quitar);
+  btn.classList.toggle('border-crema', quitar); btn.classList.toggle('bg-crema/40', quitar);
+  try{
+    const res = await fetch(`/api/blog/${SLUG}/reaccion`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ r: k, quitar }) });
+    const d = await res.json();
+    if(d.reacciones) document.querySelectorAll('#reacciones .reac').forEach(b => { b.querySelector('[data-n]').textContent = d.reacciones[b.dataset.r] || ''; });
+    if(!quitar && typeof gtag === 'function') gtag('event', 'reaccion_blog', { reaccion: k, entrada: SLUG });
+  }catch(e){}
+}
 async function cargarPost(){
   const cont = document.getElementById('articuloBlog');
   try{
@@ -241,6 +267,7 @@ async function cargarPost(){
       ${recuadroVenta(v1) || tarjetaVieja(p)}
       <div id="cuerpo" class="entrada rounded-3xl border-t-8 border-morado bg-white p-6 sm:p-8">${resto}
         <p class="mt-6 text-right"><button type="button" onclick="window.print()" class="rounded-full bg-crema px-5 py-2 font-ui text-[12px] font-700 uppercase tracking-wider text-vino">🖨 Imprimir</button></p></div>
+      ${bloqueReacciones(p)}
       ${recuadroRevista(p)}
       ${recuadroVenta(v2)}
       ${(p.relacionadas || []).length ? `<h2 class="mt-10 font-display text-2xl text-vino">Sigue leyendo</h2><div class="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">${p.relacionadas.map(r => `<a href="/blog/${encodeURIComponent(r.slug)}" class="overflow-hidden rounded-2xl bg-white text-sm font-600 hover:shadow-lg transition">${r.imagen ? `<img src="${escapeHtml(r.imagen)}" alt="" class="aspect-[4/3] w-full object-cover">` : ''}<p class="p-3 leading-snug">${escapeHtml(r.titulo)}</p></a>`).join('')}</div>` : ''}`;
