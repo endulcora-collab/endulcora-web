@@ -2784,6 +2784,20 @@ function claveSesionClaseEnVivo(youtubeId, fecha) {
 }
 
 // Clics de la página /links (reemplaza al Linktree de las bios). 19 dic 2026.
+const REACCIONES_BLOG = ['encanta', 'hare', 'vender', 'mas'];
+
+// Conteo por día (hora de CDMX) dentro de la entrada: campo[fecha][clave].
+// Guarda 120 días para que la base no crezca sin fin.
+function sumarDiaBlog(post, campo, clave, n = 1) {
+  const fecha = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City' }).format(new Date());
+  const porDia = post[campo] = post[campo] || {};
+  const dia = porDia[fecha] = porDia[fecha] || {};
+  const k = String(clave).toLowerCase().replace(/[^a-z0-9_.-]/g, '').slice(0, 40) || 'otro';
+  dia[k] = Math.max(0, (dia[k] || 0) + n);
+  const fechas = Object.keys(porDia).sort();
+  while (fechas.length > 120) delete porDia[fechas.shift()];
+}
+
 function registrarClicLink(clave) {
   const d = load();
   if (!d.clicsLinks) d.clicsLinks = {};
@@ -4845,7 +4859,7 @@ module.exports = {
     return { ok: true, revistaToken: p.revistaToken };
   },
   // Contador por entrada: vistas y clics a cada punto de venta.
-  contarBlog(slug, tipo) {
+  contarBlog(slug, tipo, origen) {
     const data = load();
     const post = data.blogPosts.find((x) => x.slug === slug);
     if (!post) return;
@@ -4853,7 +4867,21 @@ module.exports = {
     const k = ['vista', 'taller', 'ebook', 'membresia'].includes(tipo) ? tipo : null;
     if (!k) return;
     post.stats[k] = (post.stats[k] || 0) + 1;
+    sumarDiaBlog(post, 'statsDia', k);
+    if (k === 'vista') sumarDiaBlog(post, 'origenDia', origen || 'directo');
     save(data);
+  },
+  // Reacciones de lectores (sin cuenta). delta = 1 suma, -1 quita.
+  reaccionarBlog(slug, r, delta) {
+    if (!REACCIONES_BLOG.includes(r)) return null;
+    const data = load();
+    const post = data.blogPosts.find((x) => x.slug === slug);
+    if (!post) return null;
+    post.reacciones = post.reacciones || {};
+    post.reacciones[r] = Math.max(0, (post.reacciones[r] || 0) + (delta < 0 ? -1 : 1));
+    sumarDiaBlog(post, 'reaccionesDia', r, delta < 0 ? -1 : 1);
+    save(data);
+    return post.reacciones;
   },
   marcarEncuestaCorreo(correo) {
     const data = load();
