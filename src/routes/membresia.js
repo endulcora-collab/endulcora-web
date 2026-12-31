@@ -238,21 +238,41 @@ const MAPA_ESTADO_PAGO = {
   rejected: 'rechazado',
 };
 
-// Devuelve true si guardo un pago nuevo (false si ya estaba registrado).
+// Un cobro atrasado que apenas se corrige solo regresa el acceso si todavia
+// cubre hoy (30 dias + 5 de gracia).
+function cobroVigente(info) {
+  const t = new Date(info.debit_date || info.date_created || '').getTime();
+  return !Number.isNaN(t) && Date.now() - t < 35 * 24 * 60 * 60 * 1000;
+}
+
+// Devuelve true si guardo un pago nuevo o si uno ya guardado cambio de estado
+// (Mercado Pago avisa primero «programado» y despues, con el mismo id,
+// «aprobado»: hasta el 31 dic 2026 ese segundo aviso se ignoraba y el cobro
+// se quedaba sin contar). Un cobro ya aprobado nunca se regresa.
 function guardarPagoDesdeInfo(info, usuario) {
-  if (store.getMembresiaPagoPorAuthorizedId(info.id)) return false;
-  store.addMembresiaPago({
-    userId: usuario ? usuario.id : null,
-    email: usuario ? usuario.email : '',
-    nombre: usuario ? usuario.nombre : '',
-    monto: info.transaction_amount || PRECIO_MEMBRESIA,
-    estado: MAPA_ESTADO_PAGO[info.status] || info.status || 'desconocido',
-    mpAuthorizedPaymentId: info.id,
-    mpPaymentId: info.payment && info.payment.id ? info.payment.id : '',
-    fecha: info.date_created,
-  });
+  const estado = MAPA_ESTADO_PAGO[info.status] || info.status || 'desconocido';
+  const previo = store.getMembresiaPagoPorAuthorizedId(info.id);
+  if (previo) {
+    if (previo.estado === estado || previo.estado === 'aprobado') return false;
+    const patch = { estado };
+    if (info.transaction_amount) patch.monto = info.transaction_amount;
+    if (info.payment && info.payment.id) patch.mpPaymentId = String(info.payment.id);
+    if (!previo.userId && usuario) Object.assign(patch, { userId: usuario.id, email: usuario.email, nombre: usuario.nombre });
+    store.updateMembresiaPago(previo.id, patch);
+  } else {
+    store.addMembresiaPago({
+      userId: usuario ? usuario.id : null,
+      email: usuario ? usuario.email : '',
+      nombre: usuario ? usuario.nombre : '',
+      monto: info.transaction_amount || PRECIO_MEMBRESIA,
+      estado,
+      mpAuthorizedPaymentId: info.id,
+      mpPaymentId: info.payment && info.payment.id ? info.payment.id : '',
+      fecha: info.date_created,
+    });
+  }
   // Le regresa el acceso a quien se habia suspendido por falta de pago.
-  if (usuario && usuario.membresiaMorosa && MAPA_ESTADO_PAGO[info.status] === 'aprobado') {
+  if (usuario && usuario.membresiaMorosa && estado === 'aprobado' && (!previo || cobroVigente(info))) {
     store.updateUser(usuario.id, { membresiaEstado: 'activa', membresiaMorosa: false, correoSuspensionEnviado: false });
   }
   return true;
@@ -296,6 +316,33 @@ async function sincronizarPagosDePreapproval(preapprovalId, usuario) {
     if (guardarPagoDesdeInfo(info, usuario)) agregados += 1;
   }
   return agregados;
+}
+
+// Cobros que se quedaron en «programado» o «reintentando» aunque su fecha ya
+// paso: se pregunta a Mercado Pago como terminaron. No manda Purchase a Meta
+// (son cobros atrasados). Lo llama src/automatizaciones.js.
+async function actualizarCobrosPendientes(ahora = Date.now()) {
+  const accessToken = process.env.MP_ACCESS_TOKEN;
+  if (!accessToken) return 0;
+  const DIA = 24 * 60 * 60 * 1000;
+  let corregidos = 0;
+  for (const p of store.getMembresiaPagos()) {
+    if (p.estado !== 'programado' && p.estado !== 'reintentando') continue;
+    const edad = ahora - new Date(p.createdAt).getTime();
+    if (!(edad > 60 * 60 * 1000 && edad < 60 * DIA)) continue;
+    try {
+      const res = await fetch(`https://api.mercadopago.com/authorized_payments/${encodeURIComponent(p.mpAuthorizedPaymentId)}`, {
+        headers: { Authorization: `Bearer ${accessToken}` },
+      });
+      if (!res.ok) continue;
+      const info = await res.json();
+      if (String(info.id) !== String(p.mpAuthorizedPaymentId)) continue;
+      const usuario = (p.userId && store.getUserById(p.userId)) || (info.preapproval_id ? store.getUserByPreapprovalId(info.preapproval_id) : null);
+      if (guardarPagoDesdeInfo(info, usuario)) corregidos += 1;
+    } catch (e) { /* se intenta en la siguiente vuelta */ }
+  }
+  if (corregidos) console.log(`[membresia] ${corregidos} cobros pendientes actualizados con Mercado Pago`);
+  return corregidos;
 }
 
 // Cobros de una suscripcion tal como los tiene Mercado Pago (no la base).
@@ -983,6 +1030,8 @@ module.exports.tieneNivel = tieneNivel;
 module.exports.NIVELES = NIVELES;
 module.exports.linkVistaMasterclass = linkVistaMasterclass;
 module.exports.sincronizarPagosDePreapproval = sincronizarPagosDePreapproval;
+module.exports.actualizarCobrosPendientes = actualizarCobrosPendientes;
+module.exports.guardarPagoDesdeInfo = guardarPagoDesdeInfo;
 module.exports.sincronizarEstadoDePreapproval = sincronizarEstadoDePreapproval;
 module.exports.cancelarPreapprovalEnMercadoPago = cancelarPreapprovalEnMercadoPago;
 module.exports.PRECIO_REINGRESO = PRECIO_REINGRESO;

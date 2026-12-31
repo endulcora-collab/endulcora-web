@@ -36,10 +36,11 @@ function esRecompra(i) {
   return /saldo|a favor|ver /i.test(String(i.formaPago || '')) || (num(i.montoAnticipo) === 0 && num(i.montoPagado) === 0);
 }
 
+// Solo cuenta lo que ya se pago: abrir el pago y no terminarlo no es venta.
 function ventasPagina(desde, hasta) {
   const fil = [];
   for (const i of store.getInscripcionesTaller()) {
-    if (!i.createdAt || i.estadoPago === 'cancelado' || esDelExcel(i)) continue;
+    if (!i.createdAt || i.estadoPago !== 'pagado' || esDelExcel(i)) continue;
     const dia = diaCdmx(i.createdAt);
     if (dia < desde || dia > hasta) continue;
     const lugares = Math.max(1, Number(i.personasAnticipo) || 1);
@@ -48,8 +49,8 @@ function ventasPagina(desde, hasta) {
       dia, hora: new Date(new Date(i.createdAt).getTime() - 6 * 3600 * 1000).toISOString().slice(11, 16),
       taller: i.taller || '', fecha: String(i.fecha || '').slice(0, 10), sede: i.sede || '',
       nuevas: rec ? 0 : 1, recompras: rec ? lugares : 0, acompanantes: rec ? 0 : lugares - 1,
-      lugares, cobrado: i.estadoPago === 'pagado' ? num(i.montoPagado) : 0,
-      pendiente: i.estadoPago === 'pendiente', forma: i.formaPago || '', origen: i.comoSeEntero || '',
+      lugares, cobrado: num(i.montoPagado),
+      forma: i.formaPago || '', origen: i.comoSeEntero || '',
     });
   }
   return fil;
@@ -77,7 +78,12 @@ function resumen(rango) {
   for (const o of store.getOrders()) {
     if (o.estado !== 'aprobado' || !o.createdAt) continue;
     const d = diaCdmx(o.createdAt);
-    if (d >= desde && d <= hasta) cobradoEbooks += num(o.total);
+    if (d >= desde && d <= hasta) {
+      // El taller pagado en linea tambien genera un pedido; ya va en
+      // cobradoTalleres y aqui se resta para no contarlo dos veces.
+      const deTaller = (o.items || []).filter((x) => x.tipo === 'taller').reduce((a, x) => a + num(x.precio) * (Number(x.cantidad) || 1), 0);
+      cobradoEbooks += Math.max(0, num(o.total) - deTaller);
+    }
   }
   const cobradoTalleres = s(pag, 'cobrado');
 
@@ -143,7 +149,7 @@ function resumen(rango) {
     talleresExcel: ipt.meta,
     avisos: avisos.slice(0, 3),
     proximos: (proximosExcel || proximos).sort((a, b) => a.fecha.localeCompare(b.fecha) || a.horario.localeCompare(b.horario)),
-    ventasPagina: pag.sort((a, b) => (b.dia + b.hora).localeCompare(a.dia + a.hora)).map(({ pendiente, ...x }) => x),
+    ventasPagina: pag.sort((a, b) => (b.dia + b.hora).localeCompare(a.dia + a.hora)),
     ventasExcel: exc,
     origen,
     excel: ultimoExcel || null,

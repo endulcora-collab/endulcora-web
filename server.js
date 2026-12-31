@@ -258,6 +258,11 @@ app.post('/api/push/suscribir', express.json({ limit: '10kb' }), async (req, res
     res.json({ ok: true });
   } catch (e) { res.status(400).json({ error: 'No se pudieron activar los avisos.' }); }
 });
+// Conteo de la app: solo sumas por día, sin guardar quién es.
+app.post('/api/app/evento', rateLimit({ windowMs: 10 * 60 * 1000, max: 20, standardHeaders: true, legacyHeaders: false }), express.json({ limit: '1kb' }), async (req, res) => {
+  try { await push.contarApp(req.body && req.body.tipo, req.body && req.body.plataforma); } catch (e) {}
+  res.json({ ok: true });
+});
 app.post('/api/push/baja', express.json({ limit: '10kb' }), async (req, res) => {
   try { await push.baja(String((req.body && req.body.endpoint) || '')); res.json({ ok: true }); } catch (e) { res.status(400).json({ error: 'No se pudo.' }); }
 });
