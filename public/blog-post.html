@@ -222,7 +222,7 @@ const REACCIONES = [['encanta','😍','Me encantó'],['hare','👩‍🍳','Lo v
 function misReacciones(){ try{ return JSON.parse(localStorage.getItem('reac_'+SLUG) || '[]'); }catch(e){ return []; } }
 function bloqueReacciones(p){
   const mias = misReacciones(), cuenta = p.reacciones || {};
-  return `<section id="reacciones" class="my-8 rounded-3xl bg-white p-5 text-center sm:p-6">
+  return `<section id="reacciones" class="my-8 rounded-3xl bg-white p-5 pb-24 text-center sm:p-6">
     <p class="font-display text-xl text-vino">¿Qué te pareció?</p>
     <div class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">${REACCIONES.map(([k,e,t]) => `
       <button type="button" data-r="${k}" aria-pressed="${mias.includes(k)}" onclick="reaccionar('${k}', this)"
