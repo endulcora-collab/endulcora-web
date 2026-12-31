@@ -1,0 +1,36 @@
+{
+  "_nota": "Correcciones a entradas ya sembradas en la base (cambiar config/blog-revista-*.json no las toca). ocultar: slugs que no se muestran. reemplazos: texto a cambiar en el contenido al servirlo.",
+  "ocultar": [
+    "treinta-dias-una-vela-a-la-vez-el-reto-de-velas"
+  ],
+  "reemplazos": {
+    "elige-tu-nivel-membresia-y-calculadora-de-costos": [
+      [
+        "Calculadora básica, reto del mes en vivo, recetario,",
+        "Calculadora básica, recetario,"
+      ],
+      [
+        "hoja de producción y grabación del reto por 1 semana.",
+        "hoja de producción."
+      ],
+      [
+        "Todo lo de Plus, más el curso del reto completo y sin límite, y 10 % de descuento",
+        "Todo lo de Plus, más 10 % de descuento"
+      ],
+      [
+        "<p><b>Reto de 30 días</b><br>Este mes, Velas Comestibles. Premio: hasta 1 año de Emprendedor gratis.</p>",
+        ""
+      ]
+    ],
+    "un-ano-para-profesionalizar-el-oficio": [
+      [
+        "lo que viene en 2027, los retos y los talleres nuevos",
+        "lo que viene en 2027 y los talleres nuevos"
+      ],
+      [
+        "<p><b>Un reto cada mes</b><br>Después de Velas vienen más retos de 30 días para miembros, con premios.</p>",
+        ""
+      ]
+    ]
+  }
+}

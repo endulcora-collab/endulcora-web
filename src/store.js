@@ -3224,7 +3224,7 @@ module.exports = {
   getBlogPosts(soloPublicados) {
     const data = load();
     let items = [...data.blogPosts].sort((a, b) => b.id - a.id);
-    if (soloPublicados) items = items.filter((p) => p.publicado || (p.publicarEn && Date.parse(p.publicarEn) <= Date.now()));
+    if (soloPublicados) items = items.filter((p) => require('./blogRevista').visible(p));
     return items;
   },
   getBlogPost(id) {
