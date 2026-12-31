@@ -79,7 +79,7 @@ function relacionadas(post, n = 3) {
 function publica(post, { completa } = {}) {
   const base = {
     id: post.id, titulo: post.titulo, slug: post.slug, resumen: post.resumen, imagen: post.imagen,
-    categoria: post.categoria || '', chips: post.chips || [],
+    categoria: post.categoria || '', chips: post.chips || [], reacciones: post.reacciones || {},
     fecha: post.publicarEn && !post.publicado ? post.publicarEn : post.createdAt,
   };
   if (!completa) return base;

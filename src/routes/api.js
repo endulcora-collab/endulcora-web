@@ -358,6 +358,15 @@ router.post('/blog/:slug/clic', (req, res) => {
   res.json({ ok: true });
 });
 
+// Reacciones de lectores: sin cuenta; el navegador recuerda cuáles marcó.
+const limitarReacciones = require('express-rate-limit')({ windowMs: 10 * 60 * 1000, max: 60, standardHeaders: true, legacyHeaders: false });
+router.post('/blog/:slug/reaccion', limitarReacciones, (req, res) => {
+  const b = req.body || {};
+  const r = store.reaccionarBlog(String(req.params.slug), String(b.r || ''), b.quitar ? -1 : 1);
+  if (!r) return res.status(400).json({ error: 'Reacción no válida.' });
+  res.json({ ok: true, reacciones: r });
+});
+
 // Revista gratis: registro desde una entrada del blog.
 router.post('/blog/revista', (req, res) => {
   const b = req.body || {};

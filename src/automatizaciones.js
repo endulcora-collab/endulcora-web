@@ -136,6 +136,7 @@ async function revisarRegalosSinTraslape() {
   corriendoRegalos = true;
   try {
     await revisarRegalosMembresia();
+    await require('./routes/membresia').actualizarCobrosPendientes();
     await require('./membresiaMorosos').repararSuspendidosPorError();
     await require('./membresiaMorosos').revisarMorosos();
   } catch (e) {

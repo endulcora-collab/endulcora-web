@@ -93,6 +93,21 @@ async function descargasRevista() {
   await q(`CREATE TABLE IF NOT EXISTS revista_descargas (dia DATE, origen TEXT, n INTEGER DEFAULT 0, PRIMARY KEY (dia, origen))`);
   return (await q('SELECT origen, sum(n)::int AS total, sum(n) FILTER (WHERE dia = (now() - interval \'6 hours\')::date)::int AS hoy FROM revista_descargas GROUP BY origen')).rows;
 }
+// Uso de la app (31 dic 2026): «instalada» = el telefono aviso que se instalo
+// (iPhone no avisa); «primera_apertura» = primera vez que ese telefono la abre
+// como app; «apertura» = un telefono que la abrio ese dia. Solo sumas.
+const TIPOS_APP = ['instalada', 'primera_apertura', 'apertura'];
+const tablaApp = () => q('CREATE TABLE IF NOT EXISTS app_uso (dia DATE, tipo TEXT, plataforma TEXT, n INTEGER DEFAULT 0, PRIMARY KEY (dia, tipo, plataforma))');
+async function contarApp(tipo, plataforma) {
+  if (!pool || !TIPOS_APP.includes(tipo)) return;
+  await tablaApp();
+  await q(`INSERT INTO app_uso (dia, tipo, plataforma, n) VALUES ((now() - interval '6 hours')::date, $1, $2, 1)
+    ON CONFLICT (dia, tipo, plataforma) DO UPDATE SET n = app_uso.n + 1`, [tipo, ['ios', 'android'].includes(plataforma) ? plataforma : 'otro']);
+}
+async function usoApp() {
+  await tablaApp();
+  return (await q(`SELECT to_char(dia, 'YYYY-MM-DD') AS dia, tipo, plataforma, n FROM app_uso WHERE dia > (now() - interval '6 hours')::date - 60 ORDER BY dia DESC, tipo`)).rows;
+}
 async function mandarBienvenidas() {
   const subs = (await q('SELECT id, endpoint, p256dh, auth FROM push_subs WHERE activo AND NOT regalo_revista')).rows;
   for (const s of subs) {
@@ -158,7 +173,7 @@ async function resumen() {
     count(*) FILTER (WHERE activo AND creado_en > now() - interval '7 days') AS nuevos7 FROM push_subs`)).rows[0];
   const envios = (await q('SELECT id, tipo, titulo, cuerpo, url, enviado_en, total, ok, fallidos, abiertas FROM push_envios ORDER BY enviado_en DESC LIMIT 50')).rows;
   const dispositivos = (await q(`SELECT id, plataforma, activo, creado_en, ultimo_error, split_part(endpoint, '/', 3) AS servicio FROM push_subs ORDER BY id DESC LIMIT 30`)).rows;
-  return { dispositivos, activos: Number(subs.activos), total: Number(subs.total), nuevos7: Number(subs.nuevos7), pausa: await enPausa(), envios, proximos: await proximos(), revistaDescargas: await descargasRevista(), programador: { ...diag, llaves: !!llaves, llavesDeEntorno: !!process.env.VAPID_PUBLIC_KEY, ahora: ahoraCdmx(), programadosPendientes: programados().filter((x) => x.fecha >= ahoraCdmx().fecha).length } };
+  return { dispositivos, activos: Number(subs.activos), total: Number(subs.total), nuevos7: Number(subs.nuevos7), pausa: await enPausa(), envios, proximos: await proximos(), revistaDescargas: await descargasRevista(), usoApp: await usoApp(), programador: { ...diag, llaves: !!llaves, llavesDeEntorno: !!process.env.VAPID_PUBLIC_KEY, ahora: ahoraCdmx(), programadosPendientes: programados().filter((x) => x.fecha >= ahoraCdmx().fecha).length } };
 }
 
 // ---------- Avisos automaticos ----------
@@ -410,4 +425,4 @@ async function suscripcionActiva(endpoint) {
   const r = await q('SELECT 1 FROM push_subs WHERE endpoint = $1 AND activo', [String(endpoint)]);
   return r.rows.length > 0;
 }
-module.exports = { suscripcionActiva, revistaValida, contarDescarga, descargasRevista, nurturingPrueba, iniciar, clavePublica, suscribir, baja, marcarAbierta, enviar, probar, resumen, setPausa, opcionesNurturing, ahoraCdmx };
+module.exports = { contarApp, suscripcionActiva, revistaValida, contarDescarga, descargasRevista, nurturingPrueba, iniciar, clavePublica, suscribir, baja, marcarAbierta, enviar, probar, resumen, setPausa, opcionesNurturing, ahoraCdmx };
