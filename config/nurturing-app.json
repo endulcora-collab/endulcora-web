@@ -765,24 +765,6 @@
       "url": "/ebooks/rosca-de-reyes"
     },
     {
-      "id": "velas-7ene",
-      "fecha": "2027-01-07",
-      "hora": "18:00",
-      "titulo": "📺 Mañana: clase gratis de Velas Comestibles",
-      "cuerpo": "Jueves 8 de enero. Escríbenos y te mandamos el acceso.",
-      "url": "https://wa.me/5215575933916?text=Hola%2C%20quiero%20el%20acceso%20a%20la%20clase%20gratis%20de%20Velas%20del%20jueves%208",
-      "imagen": ""
-    },
-    {
-      "id": "velas-8ene",
-      "fecha": "2027-01-08",
-      "hora": "11:00",
-      "titulo": "📺 Hoy: clase gratis de Velas Comestibles",
-      "cuerpo": "Escríbenos y te mandamos el acceso para verla en vivo.",
-      "url": "https://wa.me/5215575933916?text=Hola%2C%20quiero%20el%20acceso%20a%20la%20clase%20gratis%20de%20Velas%20de%20hoy",
-      "imagen": ""
-    },
-    {
       "id": "rev-10ene",
       "fecha": "2027-01-10",
       "hora": "11:00",
