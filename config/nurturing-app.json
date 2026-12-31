@@ -740,15 +740,6 @@
       "url": "/elige-tus-ebooks"
     },
     {
-      "id": "velas-2ene",
-      "fecha": "2027-01-02",
-      "hora": "11:00",
-      "titulo": "🕯️ Aparta tu lugar en el Reto de Velas",
-      "cuerpo": "Arranca el lunes 5. Curso en vivo, calculadora y grupo para vender desde casa.",
-      "url": "https://wa.me/5215575933916?text=Hola%2C%20quiero%20entrar%20al%20Reto%2030%20d%C3%ADas%20de%20Velas%20Comestibles",
-      "imagen": ""
-    },
-    {
       "id": "28dic-3ene-11",
       "fecha": "2027-01-02",
       "hora": "19:00",
@@ -757,39 +748,12 @@
       "url": "/calendario"
     },
     {
-      "id": "velas-3ene",
-      "fecha": "2027-01-03",
-      "hora": "11:00",
-      "titulo": "⏰ Último día de la promo del Reto de Velas",
-      "cuerpo": "Mañana cierra la promo. Escríbenos y te decimos cómo entrar.",
-      "url": "https://wa.me/5215575933916?text=Hola%2C%20quiero%20la%20promo%20del%20Reto%20de%20Velas",
-      "imagen": ""
-    },
-    {
-      "id": "velas-4ene",
-      "fecha": "2027-01-04",
-      "hora": "11:00",
-      "titulo": "🚀 Mañana arranca el Reto de Velas",
-      "cuerpo": "Únete hoy y empieza con todos desde el día 1.",
-      "url": "https://wa.me/5215575933916?text=Hola%2C%20quiero%20entrar%20al%20Reto%2030%20d%C3%ADas%20de%20Velas%20Comestibles",
-      "imagen": ""
-    },
-    {
       "id": "rev-4ene",
       "fecha": "2027-01-04",
       "hora": "18:00",
       "titulo": "🎁 ¿Ya descargaste tu revista?",
       "cuerpo": "Gratis al contestar 6 preguntas. Recetas, costeo e ideas para vender.",
       "url": "/encuesta",
-      "imagen": ""
-    },
-    {
-      "id": "velas-5ene",
-      "fecha": "2027-01-05",
-      "hora": "11:00",
-      "titulo": "🕯️ ¡Arrancó el Reto de Velas!",
-      "cuerpo": "Hoy es el día 1. Todavía estás a tiempo de entrar.",
-      "url": "https://wa.me/5215575933916?text=Hola%2C%20quiero%20entrar%20al%20Reto%20de%20Velas%20que%20arranc%C3%B3%20hoy",
       "imagen": ""
     },
     {
