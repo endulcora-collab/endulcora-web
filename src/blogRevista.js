@@ -11,8 +11,21 @@ const store = require('./store');
 const WHATSAPP = '5215575933916';
 const normal = (s) => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
 
+// Correcciones a entradas ya sembradas (config/blog-ajustes.json).
+function ajustes() {
+  try { return JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'config', 'blog-ajustes.json'), 'utf8')); }
+  catch (e) { return { ocultar: [], reemplazos: {} }; }
+}
+const AJUSTES = ajustes();
+function corregir(post, texto) {
+  let t = String(texto || '');
+  for (const [buscar, poner] of (AJUSTES.reemplazos || {})[post.slug] || []) t = t.split(buscar).join(poner);
+  return t;
+}
+
 function visible(post) {
   if (!post) return false;
+  if ((AJUSTES.ocultar || []).includes(post.slug)) return false;
   if (post.publicado) return true;
   return !!(post.publicarEn && Date.parse(post.publicarEn) <= Date.now());
 }
@@ -84,7 +97,7 @@ function publica(post, { completa } = {}) {
   };
   if (!completa) return base;
   return {
-    ...base, contenido: post.contenido, formato: post.formato || 'texto', revista: post.revista || '',
+    ...base, contenido: corregir(post, post.contenido), formato: post.formato || 'texto', revista: post.revista || '',
     ventas: (post.ventas || []).map((v) => resolverVenta(v, post)).filter(Boolean),
     relacionadas: relacionadas(post),
   };
