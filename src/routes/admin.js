@@ -664,11 +664,22 @@ router.get('/api/blog', requireAdmin, (req, res) => {
 });
 
 // Qué artículos gustan: reacciones, vistas y clics por entrada.
-router.get('/api/blog/reacciones', requireAdmin, (req, res) => {
+// También con la clave de solo lectura (X-Lectura-Key) para el medidor diario.
+// porDia: { 'AAAA-MM-DD': { vistas: {vista, taller…}, origen: {historias…}, reacciones: {encanta…} } }
+router.get('/api/blog/reacciones', requireAdminOLectura, (req, res) => {
+  const desde = /^\d{4}-\d{2}-\d{2}$/.test(req.query.desde || '') ? req.query.desde : '';
   const filas = store.getBlogPosts().map((p) => {
     const r = p.reacciones || {};
     const total = Object.values(r).reduce((a, n) => a + n, 0);
-    return { slug: p.slug, titulo: p.titulo, publicado: !!p.publicado, reacciones: r, total, stats: p.stats || {} };
+    const porDia = {};
+    for (const [campo, nombre] of [['statsDia', 'vistas'], ['origenDia', 'origen'], ['reaccionesDia', 'reacciones']]) {
+      for (const [fecha, v] of Object.entries(p[campo] || {})) {
+        if (desde && fecha < desde) continue;
+        (porDia[fecha] = porDia[fecha] || {})[nombre] = v;
+      }
+    }
+    return { slug: p.slug, titulo: p.titulo, publicado: !!p.publicado, publicarEn: p.publicarEn || null,
+      reacciones: r, total, stats: p.stats || {}, porDia };
   }).sort((a, b) => b.total - a.total);
   res.json(filas);
 });
