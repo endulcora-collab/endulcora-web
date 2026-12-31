@@ -81,6 +81,16 @@
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function(){});
   window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); promptInstalar = e; });
+  function contarApp(tipo){
+    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) return;
+    try { fetch('/api/app/evento', { method:'POST', headers:{'Content-Type':'application/json'}, keepalive:true, body: JSON.stringify({ tipo: tipo, plataforma: esIOS ? 'ios' : (/android/i.test(ua) ? 'android' : 'otro') }) }).catch(function(){}); } catch(e){}
+  }
+  window.addEventListener('appinstalled', function(){ contarApp('instalada'); });
+  if (instalada) { try {
+    if (!localStorage.getItem('endulcoraAppAbierta')) contarApp('primera_apertura');
+    var hoyApp = new Date(Date.now() - 6*3600*1000).toISOString().slice(0,10);
+    if (localStorage.getItem('endulcoraAppAbierta') !== hoyApp) { contarApp('apertura'); localStorage.setItem('endulcoraAppAbierta', hoyApp); }
+  } catch(e){} }
   window.addEventListener('appinstalled', function(){ instalada = true; setTimeout(function(){ activarAvisos(); }, 800); });
 
   function b64(s){ var p = '='.repeat((4 - s.length % 4) % 4); var r = atob((s + p).replace(/-/g,'+').replace(/_/g,'/')); return Uint8Array.from(r, function(c){ return c.charCodeAt(0); }); }

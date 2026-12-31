@@ -9,7 +9,10 @@
   gtag('js', new Date());
 
   gtag('config', 'G-YZNFKC6PS8');
-  gtag('config', 'G-R0X7WJWFW6', { page_location: location.origin + location.pathname });
+  // Solo se conserva la marca de origen (utm_*); lo demás del link no se manda.
+  var gaUtm = (location.search.match(/[?&]utm_(source|medium|campaign|content|term)=[\w.%+-]{1,80}(?=&|$)/g) || []).filter(function(x){ return !/%40|\d{8,}/.test(x); }).map(function(x){ return x.slice(1); }).join('&');
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window['ga-disable-G-R0X7WJWFW6'] = true;
+  gtag('config', 'G-R0X7WJWFW6', { page_location: location.origin + location.pathname + (gaUtm ? '?' + gaUtm : '') });
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,6 +24,7 @@
 
 <!-- Meta Pixel Code -->
 <script>
+if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!window.fbq)window.fbq=function(){}; // pruebas locales: no cuentan en el píxel
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};

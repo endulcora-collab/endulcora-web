@@ -2977,6 +2977,14 @@ module.exports = {
   getMembresiaPagoPorAuthorizedId(mpAuthorizedPaymentId) {
     return load().membresiaPagos.find((p) => p.mpAuthorizedPaymentId === String(mpAuthorizedPaymentId)) || null;
   },
+  updateMembresiaPago(id, patch) {
+    const data = load();
+    const item = data.membresiaPagos.find((p) => p.id === id);
+    if (!item) return null;
+    Object.assign(item, patch);
+    save(data);
+    return item;
+  },
   addMembresiaPago({ userId, email, nombre, monto, estado, mpAuthorizedPaymentId, mpPaymentId, fecha }) {
     const data = load();
     const item = {
