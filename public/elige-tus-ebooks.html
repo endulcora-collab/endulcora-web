@@ -367,6 +367,17 @@ let FILTRO = 'todos';
 const ELEGIDOS = new Set();
 const CLAVE_GUARDADO = 'endulcora-elige-ebooks';
 const EXPRESS = new URLSearchParams(location.search).get('express') || '';
+// Origen del anuncio (utm): se guarda el primero de la pestaña para el pedido,
+// aunque cambie de eBooks, navegue o regrese de Mercado Pago.
+const UTM = (function(){
+  const k = 'endulcora_utm_pedido';
+  try{
+    const p = new URLSearchParams(location.search); const u = {};
+    ['source','medium','campaign','content'].forEach(n => { const v = p.get('utm_' + n); if(v) u[n] = v.slice(0, 80); });
+    if(Object.keys(u).length && !sessionStorage.getItem(k)) sessionStorage.setItem(k, JSON.stringify(u));
+    return JSON.parse(sessionStorage.getItem(k) || '{}');
+  }catch(e){ return {}; }
+})();
 
 // La seleccion se recuerda en esta pestaña por si regresa de Mercado Pago
 // sin completar el pago; al cerrar la pestaña se olvida.
@@ -723,6 +734,7 @@ document.getElementById('formPago').addEventListener('submit', async (e) => {
         email: document.getElementById('correoPago').value.trim(),
         whatsapp: document.getElementById('whatsPago').value.trim(),
         express: EXPRESS,
+        utm: UTM,
         fbp: leerCookie('_fbp'),
         fbc: leerCookie('_fbc'),
         gclid: leerCookie('gclid'),
@@ -803,6 +815,9 @@ document.getElementById('formPago').addEventListener('submit', async (e) => {
     // Puede traer varios separados por coma ("Tus eBooks te esperan").
   const desdeCorreo = String(params.get('eb') || '').split(',').map(Number).filter(id => disponibles.has(id));
   if(desdeCorreo.length){ desdeCorreo.forEach(id => ELEGIDOS.add(id)); guardarSeleccion(); }
+  // Anuncios: ?ebook=<slug> llega con ese eBook ya elegido.
+  const porSlug = String(params.get('ebook') || '').split(',').map(s => (PROMO.ebooks.find(e => e.slug === s.trim()) || {}).id).filter(id => id && disponibles.has(id));
+  if(porSlug.length){ porSlug.forEach(id => ELEGIDOS.add(id)); guardarSeleccion(); }
   if(new URLSearchParams(location.search).get('pago') === 'error'){
     const aviso = document.getElementById('avisoError');
     aviso.classList.remove('hidden');
