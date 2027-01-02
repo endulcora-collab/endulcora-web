@@ -939,6 +939,29 @@ router.post('/api/orders/:id/reenviar-correo', requireAdmin, async (req, res) =>
   }
 });
 
+// Entrega manual de un ebook pagado en un taller (no en la web): crea un
+// pedido de $0 aprobado solo con ese ebook y manda el correo normal de
+// compra, con el link de descarga de ese archivo. No repite: si ya hay una
+// entrega de ese ebook a ese correo, no manda nada.
+router.post('/api/orders/entrega-taller', requireAdmin, async (req, res) => {
+  const { email, productoId, prueba } = req.body || {};
+  const correo = String(email || '').trim().toLowerCase();
+  if (!EMAIL_RE_ADMIN.test(correo)) return res.status(400).json({ error: 'Correo no válido.' });
+  const prod = store.getProducts().find((p) => p.id === Number(productoId));
+  if (!prod || prod.categoria !== 'ebook' || prod.retiradoA) return res.status(400).json({ error: 'Ebook no encontrado.' });
+  const previa = store.getOrders().find((o) => o.entregaTaller && String(o.email).toLowerCase() === correo && (o.items || []).some((i) => i.itemId === prod.id));
+  if (previa && !prueba) return res.json({ ok: true, repetido: true, pedido: previa.id });
+  const o = store.addOrder({ items: [{ tipo: 'producto', itemId: prod.id, titulo: prod.titulo, precio: 0, cantidad: 1 }], total: 0, email: correo, viewToken: crypto.randomBytes(24).toString('hex') });
+  const order = store.updateOrder(o.id, { estado: 'aprobado', entregaTaller: true, descargaToken: crypto.randomBytes(24).toString('hex') });
+  try {
+    await entregas.mandarCorreoCompra(order);
+    res.json({ ok: true, pedido: order.id, titulo: prod.titulo });
+  } catch (err) {
+    entregas.registrarFalloCorreo(order, err);
+    res.status(502).json({ error: `No se pudo mandar: ${err.message}`, pedido: order.id });
+  }
+});
+
 // Revision de todos los archivos que se venden (faltan, PDF dañado, pesado).
 router.get('/api/archivos/revision', requireAdmin, (req, res) => {
   res.json(entregas.revisarArchivos());
