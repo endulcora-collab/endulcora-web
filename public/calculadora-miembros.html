@@ -56,7 +56,10 @@ label span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:
 
 <script>
 const $=s=>document.querySelector(s);
-const mx=n=>(isFinite(n)?n:0).toLocaleString('es-MX',{style:'currency',currency:'MXN',maximumFractionDigits:2});
+const MONEDAS={MXN:'Peso mexicano (MXN)',EUR:'Euro (EUR)',USD:'Dólar (USD)',COP:'Peso colombiano (COP)',ARS:'Peso argentino (ARS)',CLP:'Peso chileno (CLP)',PEN:'Sol peruano (PEN)',VES:'Bolívar (VES)'};
+const MONEDA_PAIS={MX:'MXN',CO:'COP',AR:'ARS',CL:'CLP',PE:'PEN',ES:'EUR',US:'USD'};
+function monedaActual(){try{const m=D&&D.venta&&D.venta.moneda;return MONEDAS[m]?m:'MXN'}catch(e){return 'MXN'}}
+const mx=n=>{const m=monedaActual();try{return (isFinite(n)?n:0).toLocaleString('es-MX',{style:'currency',currency:m,currencyDisplay:m==='MXN'?'symbol':(m==='EUR'?'narrowSymbol':'code'),maximumFractionDigits:2})}catch(e){return m+' '+(isFinite(n)?n:0).toFixed(2)}};
 const pc=n=>(isFinite(n)?n:0).toLocaleString('es-MX',{maximumFractionDigits:1})+' %';
 const num=v=>{const n=parseFloat(v);return isFinite(n)?n:0};
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -170,9 +173,10 @@ function pVen(){
   const rows=D.recetas.map(r=>{const c=calcReceta(r);const m=num(r.margen??60);const p=precioDe(c.porcion,m);const comp=(v.competencia[r.id]||'').split(/[,\s]+/).map(num).filter(x=>x>0);const prom=comp.length?comp.reduce((a,b)=>a+b,0)/comp.length:0;
     const dif=prom?(p.mostrador/prom-1)*100:null;
     return `<tr><td>${esc(r.nombre)}</td><td class="num">${mx(c.porcion)}</td><td><input data-r="${r.id}" data-k="margen" type="number" value="${m}" style="width:70px"></td><td><input data-r="${r.id}" data-k="pcosto" type="number" value="${+(100-m).toFixed(1)}" style="width:70px"></td><td class="num">${mx(p.sinImp)}</td><td class="num">${mx(p.conImp)}</td><td class="num"><b>${mx(p.mostrador)}</b></td><td><input data-r="${r.id}" data-k="comp" type="text" placeholder="ej. 65, 80, 72" value="${esc(v.competencia[r.id]||'')}"></td><td class="num">${prom?mx(prom):'—'}</td><td class="num">${dif===null?'—':(dif>0?'+':'')+pc(dif)}</td>${(()=>{if(!prom)return '<td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td>';const ms=v.incluye?prom/(1+num(v.impuesto)/100):prom;const ut=ms-c.porcion;return `<td class="num">${pc(c.porcion/ms*100)}</td><td class="num">${mx(ut)}</td><td class="num">${pc(ut/ms*100)}</td><td class="num">${(ms/c.porcion).toFixed(2)}×</td>`})()}</tr>`}).join('');
-  return `<div class="card"><h2>4 · Precio de venta y precio de carta</h2><p class="ayuda">Elige tu país e impuesto, si tu precio de carta ya lo incluye y a cuánto redondeas. Anota precios de la competencia separados por comas para comparar.</p>
+  return `<div class="card"><h2>4 · Precio de venta y precio de carta</h2><p class="ayuda">Elige tu país, tu moneda e impuesto, si tu precio de carta ya lo incluye y a cuánto redondeas. Anota precios de la competencia separados por comas para comparar.</p>
   <div class="grid" style="margin-top:12px">
    <label><span>País</span><select data-p="venta.pais" id="pais">${opc(Object.entries(PAISES).map(([k,x])=>[k,x.n]),v.pais)}</select></label>
+   <label><span>Moneda</span><select data-p="venta.moneda">${opc(Object.entries(MONEDAS),monedaActual())}</select></label>
    <label><span>Impuesto al consumo %</span>${inp('venta.impuesto',v.impuesto)}</label>
    <label><span>¿Precio de carta incluye impuesto?</span><select data-p="venta.incluye">${opc([['true','Sí, incluido'],['false','No, se suma aparte']],String(v.incluye))}</select></label>
    <label><span>Comisión de tarjeta / terminal %</span>${inp('venta.tarjeta',v.tarjeta)}</label>
@@ -211,7 +215,7 @@ function pEq(){
   <div class="fila"><button class="btn s" data-add="fijo">+ Gasto fijo</button></div></div>
   <div class="card"><div class="tabla"><table><tr><th>Producto</th><th>% de tus ventas</th><th class="num">Precio</th><th class="num">Te deja por porción</th></tr>${det.map(d=>`<tr><td>${esc(d.r.nombre)}</td><td><input data-mz="${d.r.id}" type="number" value="${d.mz}" style="width:80px"></td><td class="num">${mx(d.p.mostrador)}</td><td class="num">${mx(d.neto-d.c.porcion)}</td></tr>`).join('')||'<tr><td colspan=4 class="ayuda">Primero arma una receta en el panel 3.</td></tr>'}</table></div>
   <div class="kpis" style="margin-top:14px"><div class="kpi c"><small>Gastos fijos al mes</small><b>${mx(totF)}</b></div><div class="kpi"><small>Porciones a vender al mes</small><b>${unidades.toLocaleString('es-MX')}</b></div><div class="kpi c"><small>Por día (26 días)</small><b>${Math.ceil(unidades/26).toLocaleString('es-MX')}</b></div><div class="kpi c"><small>Ventas para no perder</small><b>${mx(ventas)}</b></div></div>
-  ${cmProm<=0&&D.recetas.length?'<div class="aviso">Con estos precios no cubres tus costos: cada venta te deja $0 o menos. Sube tu margen en el panel 4.</div>':''}</div>`;
+  ${cmProm<=0&&D.recetas.length?'<div class="aviso">Con estos precios no cubres tus costos: cada venta te deja '+mx(0)+' o menos. Sube tu margen en el panel 4.</div>':''}</div>`;
 }
 
 
@@ -294,11 +298,11 @@ function retoCard(){if(!RETO||!RETO.titulo)return '';const ini=new Date(RETO.ini
 // ---------- edición ----------
 function setPath(p,val){const k=p.split('.');let o=D;for(let i=0;i<k.length-1;i++)o=o[k[i]];const last=k[k.length-1];o[last]=(typeof o[last]==='number'||val===''&&!isNaN(o[last]))&&val!==''?num(val):val;
   if(p==='venta.incluye')D.venta.incluye=val==='true';
-  if(p==='venta.pais'){D.venta.pais=val;D.venta.impuesto=PAISES[val].iva}}
+  if(p==='venta.pais'){D.venta.pais=val;D.venta.impuesto=PAISES[val].iva;if(MONEDA_PAIS[val])D.venta.moneda=MONEDA_PAIS[val]}}
 function numPath(p){return /\.(cantidad|precio|bruto|neto|c|porciones|minutos|hora|energia|empaque|indirectos|merma|imprevistos|rindeCant|pcosto|horas|gas|ganancia|dias|impuesto|tarjeta|app|redondeo|m|lote|piezas|n|envio|anticipo)$/.test(p)}
 document.addEventListener('change',e=>{const t=e.target;
   if(t.dataset.p){const p=t.dataset.p;let v=t.value;const k=p.split('.');let o=D;for(let i=0;i<k.length-1;i++)o=o[k[i]];
-    if(p==='venta.incluye')o.incluye=v==='true';else if(p==='venta.pais'){o.pais=v;o.impuesto=PAISES[v].iva}else o[k[k.length-1]]=(numPath(p)||p.startsWith('stock.'))?num(v):v;
+    if(p==='venta.incluye')o.incluye=v==='true';else if(p==='venta.pais'){o.pais=v;o.impuesto=PAISES[v].iva;if(MONEDA_PAIS[v])o.moneda=MONEDA_PAIS[v]}else o[k[k.length-1]]=(numPath(p)||p.startsWith('stock.'))?num(v):v;
     const mE=p.match(/^pedidos\.(\d+)\.estado$/);if(mE&&['hecho','entregado','cobrado'].includes(v))descontar(D.pedidos[+mE[1]]);}
   else if(t.dataset.r){const r=D.recetas.find(x=>x.id===t.dataset.r);if(t.dataset.k==='margen')r.margen=num(t.value);else if(t.dataset.k==='pcosto')r.margen=Math.max(0,100-num(t.value));else D.venta.competencia[r.id]=t.value}
   else if(t.dataset.mz){D.mezcla[t.dataset.mz]=num(t.value)}
