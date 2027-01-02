@@ -399,7 +399,10 @@ router.post('/elige-ebooks', async (req, res) => {
   const corto = (v) => (typeof v === 'string' ? v.slice(0, 200) : null);
   const order = store.addOrder({ items: resueltos, total, email: correo, telefono, userId, viewToken, fbp: corto(fbp), fbc: corto(fbc), gclid: corto(gclid), gbraid: corto(gbraid), wbraid: corto(wbraid) });
   // Un pedido de la promo expres ya no vuelve a recibir otro correo expres.
-  store.updateOrder(order.id, { promo: eligeEbooks.PROMO, promoDetalle: { paquetes, sueltos, tamano: precios.tamano }, promoExpress: esExpress, ...(typeof req.body.campana === 'string' && /^receta-gratis-[a-z0-9-]{1,60}$/.test(req.body.campana) ? { campana: req.body.campana } : {}), ...(esExpress ? { expressEnviadoAt: new Date().toISOString() } : {}) });
+  const utmIn = req.body && typeof req.body.utm === 'object' && req.body.utm ? req.body.utm : {};
+  const utm = {};
+  ['source', 'medium', 'campaign', 'content'].forEach((k) => { const v = String(utmIn[k] || '').toLowerCase().replace(/[^a-z0-9_.-]/g, '').slice(0, 80); if (v) utm[k] = v; });
+  store.updateOrder(order.id, { promo: eligeEbooks.PROMO, ...(Object.keys(utm).length ? { utm } : {}), promoDetalle: { paquetes, sueltos, tamano: precios.tamano }, promoExpress: esExpress, ...(typeof req.body.campana === 'string' && /^receta-gratis-[a-z0-9-]{1,60}$/.test(req.body.campana) ? { campana: req.body.campana } : {}), ...(esExpress ? { expressEnviadoAt: new Date().toISOString() } : {}) });
   try {
     const resultado = await new Preference(client).create({
       body: {
